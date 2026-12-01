@@ -1,5 +1,6 @@
 // Édition de base. Toute clé du catalogue doit exister ici : une clé manquante
 // est une erreur de compilation (`satisfies`). Les autres éditions ne font que surcharger.
+import type { Lang } from '../content/types'
 
 const dateFr = (time: number) =>
   new Date(time).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -11,8 +12,56 @@ export const uranographia = {
 
   homeTitle: 'Verbaria',
   homeTagline: 'Le vocabulaire de l’espagnol et de l’italien, étoile après étoile.',
-  homeComingSoon: 'Les exercices arrivent bientôt.',
   openData: 'Données',
+
+  langLabel: 'Langue étudiée',
+  langNames: { es: 'Espagnol', it: 'Italien' } satisfies Record<Lang, string>,
+  beginner: 'Je débute',
+  beginnerNote: 'Le test de niveau arrivera plus tard : on part des mots les plus courants.',
+  tonightTitle: 'Séance du soir',
+  tonightReviews: (n: number) => `${n} révision${n > 1 ? 's' : ''}`,
+  tonightNew: (n: number) => `${n} mot${n > 1 ? 's' : ''} nouveau${n > 1 ? 'x' : ''}`,
+  tonightMinutes: (n: number) => `environ ${n} min`,
+  tonightEmpty: 'Rien à faire ce soir. Revenez demain.',
+  contentLoading: 'Chargement des mots…',
+
+  newWord: 'Mot nouveau',
+  understood: 'Continuer',
+  listen: 'Écouter',
+  listenExample: 'Écouter l’exemple',
+  noVoice: (lang: string) =>
+    `Aucune voix ${lang} sur cet appareil : l’écoute est désactivée. Installez-en une dans les réglages de synthèse vocale du téléphone.`,
+  recognizeAsk: 'Que signifie…',
+  writeAsk: (lang: string) => `Écrivez en ${lang.toLowerCase()}`,
+  answerLabel: 'Votre réponse',
+  validate: 'Valider',
+  hint: 'Indice',
+  accentBar: 'Accents',
+  next: 'Suivant',
+  verdicts: {
+    ok: 'Juste',
+    accent: 'Presque : accent oublié',
+    article: 'Presque : article manquant ou faux',
+    wrong: 'Faux'
+  },
+  withHint: 'Juste, avec un indice : compte comme « presque ».',
+  expectedSynonym: (word: string) => `On attendait « ${word} ».`,
+  solutionLabel: 'Réponse',
+  unlockedWrite: 'Nouvel exercice débloqué pour ce mot : Écrire, dès demain.',
+  progressLabel: (done: number, total: number) => `Question ${done} sur ${total}`,
+  quit: 'Quitter',
+  quitTitle: 'Quitter la séance ?',
+  quitBody: 'Les réponses déjà données sont enregistrées.',
+  quitConfirm: 'Quitter',
+  quitCancel: 'Continuer la séance',
+  summaryTitle: 'Bilan de la séance',
+  summaryAnswers: (n: number) => `${n} réponse${n > 1 ? 's' : ''}`,
+  summaryOk: (n: number) => `${n} juste${n > 1 ? 's' : ''}`,
+  summaryClose: (n: number) => `${n} presque`,
+  summaryWrong: (n: number) => `${n} faux`,
+  summaryNew: (n: number) => `${n} mot${n > 1 ? 's' : ''} découvert${n > 1 ? 's' : ''}`,
+  summaryUnlocked: (n: number) => `${n} exercice${n > 1 ? 's' : ''} débloqué${n > 1 ? 's' : ''}`,
+  backHome: 'Retour à l’accueil',
   back: 'Retour',
 
   dataTitle: 'Données',

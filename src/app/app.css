@@ -85,3 +85,135 @@ dl {
 dd {
   margin: 0;
 }
+
+/* J1 : séance (fonctionnel, sans travail graphique) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.session-bar {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #f1ead8;
+}
+
+.dot.current {
+  outline: 2px solid #d8b86a;
+  outline-offset: 1px;
+}
+
+.dot.ok,
+.feedback.ok {
+  background: #3f9b62;
+}
+
+.dot.close,
+.feedback.close {
+  background: #b9862d;
+}
+
+.dot.wrong,
+.feedback.wrong {
+  background: #b5483f;
+}
+
+.prompt {
+  font-size: 1.75rem;
+  margin: 0.25rem 0;
+}
+
+.choices {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.choice {
+  justify-content: flex-start;
+  background: transparent;
+  color: inherit;
+}
+
+.choice.right {
+  background: #3f9b62;
+  color: #fff;
+}
+
+.choice.picked:not(.right) {
+  background: #b5483f;
+  color: #fff;
+}
+
+input[type='text'] {
+  font: inherit;
+  font-size: 1.25rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid #d8b86a;
+  background: #13244a;
+  color: inherit;
+}
+
+.accent-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.5rem 0;
+}
+
+.accent-bar button {
+  min-width: 44px;
+  justify-content: center;
+  padding: 0.4rem;
+}
+
+.hint {
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.15em;
+}
+
+.feedback {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  color: #fff;
+}
+
+.verdict {
+  font-weight: 700;
+  margin-top: 0;
+}
+
+.langs {
+  border: 1px solid #d8b86a55;
+  border-radius: 0.5rem;
+  margin: 1rem 0;
+}
+
+.langs label {
+  margin-right: 1rem;
+}

@@ -10,6 +10,7 @@ import { isComet, isWrittenUnaided, magnitude } from '../../src/features/srs/mas
 import {
   clampPrefs,
   estimateMinutes,
+  isDue,
   planSession,
   requeuePosition,
   spread
@@ -144,6 +145,13 @@ describe('file de séance', () => {
     ]
     const plan = planSession({ cards, order, prefs, now })
     expect(plan.reviews.map((c) => c.wordId)).toEqual(['es:w2', 'es:w1'])
+  })
+  it('due : à la journée pour une révision, à la minute en apprentissage', () => {
+    const later = now + 3 * 3600e3 // 23 h, avant la fin de la journée (4 h)
+    expect(isDue(card('es:a', 1, { state: 2, due: later }), now)).toBe(true)
+    expect(isDue(card('es:a', 1, { state: 2, due: at('2026-03-11T04:00:00') }), now)).toBe(false)
+    expect(isDue(card('es:a', 1, { state: 1, due: now + 60_000 }), now)).toBe(false)
+    expect(isDue(card('es:a', 1, { state: 3, due: now }), now)).toBe(true)
   })
   it('plafond de révisions et bornes des réglages', () => {
     const cards = order.map((id, i) => card(id, 1, { due: now - i }))

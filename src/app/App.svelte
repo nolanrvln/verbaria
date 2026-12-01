@@ -7,11 +7,19 @@
   import UpdateBanner from './UpdateBanner.svelte'
   import DataScreen from './screens/DataScreen.svelte'
   import HomeScreen from './screens/HomeScreen.svelte'
+  import SessionScreen from '../features/session/SessionScreen.svelte'
+  import type { Lang } from '../content/types'
 
   type Status = 'loading' | 'ready' | 'failed'
   let status = $state<Status>('loading')
   let error = $state('')
-  let screen = $state<'home' | 'data'>('home')
+  let screen = $state<'home' | 'data' | 'session'>('home')
+  let sessionLang = $state<Lang>('es')
+
+  function startSession(lang: Lang) {
+    sessionLang = lang
+    screen = 'session'
+  }
 
   async function start() {
     status = 'loading'
@@ -35,7 +43,9 @@
 {:else if status === 'failed'}
   <Fallback {error} onretry={start} />
 {:else if screen === 'home'}
-  <HomeScreen onopendata={() => (screen = 'data')} />
+  <HomeScreen onopendata={() => (screen = 'data')} onstart={startSession} />
+{:else if screen === 'session'}
+  <SessionScreen lang={sessionLang} onexit={() => (screen = 'home')} />
 {:else}
   <DataScreen onback={() => (screen = 'home')} />
 {/if}

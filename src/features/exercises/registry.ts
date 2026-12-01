@@ -1,0 +1,29 @@
+// Composant de chaque exercice. Ajouter un exercice : son dossier, une ligne dans
+// catalog.ts (règles) et une ligne ici (affichage).
+import type { Component } from 'svelte'
+import type { Exercise } from '../../db/types'
+import type { Lang } from '../../content/types'
+import type { Texts } from '../../texts'
+import { EX } from '../srs/exercises'
+import RecognizeView from './recognize/RecognizeView.svelte'
+import type { BaseQuestion, Submission } from './types'
+import WriteView from './write/WriteView.svelte'
+
+export interface QuestionProps<Q extends BaseQuestion = BaseQuestion> {
+  question: Q
+  lang: Lang
+  texts: Texts
+  /** Réponse donnée : le composant se fige en attendant la suite. */
+  locked: boolean
+  canListen: boolean
+  onsubmit: (submission: Submission) => void
+}
+
+// Chaque composant attend sa propre question ; SessionScreen lui passe toujours celle
+// construite par les règles du même exercice, d'où cette seule conversion de type.
+const VIEWS: Partial<Record<Exercise, Component<QuestionProps>>> = {
+  [EX.recognize]: RecognizeView as unknown as Component<QuestionProps>,
+  [EX.write]: WriteView as unknown as Component<QuestionProps>
+}
+
+export const viewFor = (exercise: Exercise): Component<QuestionProps> | undefined => VIEWS[exercise]

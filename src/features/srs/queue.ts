@@ -2,7 +2,7 @@
 // puis les mots nouveaux du jour dans l'ordre du contenu (fréquence).
 import type { CardRow, Prefs } from '../../db/types'
 import type { WordId } from '../../content/types'
-import { dayStart } from './day'
+import { dayStart, nextDayStart } from './day'
 import { EX } from './exercises'
 
 export const PREF_LIMITS = {
@@ -46,11 +46,19 @@ export function introducedToday(cards: readonly CardRow[], now: number): number 
   return cards.filter((c) => c.exercise === EX.recognize && c.createdAt >= start).length
 }
 
+/**
+ * Carte due : en révision (intervalle en jours), si elle échoit avant la fin de la journée
+ * d'observation ; en apprentissage (étapes de quelques minutes), si son heure est passée.
+ */
+export function isDue(card: CardRow, now: number): boolean {
+  return card.state === 2 ? card.due < nextDayStart(now) : card.due <= now
+}
+
 export function planSession({ cards, order, prefs, now }: QueueInput): Plan {
   const { newPerDay, maxReviews } = clampPrefs(prefs)
   const reviews = spread(
     cards
-      .filter((c) => c.due <= now)
+      .filter((c) => isDue(c, now))
       .sort((a, b) => a.due - b.due)
       .slice(0, maxReviews)
   )
