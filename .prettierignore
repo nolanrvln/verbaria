@@ -10,3 +10,5 @@ src/content/it
 src/content/parse.js
 scripts/check-content.mjs
 scripts/make-icons.mjs
+# Copie du cadrage (document de pilotage, tenu hors du dépôt)
+docs/cadrage.md
