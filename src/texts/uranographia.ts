@@ -40,7 +40,7 @@ export const uranographia = {
   next: 'Suivant',
   verdicts: {
     ok: 'Juste',
-    accent: 'Presque : accent oublié',
+    accent: 'Presque : erreur d’accent',
     article: 'Presque : article manquant ou faux',
     wrong: 'Faux'
   },

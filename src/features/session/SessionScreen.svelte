@@ -75,8 +75,6 @@
     <button type="button" class="secondary" onclick={askQuit}>{texts.quit}</button>
   </header>
 
-  <NoVoiceNotice {lang} />
-
   {#if quitting}
     <QuitDialog {texts} onconfirm={onexit} oncancel={() => (quitting = false)} />
   {/if}
@@ -106,4 +104,7 @@
       <Feedback outcome={run.outcome} question={run.question} {texts} onnext={() => run?.next()} />
     {/if}
   {/if}
+
+  <!-- En bas : l'avis arrive quelques secondes après l'ouverture, sans décaler les boutons -->
+  <NoVoiceNotice {lang} />
 </main>
