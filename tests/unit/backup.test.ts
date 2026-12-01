@@ -54,7 +54,7 @@ describe('aller-retour', () => {
     // La meta importée garde l'état de stockage de l'appareil (aucune ligne avant : null).
     const after = await dump(db)
     expect({ ...after, meta: before.meta }).toEqual(before)
-    expect(summarize(parsed.file)).toMatchObject({ cards: 3, reviews: 3 })
+    expect(summarize(parsed.file)).toMatchObject({ cards: 3, reviews: 4 })
   })
 
   it('un import qui échoue ne touche à rien', async () => {

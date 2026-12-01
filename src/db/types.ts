@@ -33,7 +33,13 @@ export interface ProfileRow {
   lang: Lang
   edition: Edition
   placement: Placement | null
-  prefs: { newPerDay: number }
+  prefs: Prefs
+}
+
+/** Réglages de séance : mots nouveaux par jour (0 à 20), révisions par séance (20 à 200). */
+export interface Prefs {
+  newPerDay: number
+  maxReviews: number
 }
 
 /** Les six exercices progressifs. */
@@ -50,7 +56,6 @@ export interface CardRow {
   due: number
   stability: number
   difficulty: number
-  elapsedDays: number
   scheduledDays: number
   learningSteps: number
   reps: number
@@ -60,7 +65,10 @@ export interface CardRow {
   createdAt: number
 }
 
-export type Verdict = 'correct' | 'close' | 'wrong'
+/** Verdict de la correction : juste, accent oublié, article manquant ou faux, faux. */
+export type Verdict = 'ok' | 'accent' | 'article' | 'wrong'
+/** Indice demandé : 0 aucun, 1 initiales, 2 moitié des lettres. */
+export type Hint = 0 | 1 | 2
 /** Note FSRS : 1 à revoir, 2 difficile, 3 correct, 4 facile. */
 export type Rating = 1 | 2 | 3 | 4
 
@@ -72,8 +80,11 @@ export interface ReviewRow {
   lang: Lang
   at: number
   verdict: Verdict
+  hint: Hint
   rating: Rating
   durationMs: number
+  /** Forme attendue quand la réponse est un synonyme accepté (« on attendait… »), sinon null. */
+  expected: string | null
 }
 
 /** Un familier par langue (les autres champs viendront par migration). */

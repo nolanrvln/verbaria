@@ -51,6 +51,8 @@ export default defineConfig({
   test: {
     include: ['tests/unit/**/*.test.ts'],
     environment: 'node',
-    setupFiles: ['tests/unit/setup.ts']
+    setupFiles: ['tests/unit/setup.ts'],
+    // Fuseau fixe : la frontière de 4 h et les changements d'heure sont testés à Paris.
+    env: { TZ: 'Europe/Paris' }
   }
 })
