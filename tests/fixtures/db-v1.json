@@ -1,0 +1,113 @@
+{
+  "app": "verbaria",
+  "schemaVersion": 1,
+  "exportedAt": "2026-11-20T18:30:00.000Z",
+  "tables": {
+    "meta": [
+      {
+        "key": "app",
+        "schemaVersion": 1,
+        "firstLaunchAt": 1762000000000,
+        "lastExportAt": 1763000000000,
+        "persisted": true,
+        "usageDays": ["2026-11-10", "2026-11-12", "2026-11-20"]
+      }
+    ],
+    "settings": [{ "key": "global", "activeLang": "es", "lowMotion": false }],
+    "profiles": [
+      {
+        "lang": "es",
+        "edition": "toledo",
+        "placement": { "level": "A2", "testedAt": 1762000100000 },
+        "prefs": { "newPerDay": 10 }
+      },
+      { "lang": "it", "edition": "sidereus", "placement": null, "prefs": { "newPerDay": 5 } }
+    ],
+    "cards": [
+      {
+        "wordId": "es:hola",
+        "exercise": 1,
+        "lang": "es",
+        "due": 1763500000000,
+        "stability": 4.93,
+        "difficulty": 5.1,
+        "elapsedDays": 2,
+        "scheduledDays": 5,
+        "learningSteps": 0,
+        "reps": 3,
+        "lapses": 0,
+        "state": 2,
+        "lastReview": 1763000000000,
+        "createdAt": 1762000200000
+      },
+      {
+        "wordId": "es:hola",
+        "exercise": 2,
+        "lang": "es",
+        "due": 1763100000000,
+        "stability": 0.4,
+        "difficulty": 6.8,
+        "elapsedDays": 0,
+        "scheduledDays": 0,
+        "learningSteps": 1,
+        "reps": 1,
+        "lapses": 1,
+        "state": 3,
+        "lastReview": 1763050000000,
+        "createdAt": 1762900000000
+      },
+      {
+        "wordId": "it:la casa",
+        "exercise": 1,
+        "lang": "it",
+        "due": 1763200000000,
+        "stability": 0,
+        "difficulty": 0,
+        "elapsedDays": 0,
+        "scheduledDays": 0,
+        "learningSteps": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": 0,
+        "lastReview": null,
+        "createdAt": 1763200000000
+      }
+    ],
+    "reviews": [
+      {
+        "id": 1,
+        "wordId": "es:hola",
+        "exercise": 1,
+        "lang": "es",
+        "at": 1763000000000,
+        "verdict": "correct",
+        "rating": 3,
+        "durationMs": 2400
+      },
+      {
+        "id": 2,
+        "wordId": "es:hola",
+        "exercise": 2,
+        "lang": "es",
+        "at": 1763050000000,
+        "verdict": "close",
+        "rating": 2,
+        "durationMs": 5100
+      },
+      {
+        "id": 3,
+        "wordId": "es:hola",
+        "exercise": 2,
+        "lang": "es",
+        "at": 1763060000000,
+        "verdict": "wrong",
+        "rating": 1,
+        "durationMs": 8000
+      }
+    ],
+    "familiars": [
+      { "lang": "es", "name": "Lucero", "createdAt": 1762000300000 },
+      { "lang": "it", "name": "Stellina", "createdAt": 1763200000000 }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+/* Habillage minimal de J0 : aucun travail graphique pour l'instant. */
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #0e1a33;
+  color: #f1ead8;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+}
+
+.page,
+.center {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem max(1rem, env(safe-area-inset-left)) 2rem;
+}
+
+.center {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+button,
+.button {
+  font: inherit;
+  padding: 0.6rem 1.1rem;
+  min-height: 44px;
+  border: 1px solid #d8b86a;
+  border-radius: 0.5rem;
+  background: #d8b86a;
+  color: #0e1a33;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+button.secondary {
+  background: transparent;
+  color: inherit;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: #1c2c52;
+  border-bottom: 1px solid #d8b86a;
+}
+
+.confirm {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #d8b86a;
+  border-radius: 0.5rem;
+}
+
+.muted {
+  opacity: 0.7;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+}
+
+dd {
+  margin: 0;
+}

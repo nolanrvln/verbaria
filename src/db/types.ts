@@ -1,0 +1,84 @@
+// Types des tables : uniquement l'état de l'élève. Les dates sont des horodatages (ms)
+// pour que l'export JSON les restitue à l'identique.
+import type { Lang, Level, WordId } from '../content/types'
+
+export type Edition = 'uranographia' | 'toledo' | 'sidereus'
+
+/** Ligne unique `app` : état technique de l'installation. */
+export interface MetaRow {
+  key: 'app'
+  schemaVersion: number
+  firstLaunchAt: number
+  lastExportAt: number | null
+  /** Stockage persistant accordé ; null tant que la question n'a pas été posée. */
+  persisted: boolean | null
+  /** Jours d'usage (AAAA-MM-JJ, heure locale), pour le rappel d'export. */
+  usageDays: string[]
+}
+
+/** Ligne unique `global` : réglages communs à toutes les langues. */
+export interface SettingsRow {
+  key: 'global'
+  activeLang: Lang | null
+  lowMotion: boolean
+}
+
+export interface Placement {
+  level: Level
+  testedAt: number
+}
+
+/** Un profil par langue étudiée. */
+export interface ProfileRow {
+  lang: Lang
+  edition: Edition
+  placement: Placement | null
+  prefs: { newPerDay: number }
+}
+
+/** Les six exercices progressifs. */
+export type Exercise = 1 | 2 | 3 | 4 | 5 | 6
+
+/** États FSRS : 0 nouveau, 1 apprentissage, 2 révision, 3 réapprentissage. */
+export type FsrsState = 0 | 1 | 2 | 3
+
+/** Une carte par mot × exercice, créée au déblocage de l'exercice. */
+export interface CardRow {
+  wordId: WordId
+  exercise: Exercise
+  lang: Lang
+  due: number
+  stability: number
+  difficulty: number
+  elapsedDays: number
+  scheduledDays: number
+  learningSteps: number
+  reps: number
+  lapses: number
+  state: FsrsState
+  lastReview: number | null
+  createdAt: number
+}
+
+export type Verdict = 'correct' | 'close' | 'wrong'
+/** Note FSRS : 1 à revoir, 2 difficile, 3 correct, 4 facile. */
+export type Rating = 1 | 2 | 3 | 4
+
+/** Chaque réponse donnée. */
+export interface ReviewRow {
+  id?: number
+  wordId: WordId
+  exercise: Exercise
+  lang: Lang
+  at: number
+  verdict: Verdict
+  rating: Rating
+  durationMs: number
+}
+
+/** Un familier par langue (les autres champs viendront par migration). */
+export interface FamiliarRow {
+  lang: Lang
+  name: string
+  createdAt: number
+}
