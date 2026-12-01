@@ -1,4 +1,4 @@
-# Test J0 sur un vrai téléphone Android
+# Tests sur un vrai téléphone Android (J0, J1)
 
 Adresse : `https://<compte>.github.io/verbaria/` (Chrome pour Android).
 
@@ -33,6 +33,39 @@ Cocher chaque point ; noter la version d'Android et de Chrome.
    - Le bandeau « Nouvelle version disponible » apparaît ; rien ne se recharge tout seul.
    - **Mettre à jour** : l'appli se recharge ; dans Données, la date du dernier export est conservée.
    - Si un bouton « Plus tard » a été choisi, la mise à jour s'applique au prochain lancement complet.
+
+## Vérifications J1 : la première séance
+
+6. **Premier lancement**
+   - Accueil : choisir **Espagnol**, puis **Je débute**.
+   - Le résumé « Séance du soir » affiche 0 révision, 6 mots nouveaux et environ 3 min.
+
+7. **Voix**
+   - Lancer la séance : la fiche du premier mot le lit à voix haute ; **Écouter** et **Écouter l'exemple** fonctionnent.
+   - Sans voix espagnole (Paramètres → Synthèse vocale), le bouton d'écoute disparaît et un avis s'affiche **une seule fois**, en bas de l'écran ; il ne revient pas à la séance suivante.
+
+8. **Reconnaître**
+   - Le QCM propose 4 sens différents ; rater exprès un mot : point rouge, bonne réponse affichée, le mot revient quelques questions plus loin.
+   - Les points de progression se colorent : vert pour juste, orange pour presque, rouge pour faux.
+
+9. **Clavier et accents (Écrire)**
+   - Écrire n'arrive qu'après plusieurs jours (Reconnaître retenu). Pour tester plus tôt, utiliser `chrome://inspect` et ajouter une carte `exercise: 2` dans IndexedDB.
+   - Le clavier ne met **pas** de majuscule au début et ne corrige pas les mots ; il propose la disposition de la langue étudiée si elle est installée.
+   - La barre d'accents (á é í ó ú ü ñ ¿ ¡) insère la lettre à l'endroit du curseur **sans fermer le clavier**.
+   - Valider avec la touche Entrée du clavier. Taper « hóla » au lieu de « hola » : « Presque : erreur d'accent ».
+   - **Indice** : d'abord les initiales (« h___ »), puis une lettre sur deux ; une bonne réponse obtenue avec un indice est comptée « presque ».
+
+10. **Quitter une séance**
+    - Avant toute réponse, **Quitter** revient directement à l'accueil.
+    - Après une réponse, une confirmation est demandée ; **Continuer la séance** reprend la séance là où elle en était.
+
+11. **Reprise après mise en veille**
+    - En pleine séance, verrouiller le téléphone 2 minutes, puis le déverrouiller : la séance est toujours là, à la même question, et la voix marche encore.
+    - Pendant la séance, si une mise à jour est disponible, rien ne se recharge ; le bandeau dit de terminer la séance.
+
+12. **Lendemain**
+    - Le lendemain soir (après 4 h du matin), l'accueil affiche des révisions (au moins les mots ratés) et 6 nouveaux mots ; la séance commence par les révisions.
+    - Données → **Exporter** : le fichier contient des lignes `cards` et `reviews`.
 
 ## Déboguer avec `chrome://inspect`
 

@@ -1,0 +1,94 @@
+// Simule un élève pendant N jours avec le vrai déroulé (SessionRun, base fake-indexeddb).
+// Même modèle que scripts/simulate.mjs du prototype : réussite 85 % + stabilité/200 (98 % au
+// plus), 4 à 12 s par réponse, une réponse toutes les 15 s, séance chaque jour à 9 h.
+import 'fake-indexeddb/auto'
+import { VerbariaDb } from '../src/db/db'
+import { loadContent } from '../src/content/load'
+import type { WordId } from '../src/content/types'
+import { EX } from '../src/features/srs/exercises'
+import { isRetained } from '../src/features/srs/unlock'
+import { SessionRun } from '../src/features/session/run.svelte'
+import { prepareSession, recordAnswer, startAsBeginner } from '../src/features/session/store'
+import type { RecognizeQuestion } from '../src/features/exercises/recognize/rules'
+
+export interface DayRow {
+  day: number
+  answers: number
+  reviews: number
+  fresh: number
+  seen: number
+  retained: number
+  written: number
+  cards: number
+}
+
+/** Tirage reproductible (mulberry32). */
+export function seeded(seed: number): () => number {
+  let s = seed >>> 0
+  return () => {
+    s = (s + 0x6d2b79f5) >>> 0
+    let t = s
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+export async function simulate(days = 90, success = 0.85, seed = 1): Promise<DayRow[]> {
+  const rng = seeded(seed)
+  Math.random = rng // fuzz de ts-fsrs et mélanges : reproductibles aussi
+  const db = new VerbariaDb(`sim-${seed}-${Date.now()}`)
+  await db.open()
+  const content = await loadContent('es')
+  const day0 = new Date('2026-01-01T09:00:00')
+  let t = day0.getTime()
+  const profile = await startAsBeginner(db, 'es', t)
+  const rows: DayRow[] = []
+
+  for (let day = 1; day <= days; day++) {
+    const prepared = await prepareSession(db, content, profile, t)
+    const run = new SessionRun(prepared.items, {
+      content,
+      rng,
+      clock: () => t,
+      save: (item, answer, now) => recordAnswer(db, content, item, answer, now)
+    })
+    while (run.phase !== 'done') {
+      if (run.phase === 'intro') run.understood()
+      else if (run.phase === 'feedback') run.next()
+      else {
+        const q = run.question
+        const card = run.item?.card
+        if (!q || !card) break
+        const p = Math.min(0.98, success + card.stability / 200)
+        const right = rng() < p
+        const ms = 4000 + rng() * 8000
+        let input = right ? q.solution : 'zzz'
+        if (!right && q.kind === 'choice') {
+          input = (q as RecognizeQuestion).choices.find((c) => c !== q.solution) ?? ''
+        }
+        t += ms
+        await run.submit({ input, hint: 0 })
+        t += 15e3 - ms
+      }
+    }
+    const cards = await db.cards.where('lang').equals('es').toArray()
+    const of = (ex: number) => cards.filter((c) => c.exercise === ex)
+    const seen = new Set<WordId>(of(EX.recognize).map((c) => c.wordId))
+    rows.push({
+      day,
+      answers: run.tally.answers,
+      reviews: prepared.reviews,
+      fresh: prepared.fresh,
+      seen: seen.size,
+      retained: of(EX.recognize).filter((c) => isRetained(c)).length,
+      written: of(EX.write).filter((c) => isRetained(c)).length,
+      cards: cards.length
+    })
+    const next = new Date(t + 86400e3)
+    next.setHours(9, 0, 0, 0)
+    t = next.getTime()
+  }
+  db.close()
+  return rows
+}
