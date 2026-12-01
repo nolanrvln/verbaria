@@ -4,12 +4,12 @@ PWA pour apprendre le vocabulaire de l'espagnol d'Espagne et de l'italien, du A1
 
 ## Commandes
 
-| Commande                | Rôle                                                    |
-| ----------------------- | ------------------------------------------------------- |
-| `npm run dev`           | serveur de développement (`/verbaria/`)                 |
-| `npm run verify`        | lint, types, tests unitaires, contenu, build            |
-| `npm run test:e2e`      | tests Playwright (build + preview, Chromium mobile)     |
-| `npm run check:content` | vérification des fichiers de mots ES et IT              |
-| `npm run icons`         | régénère les icônes PNG depuis `public/favicon.svg`     |
+| Commande                | Rôle                                                |
+| ----------------------- | --------------------------------------------------- |
+| `npm run dev`           | serveur de développement (`/verbaria/`)             |
+| `npm run verify`        | lint, types, tests unitaires, contenu, build        |
+| `npm run test:e2e`      | tests Playwright (build + preview, Chromium mobile) |
+| `npm run check:content` | vérification des fichiers de mots ES et IT          |
+| `npm run icons`         | régénère les icônes PNG depuis `public/favicon.svg` |
 
 Règles de travail : voir [`CLAUDE.md`](CLAUDE.md). Tests sur téléphone : [`docs/test-telephone.md`](docs/test-telephone.md).

@@ -6,7 +6,8 @@
   import { parseExport } from './validate'
 
   // Ordre imposé : valider → migrer ou refuser → confirmer → remplacer en une transaction.
-  let pending = $state<ExportFile | null>(null)
+  // `raw` : un proxy $state ne peut pas être cloné par IndexedDB.
+  let pending = $state.raw<ExportFile | null>(null)
   let message = $state('')
   let input: HTMLInputElement | undefined = $state()
 

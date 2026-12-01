@@ -37,7 +37,11 @@ export default ts.config(
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
       // TypeScript vérifie déjà les noms (recommandation de typescript-eslint).
-      'no-undef': 'off'
+      'no-undef': 'off',
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_', destructuredArrayIgnorePattern: '^_' }
+      ]
     }
   }
 )
