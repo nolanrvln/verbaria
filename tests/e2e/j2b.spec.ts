@@ -41,3 +41,22 @@ test('retour pendant une séance : confirmation après une réponse', async ({ p
   await page.goBack()
   expect(page.url()).not.toContain('/verbaria/')
 })
+
+test('Nuit : conseil du test de niveau après « Je débute », écarté jusqu’au lendemain', async ({
+  page
+}) => {
+  await page.goto('./')
+  await page.getByLabel('Espagnol').check()
+  await page.getByRole('button', { name: 'Je débute' }).click()
+  const tip = page.getByTestId('tip-placement')
+  await expect(tip).toBeVisible()
+  await expect(page.getByTestId('sky-preview')).toContainText('0 étoile découverte')
+  await expect(page.getByTestId('streak')).toContainText('0')
+  await tip.getByRole('button', { name: 'Plus tard' }).click()
+  await expect(tip).toHaveCount(0)
+  // Changer de langue par la pastille : deux touchers
+  await page.getByTestId('lang-pill').click()
+  await page.getByRole('button', { name: 'Italien' }).click()
+  await expect(page.getByTestId('lang-pill')).toHaveText(/Italien/)
+  await expect(page.getByRole('button', { name: 'Je débute' })).toBeVisible()
+})

@@ -9,7 +9,7 @@
   import TabBar from './TabBar.svelte'
   import { nav, startNav } from './nav/router.svelte'
   import DataScreen from './screens/DataScreen.svelte'
-  import HomeScreen from './screens/HomeScreen.svelte'
+  import TabHeader from './header/TabHeader.svelte'
   import SessionScreen from '../features/session/SessionScreen.svelte'
   import { EDITION, type SessionMode } from '../features/session/store'
   import PlacementScreen from '../features/placement/PlacementScreen.svelte'
@@ -17,6 +17,7 @@
   import SkyTab from '../features/sky/SkyTab.svelte'
   import FamiliarTab from '../features/familiar/FamiliarTab.svelte'
   import RegisterTab from '../features/stats/RegisterTab.svelte'
+  import NightTab from '../features/night/NightTab.svelte'
   import type { Lang } from '../content/types'
   import { textsFor } from '../texts'
 
@@ -69,18 +70,15 @@
   <DataScreen onback={nav.back} ondemo={() => nav.push({ screen: 'demo' })} />
 {:else}
   <div class="with-tabs">
+    <TabHeader {lang} {texts} onsettings={() => nav.push({ screen: 'settings' })} />
     {#if nav.state.tab === 'sky'}
       <SkyTab {texts} />
     {:else if nav.state.tab === 'familiar'}
       <FamiliarTab {texts} />
     {:else if nav.state.tab === 'register'}
-      <RegisterTab {texts} />
+      <RegisterTab {lang} {texts} />
     {:else}
-      <HomeScreen
-        onopendata={() => nav.push({ screen: 'settings' })}
-        onstart={startSession}
-        onplacement={openPlacement}
-      />
+      <NightTab {lang} {texts} onstart={startSession} onplacement={openPlacement} />
     {/if}
   </div>
   <TabBar {texts} current={nav.state.tab} onselect={nav.selectTab} />

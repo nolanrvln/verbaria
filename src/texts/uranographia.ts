@@ -4,13 +4,17 @@
 import { core } from './fr/core'
 import { data } from './fr/data'
 import { nav } from './fr/nav'
+import { night } from './fr/night'
+import { register } from './fr/register'
 import { session } from './fr/session'
 
 export const uranographia = {
   ...core,
   ...session,
   ...data,
-  ...nav
+  ...nav,
+  ...night,
+  ...register
 } satisfies Record<string, unknown>
 
 export type Texts = typeof uranographia

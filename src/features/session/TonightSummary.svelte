@@ -1,30 +1,9 @@
 <script lang="ts">
-  // Résumé de la séance du soir (révisions, mots nouveaux, durée) et bouton Commencer.
-  import { loadContent } from '../../content/load'
-  import type { Lang } from '../../content/types'
-  import { db } from '../../db/db'
-  import type { ProfileRow } from '../../db/types'
-  import { textsFor } from '../../texts'
-  import { EDITION, prepareSession, type Prepared } from './store'
+  // Résumé de la séance du soir : révisions, mots nouveaux, durée estimée.
+  import type { Texts } from '../../texts'
+  import type { Prepared } from './store'
 
-  let { lang, profile, onstart }: { lang: Lang; profile: ProfileRow; onstart: () => void } =
-    $props()
-
-  const texts = $derived(textsFor(EDITION[lang]))
-  let plan = $state<Prepared | null>(null)
-
-  $effect(() => {
-    let alive = true
-    plan = null
-    void loadContent(lang)
-      .then((content) => prepareSession(db, content, profile, Date.now()))
-      .then((p) => {
-        if (alive) plan = p
-      })
-    return () => {
-      alive = false
-    }
-  })
+  let { plan, texts }: { plan: Prepared | null; texts: Texts } = $props()
 </script>
 
 <section class="tonight" aria-labelledby="tonight-title">
@@ -39,6 +18,5 @@
       <li>{texts.tonightNew(plan.fresh)}</li>
       <li>{texts.tonightMinutes(plan.minutes)}</li>
     </ul>
-    <button type="button" onclick={onstart}>{texts.start}</button>
   {/if}
 </section>

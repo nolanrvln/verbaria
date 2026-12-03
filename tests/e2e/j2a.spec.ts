@@ -13,7 +13,7 @@ const meaning = new Map(words.map((w) => [w.target[0], w.native.join(' / ')]))
 async function openDemo(page: Page) {
   await page.goto('./')
   await page.getByLabel('Espagnol').check()
-  await page.getByRole('button', { name: 'Données' }).click()
+  await page.getByTestId('open-settings').click()
   await page.getByTestId('open-demo').click()
   await expect(page.getByRole('heading', { name: 'Essayer les exercices' })).toBeVisible()
   // Contenu chargé (première question affichée)

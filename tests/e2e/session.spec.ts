@@ -92,7 +92,7 @@ test('première séance, révisions du lendemain, export', async ({ page }) => {
   await page.getByRole('alertdialog').getByRole('button', { name: 'Quitter' }).click()
 
   // Export : cartes et réponses
-  await page.getByRole('button', { name: 'Données' }).click()
+  await page.getByTestId('open-settings').click()
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Exporter' }).click()
   const file = await download
