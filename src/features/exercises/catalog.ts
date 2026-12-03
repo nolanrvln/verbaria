@@ -7,6 +7,7 @@ import { EX } from '../srs/exercises'
 import type { WordExercises } from '../srs/unlock'
 import { cloze } from './cloze/rules'
 import { dictation } from './dictation/rules'
+import { echo } from './echo/rules'
 import { recognize } from './recognize/rules'
 import type { BaseQuestion, ExerciseRules } from './types'
 import { write } from './write/rules'
@@ -15,7 +16,8 @@ const RULES: Partial<Record<Exercise, ExerciseRules<BaseQuestion>>> = {
   [EX.recognize]: recognize,
   [EX.write]: write,
   [EX.cloze]: cloze as ExerciseRules<BaseQuestion>,
-  [EX.dictation]: dictation as ExerciseRules<BaseQuestion>
+  [EX.dictation]: dictation as ExerciseRules<BaseQuestion>,
+  [EX.echo]: echo as ExerciseRules<BaseQuestion>
 }
 
 export const rulesFor = (exercise: Exercise): ExerciseRules<BaseQuestion> | undefined =>

@@ -116,7 +116,7 @@ describe('synonymes et catalogue', () => {
   it('J1 : Reconnaître et Écrire disponibles, le reste supposé exister', () => {
     const ex = wordExercises(w('comer'), content)
     expect(ex.available(EX.recognize) && ex.available(EX.write)).toBe(true)
-    expect(ex.available(EX.echo)).toBe(false)
-    expect(ex.exists(EX.echo)).toBe(true)
+    expect(ex.available(EX.conjugation)).toBe(false)
+    expect(ex.exists(EX.conjugation)).toBe(true)
   })
 })

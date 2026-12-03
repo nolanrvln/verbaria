@@ -217,3 +217,28 @@ input[type='text'] {
 .langs label {
   margin-right: 1rem;
 }
+
+/* Phrase à trous, Répétition */
+.prompt.sentence,
+.prompt.cloze {
+  font-size: 1.35rem;
+}
+
+.gap {
+  display: inline-block;
+  min-width: 3em;
+  border-bottom: 2px solid #d8b86a;
+}
+
+.marks .missed {
+  text-decoration: underline wavy;
+  text-underline-offset: 0.2em;
+  font-weight: 700;
+}
+
+.notice {
+  border: 1px solid #d8b86a;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  margin: 0.75rem 0;
+}
