@@ -7,6 +7,8 @@ import { loadContent } from '../src/content/load'
 import type { WordId } from '../src/content/types'
 import { EX } from '../src/features/srs/exercises'
 import { isRetained } from '../src/features/srs/unlock'
+import { isComet, magnitude } from '../src/features/srs/mastery'
+import { wordExercises } from '../src/features/exercises/catalog'
 import { SessionRun } from '../src/features/session/run.svelte'
 import { prepareSession, recordAnswer, startAsBeginner } from '../src/features/session/store'
 import type { RecognizeQuestion } from '../src/features/exercises/recognize/rules'
@@ -19,7 +21,14 @@ export interface DayRow {
   seen: number
   retained: number
   written: number
+  /** Mots en magnitude 1 (toutes les cartes hors conjugaison à 21 jours). */
+  mag1: number
+  /** Définition du prototype : Dictée à au moins 21 jours de stabilité. */
+  dictation21: number
+  comets: number
   cards: number
+  /** Cartes par exercice (1 à 6). */
+  byExercise: number[]
 }
 
 /** Tirage reproductible (mulberry32). */
@@ -51,7 +60,9 @@ export async function simulate(days = 90, success = 0.85, seed = 1): Promise<Day
       content,
       rng,
       clock: () => t,
-      save: (item, answer, now) => recordAnswer(db, content, item, answer, now)
+      save: (item, answer, now) => recordAnswer(db, content, item, answer, now),
+      hasVoice: () => true,
+      learnerLevel: prepared.learnerLevel
     })
     while (run.phase !== 'done') {
       if (run.phase === 'intro') run.understood()
@@ -75,6 +86,13 @@ export async function simulate(days = 90, success = 0.85, seed = 1): Promise<Day
     const cards = await db.cards.where('lang').equals('es').toArray()
     const of = (ex: number) => cards.filter((c) => c.exercise === ex)
     const seen = new Set<WordId>(of(EX.recognize).map((c) => c.wordId))
+    const byWord = new Map<WordId, typeof cards>()
+    for (const c of cards) byWord.set(c.wordId, [...(byWord.get(c.wordId) ?? []), c])
+    let mag1 = 0
+    for (const [id, list] of byWord) {
+      const word = content.byId.get(id)
+      if (word && magnitude(list, wordExercises(word, content).exists) === 1) mag1++
+    }
     rows.push({
       day,
       answers: run.tally.answers,
@@ -83,7 +101,11 @@ export async function simulate(days = 90, success = 0.85, seed = 1): Promise<Day
       seen: seen.size,
       retained: of(EX.recognize).filter((c) => isRetained(c)).length,
       written: of(EX.write).filter((c) => isRetained(c)).length,
-      cards: cards.length
+      mag1,
+      dictation21: of(EX.dictation).filter((c) => c.state === 2 && c.stability >= 21).length,
+      comets: cards.filter(isComet).length,
+      cards: cards.length,
+      byExercise: [1, 2, 3, 4, 5, 6].map((ex) => of(ex).length)
     })
     const next = new Date(t + 86400e3)
     next.setHours(9, 0, 0, 0)

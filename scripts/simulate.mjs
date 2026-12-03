@@ -19,12 +19,23 @@ try {
   if (json) console.log(JSON.stringify(rows))
   else {
     console.log(
-      'jour | réponses | révisions | nouveaux | vus | Reconnaître retenu | Écrire retenu | cartes'
+      'jour | réponses | révisions | nouveaux | vus | Reconnaître retenu | Écrire retenu | magnitude 1 | comètes | cartes (ex. 1-6)'
     )
     for (const r of rows) {
       if (r.day === 1 || r.day % 10 === 0) {
         console.log(
-          [r.day, r.answers, r.reviews, r.fresh, r.seen, r.retained, r.written, r.cards].join(' | ')
+          [
+            r.day,
+            r.answers,
+            r.reviews,
+            r.fresh,
+            r.seen,
+            r.retained,
+            r.written,
+            r.mag1,
+            r.comets,
+            `${r.cards} (${r.byExercise.join('/')})`
+          ].join(' | ')
         )
       }
     }
