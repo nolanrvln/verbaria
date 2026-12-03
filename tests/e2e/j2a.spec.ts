@@ -20,6 +20,20 @@ async function openDemo(page: Page) {
   await expect(page.locator('#q-prompt')).toBeVisible()
 }
 
+/** QCM : clique le sens du mot affiché (homonymes : celui qui est proposé). */
+async function pickMeaning(page: Page) {
+  const shown = (await page.locator('#q-prompt').textContent())?.trim() ?? ''
+  const choices = (await page.locator('.choice').allTextContents()).map((c) => c.trim())
+  const right = words
+    .filter((w) => w.target[0] === shown)
+    .map((w) => w.native.join(' / '))
+    .find((m) => choices.includes(m))
+  await page
+    .locator('.choice')
+    .nth(choices.indexOf(right ?? ''))
+    .click()
+}
+
 const tab = (page: Page, name: string) => page.getByRole('tab', { name }).click()
 const feedback = (page: Page) => page.locator('.feedback')
 
@@ -37,11 +51,7 @@ test.describe('écran de démonstration', () => {
   test('une question de chaque exercice', async ({ page }) => {
     // Reconnaître
     await tab(page, 'Reconnaître')
-    const word = (await page.locator('#q-prompt').textContent())?.trim() ?? ''
-    await page
-      .locator('.choice', { hasText: meaning.get(word) ?? '' })
-      .first()
-      .click()
+    await pickMeaning(page)
     await expect(feedback(page)).toHaveAttribute('data-verdict', 'ok')
 
     // Écrire : un mot qui a cette traduction (un synonyme est juste aussi)
@@ -55,7 +65,10 @@ test.describe('écran de démonstration', () => {
     await tab(page, 'Phrase à trous')
     const shown = (await page.locator('.prompt.cloze').textContent()) ?? ''
     const [before = '', after = ''] = shown.split('____')
-    const ex = words.find((w) => w.ex.startsWith(before) && w.ex.endsWith(after))?.ex ?? ''
+    const exFr = (await page.locator('.translation').textContent())?.trim() ?? ''
+    const ex =
+      words.find((w) => w.exFr === exFr && w.ex.startsWith(before) && w.ex.endsWith(after))?.ex ??
+      ''
     await type(page, ex.slice(before.length, ex.length - after.length))
     await expect(feedback(page)).toHaveAttribute('data-verdict', 'ok')
 
