@@ -89,7 +89,7 @@ Tout se teste sans attendre : **Données → Essayer les exercices** présente c
 
 16. **Répétition en mode avion**
     - Activer le mode avion, puis Répétition : la phrase s'affiche, pas de bouton **Parler**, les trois boutons d'auto-évaluation sont là.
-    - Couper le réseau *après* avoir appuyé sur **Parler** : message « La reconnaissance demande une connexion », puis l'auto-évaluation.
+    - Couper le réseau _après_ avoir appuyé sur **Parler** : message « La reconnaissance demande une connexion », puis l'auto-évaluation.
 
 17. **Dictée sans voix**
     - Désactiver la voix espagnole (Paramètres → Synthèse vocale → désinstaller les données espagnoles), relancer l'appli.
