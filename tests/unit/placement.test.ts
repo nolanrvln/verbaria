@@ -73,7 +73,8 @@ describe('test de niveau', () => {
     expect(placementOf(bands, s.failed ?? -1, WORDS.length, 1)).toEqual({
       level: 'A2',
       testedAt: 1,
-      startRank: 5
+      startRank: 5,
+      source: 'test'
     })
   })
   it('tout réussi : départ après le dernier mot', () => {
@@ -91,8 +92,10 @@ describe('présumés connus (D11)', () => {
     expect(isPresumedKnown({ rank: 5 }, 5, false)).toBe(false)
   })
   it('rang de départ des profils d’avant v3 : premier mot du niveau', () => {
-    expect(startRankOf({ level: 'A2', testedAt: 0, startRank: null }, WORDS)).toBe(5)
-    expect(startRankOf({ level: 'A2', testedAt: 0, startRank: 7 }, WORDS)).toBe(7)
+    expect(startRankOf({ level: 'A2', testedAt: 0, startRank: null, source: 'test' }, WORDS)).toBe(
+      5
+    )
+    expect(startRankOf({ level: 'A2', testedAt: 0, startRank: 7, source: 'test' }, WORDS)).toBe(7)
     expect(startRankOf(null, WORDS)).toBe(0)
   })
 
@@ -103,7 +106,12 @@ describe('présumés connus (D11)', () => {
     const a2 = content.words.find((w) => w.level === 'A2') as Word
     const first = content.words[0] as Word
     await db.cards.put(newCard(first.id, 1, 'es', now - 9e8))
-    let profile = await savePlacement(db, 'es', { level: 'A2', testedAt: now, startRank: a2.rank })
+    let profile = await savePlacement(db, 'es', {
+      level: 'A2',
+      testedAt: now,
+      startRank: a2.rank,
+      source: 'test'
+    })
     const order = learningOrder(content, profile)
     expect(order[0]?.id).toBe(a2.id)
     const { items } = await prepareSession(db, content, profile, now)
@@ -111,7 +119,12 @@ describe('présumés connus (D11)', () => {
       expect(item.word.rank).toBeGreaterThanOrEqual(a2.rank)
 
     // Nouveau test, plus bas : la carte reste, les mots avant A2 redeviennent nouveaux
-    profile = await savePlacement(db, 'es', { level: 'A1', testedAt: now, startRank: 0 })
+    profile = await savePlacement(db, 'es', {
+      level: 'A1',
+      testedAt: now,
+      startRank: 0,
+      source: 'test'
+    })
     expect(await db.cards.count()).toBe(1)
     expect(profile.prefs.newPerDay).toBeGreaterThan(0)
     expect(learningOrder(content, profile)[0]?.id).toBe(first.id)

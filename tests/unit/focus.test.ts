@@ -12,7 +12,7 @@ const card = (wordId: WordId, exercise: Exercise, patch: Partial<CardRow> = {}):
   ...newCard(wordId, exercise, 'es', at('2026-01-01T09:00:00')),
   ...patch
 })
-const prefs = { newPerDay: 6, maxReviews: 20 }
+const prefs = { newPerDay: 6, maxReviews: 20, voice: null, speed: 1 }
 
 describe('comètes (D12)', () => {
   it('entrée : au moins 6 ratés et stabilité sous 21 jours', () => {

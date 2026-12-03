@@ -134,7 +134,7 @@ describe('magnitude, comètes, mots écrits sans aide', () => {
 
 describe('file de séance', () => {
   const now = at('2026-03-10T20:00:00')
-  const prefs = { newPerDay: 6, maxReviews: 150 }
+  const prefs = { newPerDay: 6, maxReviews: 150, voice: null, speed: 1 }
   const order = Array.from({ length: 30 }, (_, i) => `es:w${i}` as WordId)
 
   it('révisions dues, les plus en retard d’abord', () => {
@@ -156,9 +156,14 @@ describe('file de séance', () => {
   it('plafond de révisions et bornes des réglages', () => {
     const cards = order.map((id, i) => card(id, 1, { due: now - i }))
     expect(
-      planSession({ cards, order, prefs: { newPerDay: 0, maxReviews: 20 }, now }).reviews
+      planSession({ cards, order, prefs: { ...prefs, newPerDay: 0, maxReviews: 20 }, now }).reviews
     ).toHaveLength(20)
-    expect(clampPrefs({ newPerDay: 50, maxReviews: 5 })).toEqual({ newPerDay: 20, maxReviews: 20 })
+    expect(clampPrefs({ newPerDay: 50, maxReviews: 5, voice: '', speed: 3 })).toEqual({
+      newPerDay: 20,
+      maxReviews: 20,
+      voice: null,
+      speed: 1.5
+    })
   })
   it('mots nouveaux dans l’ordre, quota du jour décompté à partir de 4 h', () => {
     expect(planSession({ cards: [], order, prefs, now }).fresh).toEqual(order.slice(0, 6))

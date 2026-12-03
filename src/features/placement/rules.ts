@@ -75,9 +75,9 @@ export function placementOf(
 ): Placement {
   const band = bands[failed]
   const last = bands[bands.length - 1]
-  if (band) return { level: band.level, testedAt: now, startRank: band.start }
+  if (band) return { level: band.level, testedAt: now, startRank: band.start, source: 'test' }
   // Tout réussi : départ après le dernier mot
-  return { level: last?.level ?? 'A1', testedAt: now, startRank: total }
+  return { level: last?.level ?? 'A1', testedAt: now, startRank: total, source: 'test' }
 }
 
 /** Rang du point de départ ; null (profils d'avant v3) = premier mot du niveau. */

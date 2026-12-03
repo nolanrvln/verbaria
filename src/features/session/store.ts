@@ -32,7 +32,7 @@ export async function startAsBeginner(db: VerbariaDb, lang: Lang, now: number) {
   const profile: ProfileRow = {
     lang,
     edition: EDITION[lang],
-    placement: { level: 'A1', testedAt: now, startRank: 0 },
+    placement: { level: 'A1', testedAt: now, startRank: 0, source: 'beginner' },
     prefs: { ...DEFAULT_PREFS }
   }
   await db.profiles.put(profile)

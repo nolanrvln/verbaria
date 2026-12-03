@@ -52,6 +52,36 @@ function upgradeSettingsV3(s: Row) {
   s.micNotice ??= null
 }
 
+// v3 → v4
+/** « Je débute » enregistrait un placement A1 au rang 0 : seul indice de son origine. */
+function upgradePlacementV4(p: Row) {
+  if (!p.placement || typeof p.placement !== 'object') return
+  const placement = p.placement as Row
+  const beginner = placement.level === 'A1' && (placement.startRank ?? 0) === 0
+  p.placement = { ...placement, source: placement.source ?? (beginner ? 'beginner' : 'test') }
+}
+function upgradeProfileV4(p: Row, voice: string | null = null, speed = 1) {
+  upgradePlacementV4(p)
+  p.prefs = { voice, speed, ...(p.prefs as Row) }
+}
+
+/** Voix et vitesse gardées jusqu'en v3 dans le stockage local du navigateur. */
+function takeLocal(key: string): string | null {
+  try {
+    const value = globalThis.localStorage?.getItem(key) ?? null
+    globalThis.localStorage?.removeItem(key)
+    return value
+  } catch {
+    return null
+  }
+}
+function upgradeProfileFromLocal(p: Row) {
+  const lang = String(p.lang)
+  const voice = takeLocal(`verbaria:voice:${lang}`)
+  const speed = Number(takeLocal(`verbaria:speed:${lang}`)) || 1
+  upgradeProfileV4(p, voice, speed)
+}
+
 export const SCHEMA_STEPS: readonly SchemaStep[] = [
   {
     version: 1,
@@ -100,6 +130,19 @@ export const SCHEMA_STEPS: readonly SchemaStep[] = [
       reviews: (tables.reviews ?? []).map((r) => copyWith(r, upgradeReviewV3)),
       profiles: (tables.profiles ?? []).map((p) => copyWith(p, upgradeProfileV3)),
       settings: (tables.settings ?? []).map((s) => copyWith(s, upgradeSettingsV3))
+    })
+  },
+  {
+    // J2b : origine du placement (« Je débute » ou test) ; voix et vitesse dans les
+    // réglages de la langue, pour qu'elles entrent dans l'export (R1).
+    version: 4,
+    stores: {},
+    upgrade: async (tx) => {
+      await tx.table('profiles').toCollection().modify(upgradeProfileFromLocal)
+    },
+    migrateExport: (tables) => ({
+      ...tables,
+      profiles: (tables.profiles ?? []).map((p) => copyWith(p, (r) => upgradeProfileV4(r)))
     })
   }
 ]

@@ -12,16 +12,24 @@ export const PREF_LIMITS = {
 
 export const DEFAULT_PREFS: Prefs = {
   newPerDay: PREF_LIMITS.newPerDay.default,
-  maxReviews: PREF_LIMITS.maxReviews.default
+  maxReviews: PREF_LIMITS.maxReviews.default,
+  voice: null,
+  speed: 1
 }
 
 const clamp = (v: number, { min, max }: { min: number; max: number }) =>
   Math.min(max, Math.max(min, Math.round(v)))
 
+/** Vitesse de lecture : de 0,5 à 1,5, par pas de 0,1. */
+export const SPEED_LIMITS = { min: 0.5, max: 1.5, step: 0.1 } as const
+
 export function clampPrefs(prefs: Prefs): Prefs {
+  const speed = Math.round((Number(prefs.speed) || 1) * 10) / 10
   return {
     newPerDay: clamp(prefs.newPerDay, PREF_LIMITS.newPerDay),
-    maxReviews: clamp(prefs.maxReviews, PREF_LIMITS.maxReviews)
+    maxReviews: clamp(prefs.maxReviews, PREF_LIMITS.maxReviews),
+    voice: prefs.voice || null,
+    speed: Math.min(SPEED_LIMITS.max, Math.max(SPEED_LIMITS.min, speed))
   }
 }
 

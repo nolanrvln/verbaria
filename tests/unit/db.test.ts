@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { SCHEMA_STEPS, SCHEMA_VERSION, migrateExportTables } from '../../src/db/migrations'
 import { dayKey, touchMeta, withUsageDay } from '../../src/db/meta'
 import { VerbariaDb } from '../../src/db/db'
@@ -36,6 +36,46 @@ describe('schéma et migrations', () => {
     expect(out.settings?.[0]).toMatchObject({ micNotice: null })
     // La fixture source n'est pas modifiée (copie profonde du placement)
     expect(source.profiles?.[0]).not.toHaveProperty('placement.startRank')
+  })
+
+  it('v3 → v4 : origine du placement, voix et vitesse par défaut', () => {
+    const out = migrateExportTables(loadFixture(3).tables, 3)
+    expect(out.profiles?.[0]).toMatchObject({
+      placement: { level: 'A2', startRank: 412, source: 'test' },
+      prefs: { newPerDay: 10, voice: null, speed: 1 }
+    })
+    expect(out.profiles?.[1]).toMatchObject({ placement: null, prefs: { voice: null, speed: 1 } })
+    const beginner = migrateExportTables(
+      { profiles: [{ lang: 'es', placement: { level: 'A1', startRank: 0 }, prefs: {} }] },
+      3
+    )
+    expect(beginner.profiles?.[0]).toMatchObject({ placement: { source: 'beginner' } })
+  })
+
+  it('v3 → v4 sur l’appareil : la voix et la vitesse quittent le stockage local', async () => {
+    const store = new Map([
+      ['verbaria:voice:es', 'Mónica'],
+      ['verbaria:speed:es', '0.8']
+    ])
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => store.get(k) ?? null,
+      removeItem: (k: string) => store.delete(k)
+    })
+    try {
+      const old = freshDb(3)
+      await fill(old, loadFixture(3).tables)
+      old.close()
+      const current = new VerbariaDb(old.name)
+      await current.open()
+      expect(await current.profiles.get('es')).toMatchObject({
+        prefs: { voice: 'Mónica', speed: 0.8 }
+      })
+      expect(await current.profiles.get('it')).toMatchObject({ prefs: { voice: null, speed: 1 } })
+      expect(store.size).toBe(0)
+      current.close()
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 
   it('la fixture de la version courante couvre toutes les tables', () => {

@@ -33,6 +33,8 @@ export interface Placement {
    * sont « présumés connus » (D11). null : premier mot du niveau (profils d'avant v3).
    */
   startRank: number | null
+  /** Origine : « Je débute » ou test de niveau (v4). */
+  source: 'beginner' | 'test'
 }
 
 /** Un profil par langue étudiée. */
@@ -43,10 +45,15 @@ export interface ProfileRow {
   prefs: Prefs
 }
 
-/** Réglages de séance : mots nouveaux par jour (0 à 20), révisions par séance (20 à 200). */
+/**
+ * Réglages propres à une langue : mots nouveaux par jour (0 à 20), révisions par séance
+ * (20 à 200), voix choisie (nom, null = choix automatique) et vitesse de lecture (v4).
+ */
 export interface Prefs {
   newPerDay: number
   maxReviews: number
+  voice: string | null
+  speed: number
 }
 
 /** Les six exercices progressifs. */
