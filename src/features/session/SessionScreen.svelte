@@ -13,10 +13,14 @@
   import QuitDialog from './QuitDialog.svelte'
   import { SessionRun } from './run.svelte'
   import SessionSummary from './SessionSummary.svelte'
-  import { EDITION, getProfile, prepareSession, recordAnswer } from './store'
+  import { EDITION, getProfile, prepareSession, recordAnswer, type SessionMode } from './store'
   import WordIntro from './WordIntro.svelte'
 
-  let { lang, onexit }: { lang: Lang; onexit: () => void } = $props()
+  let {
+    lang,
+    mode = 'daily',
+    onexit
+  }: { lang: Lang; mode?: SessionMode; onexit: () => void } = $props()
 
   const texts = $derived(textsFor(EDITION[lang]))
   let run = $state<SessionRun | null>(null)
@@ -32,11 +36,13 @@
       const content = await loadContent(lang)
       const profile = await getProfile(db, lang)
       if (!profile) throw new Error('Profil introuvable')
-      const { items } = await prepareSession(db, content, profile, Date.now())
+      const { items, learnerLevel } = await prepareSession(db, content, profile, Date.now(), mode)
       run = new SessionRun(items, {
         content,
         rng: Math.random,
         clock: () => Date.now(),
+        hasVoice: () => voice.status !== 'none',
+        learnerLevel,
         save: (item, answer, now) => recordAnswer(db, content, item, answer, now)
       })
     } catch (e) {
@@ -98,6 +104,7 @@
         {canListen}
         locked={run.phase === 'feedback' || run.busy}
         onsubmit={submit}
+        onstart={() => run?.startTimer()}
       />
     {/key}
     {#if run.phase === 'feedback' && run.outcome}

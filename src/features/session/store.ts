@@ -11,7 +11,7 @@ import type {
   Rating
 } from '../../db/types'
 import type { LangContent } from '../../content/load'
-import type { Lang, Word } from '../../content/types'
+import { LEVELS, type Lang, type Level, type Word } from '../../content/types'
 import { wordExercises } from '../exercises/catalog'
 import type { Correction } from '../exercises/types'
 import { startRankOf } from '../placement/rules'
@@ -66,6 +66,18 @@ export interface Prepared {
   reviews: number
   fresh: number
   minutes: number
+  /** Niveau de l'élève : plus haut niveau où il a une carte Reconnaître (règle du prototype). */
+  learnerLevel: Level
+}
+
+export function learnerLevelOf(cards: readonly CardRow[], content: LangContent): Level {
+  let best = 0
+  for (const c of cards) {
+    if (c.exercise !== EX.recognize) continue
+    const level = content.byId.get(c.wordId)?.level
+    if (level) best = Math.max(best, LEVELS.indexOf(level))
+  }
+  return LEVELS[best] ?? 'A1'
 }
 
 /** Révisions dues (mots connus du contenu), puis mots nouveaux avec leur carte Reconnaître. */
@@ -96,7 +108,8 @@ export async function prepareSession(
     items,
     reviews: plan.reviews.length,
     fresh: plan.fresh.length,
-    minutes: estimateMinutes(plan.reviews.length, plan.fresh.length)
+    minutes: estimateMinutes(plan.reviews.length, plan.fresh.length),
+    learnerLevel: learnerLevelOf(known, content)
   }
 }
 

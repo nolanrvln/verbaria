@@ -2,6 +2,7 @@
 // en file, bilan. L'horloge, le tirage et l'enregistrement sont injectés (testables).
 import type { Exercise, Rating, Verdict } from '../../db/types'
 import type { LangContent } from '../../content/load'
+import type { Level } from '../../content/types'
 import { rulesFor } from '../exercises/catalog'
 import type { BaseQuestion, Correction, Submission } from '../exercises/types'
 import { rate } from '../srs/rating'
@@ -15,6 +16,10 @@ export interface RunDeps {
   rng: () => number
   clock: () => number
   save: (item: SessionItem, answer: AnswerRecord, now: number) => Promise<Saved>
+  /** Voix disponible pour la langue, lue à chaque question (par défaut : oui). */
+  hasVoice?: () => boolean
+  /** Niveau de l'élève (Conjugaison) ; A1 par défaut. */
+  learnerLevel?: Level
 }
 
 export interface Outcome {
@@ -84,9 +89,19 @@ export class SessionRun {
       this.#prepare()
       return
     }
-    this.question = rules.build(item.word, { content: this.deps.content, rng: this.deps.rng })
+    this.question = rules.build(item.word, {
+      content: this.deps.content,
+      rng: this.deps.rng,
+      hasVoice: this.deps.hasVoice?.() ?? true,
+      learnerLevel: this.deps.learnerLevel ?? 'A1'
+    })
     this.phase = 'ask'
     this.#askedAt = this.deps.clock()
+  }
+
+  /** Repart le chronomètre (Dictée : à la fin de la lecture). */
+  startTimer() {
+    if (this.phase === 'ask' && !this.busy) this.#askedAt = this.deps.clock()
   }
 
   /** Fin de la fiche d'un mot nouveau. */
@@ -118,7 +133,14 @@ export class SessionRun {
     try {
       const saved = await this.deps.save(
         item,
-        { correction, hint: submission.hint, rating, durationMs },
+        {
+          correction,
+          hint: submission.hint,
+          rating,
+          durationMs,
+          presented: question.presented ?? null,
+          selfRated: submission.selfVerdict !== undefined
+        },
         now
       )
       const dot = dotOf(correction.verdict, submission.hint)

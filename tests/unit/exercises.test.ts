@@ -28,6 +28,7 @@ const content = indexContent('es', words)
 const w = (id: string) => content.byId.get(`es:${id}`) as Word
 let seed = 1
 const rng = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
+const ctx = { content, rng, hasVoice: true, learnerLevel: 'A1' as const }
 
 describe('notation (normalisation du prototype)', () => {
   it('casse, ponctuation, accents, articles', () => {
@@ -51,7 +52,7 @@ describe('notation (normalisation du prototype)', () => {
 
 describe('Écrire', () => {
   it('accepte un synonyme avec « on attendait… » (R4)', () => {
-    const q = write.build(w('empezar'), { content, rng })
+    const q = write.build(w('empezar'), ctx)
     expect(write.grade(q, { input: 'comenzar', hint: 0 })).toEqual({
       verdict: 'ok',
       expected: 'empezar'
@@ -72,7 +73,7 @@ describe('Écrire', () => {
 describe('Reconnaître', () => {
   it('4 propositions, dont la bonne, toutes de traductions distinctes (R4)', () => {
     for (let i = 0; i < 50; i++) {
-      const q = recognize.build(w('empezar'), { content, rng })
+      const q = recognize.build(w('empezar'), ctx)
       expect(q.choices).toHaveLength(4)
       expect(q.choices).toContain('commencer')
       expect(new Set(q.choices).size).toBe(4)
@@ -87,7 +88,7 @@ describe('Reconnaître', () => {
     expect(verbs.filter((p) => shareTranslation(p, w('empezar'))).length).toBeLessThanOrEqual(1)
   })
   it('juste seulement sur la bonne traduction', () => {
-    const q = recognize.build(w('comer'), { content, rng })
+    const q = recognize.build(w('comer'), ctx)
     expect(recognize.grade(q, { input: label(w('comer')), hint: 0 }).verdict).toBe('ok')
     expect(recognize.grade(q, { input: 'boire', hint: 0 }).verdict).toBe('wrong')
   })
@@ -97,7 +98,7 @@ describe('contenu réel', () => {
   it('chaque mot espagnol a 4 propositions sans traduction commune (R4)', async () => {
     const es = await loadContent('es')
     for (const word of es.words) {
-      const q = recognize.build(word, { content: es, rng })
+      const q = recognize.build(word, { ...ctx, content: es })
       expect(q.choices).toHaveLength(4)
       const picked = q.choices.map((c) => es.words.find((x) => label(x) === c) as Word)
       for (let i = 0; i < 4; i++)
@@ -115,7 +116,7 @@ describe('synonymes et catalogue', () => {
   it('J1 : Reconnaître et Écrire disponibles, le reste supposé exister', () => {
     const ex = wordExercises(w('comer'), content)
     expect(ex.available(EX.recognize) && ex.available(EX.write)).toBe(true)
-    expect(ex.available(EX.cloze)).toBe(false)
-    expect(ex.exists(EX.cloze)).toBe(true)
+    expect(ex.available(EX.echo)).toBe(false)
+    expect(ex.exists(EX.echo)).toBe(true)
   })
 })

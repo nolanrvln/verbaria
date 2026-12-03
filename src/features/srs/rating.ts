@@ -4,7 +4,8 @@
 // et, pour une saisie, de la longueur de la réponse attendue.
 import type { Hint, Rating, Verdict } from '../../db/types'
 
-export type AnswerKind = 'choice' | 'typed'
+/** QCM, saisie, ou parole (Répétition : le temps ne compte pas). */
+export type AnswerKind = 'choice' | 'typed' | 'spoken'
 
 export const RATING = { again: 1, hard: 2, good: 3, easy: 4 } as const satisfies Record<
   string,
@@ -36,8 +37,10 @@ export interface Graded {
 
 export function rate({ verdict, hint, durationMs, kind, expectedLength }: Graded): Rating {
   if (verdict === 'wrong') return RATING.again
-  // Accent oublié, article manquant ou indice : « presque »
+  // Accent oublié, article manquant, presque ou indice : « presque »
   if (verdict !== 'ok' || hint > 0) return RATING.hard
+  // Répétition : juste → Bien, sans tenir compte du temps
+  if (kind === 'spoken') return RATING.good
   const { fastMs, slowMs } = timing(kind, expectedLength)
   if (durationMs < fastMs) return RATING.easy
   if (durationMs > slowMs) return RATING.hard

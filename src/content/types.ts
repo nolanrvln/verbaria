@@ -31,7 +31,8 @@ export interface ConjugationEngine {
   TENSES: Record<string, string>
   TENSES_BY_LEVEL: Record<Level, string[]>
   tensesUpTo(level: Level): string[]
-  conjugate(infinitive: string, tense?: string): string[] | null
+  /** Six formes (null pour une personne absente, comme « yo » à l'impératif), ou null. */
+  conjugate(infinitive: string, tense?: string): (string | null)[] | null
 }
 
 export const isLang = (value: unknown): value is Lang =>
