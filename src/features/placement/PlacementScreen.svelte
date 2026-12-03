@@ -20,7 +20,8 @@
   let progress = $state(startTest())
   let word = $state<Word | null>(null)
   let question = $state<RecognizeQuestion | null>(null)
-  let result = $state<Placement | null>(null)
+  // Brut (pas de proxy) : il est enregistré tel quel dans IndexedDB
+  let result = $state.raw<Placement | null>(null)
   let busy = $state(false)
 
   onMount(async () => {

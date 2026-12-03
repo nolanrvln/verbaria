@@ -100,7 +100,7 @@ test('première séance, révisions du lendemain, export', async ({ page }) => {
     schemaVersion: number
     tables: { cards: { wordId: string }[]; reviews: Record<string, unknown>[] }
   }
-  expect(data.schemaVersion).toBe(2)
+  expect(data.schemaVersion).toBe(3)
   expect(new Set(data.tables.cards.map((c) => c.wordId)).size).toBe(6)
   expect(data.tables.reviews.length).toBeGreaterThan(7)
   expect(data.tables.reviews[0]).toMatchObject({
@@ -108,7 +108,9 @@ test('première séance, révisions du lendemain, export', async ({ page }) => {
     verdict: 'wrong',
     hint: 0,
     rating: 1,
-    expected: null
+    expected: null,
+    presented: null,
+    selfRated: false
   })
   // 5 s simulées, plus le temps réel du clic
   const duration = Number(data.tables.reviews[0]?.durationMs)

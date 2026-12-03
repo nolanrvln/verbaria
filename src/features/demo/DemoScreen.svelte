@@ -29,16 +29,20 @@
   let question = $state<BaseQuestion | null>(null)
   let outcome = $state<Outcome | null>(null)
   let round = $state(0)
+  let error = $state('')
   let askedAt = 0
   const canListen = $derived(voice.status !== 'none')
 
   $effect(() => {
     if (!lang) return
     useLang(lang)
-    void loadContent(lang).then((c) => {
-      content = c
-      draw()
-    })
+    error = ''
+    loadContent(lang)
+      .then((c) => {
+        content = c
+        draw()
+      })
+      .catch((e: unknown) => (error = e instanceof Error ? e.message : String(e)))
   })
 
   onDestroy(stop)
@@ -87,7 +91,9 @@
       {/each}
     </div>
 
-    {#if !content}
+    {#if error}
+      <p role="alert">{error}</p>
+    {:else if !content}
       <p class="muted">{texts.contentLoading}</p>
     {:else if !question || !View}
       <p>{texts.demoNone}</p>

@@ -1,4 +1,4 @@
-# Tests sur un vrai téléphone Android (J0, J1)
+# Tests sur un vrai téléphone Android (J0, J1, J2a)
 
 Adresse : `https://<compte>.github.io/verbaria/` (Chrome pour Android).
 
@@ -66,6 +66,50 @@ Cocher chaque point ; noter la version d'Android et de Chrome.
 12. **Lendemain**
     - Le lendemain soir (après 4 h du matin), l'accueil affiche des révisions (au moins les mots ratés) et 6 nouveaux mots ; la séance commence par les révisions.
     - Données → **Exporter** : le fichier contient des lignes `cards` et `reviews`.
+
+## Vérifications J2a : les six exercices, le test de niveau, les comètes
+
+Tout se teste sans attendre : **Données → Essayer les exercices** présente chaque exercice sur un mot tiré au sort, dans la langue active, sans rien enregistrer.
+
+13. **Écran de démonstration**
+    - Les six onglets (Reconnaître, Écrire, Phrase à trous, Dictée, Répétition, Conjugaison) affichent chacun une question ; **Autre mot** en tire une nouvelle.
+    - Après quelques réponses, revenir à l'accueil : la « Séance du soir » n'a pas changé, et **Exporter** ne contient aucune réponse en plus.
+
+14. **Micro : permission et avis Google**
+    - Répétition → **Parler** : la première fois, l'avis « Avant d'utiliser le micro » explique que l'audio passe par Google.
+    - **Utiliser le micro** : Chrome demande la permission ; l'accepter. Au deuxième essai, l'avis ne revient pas, même après avoir fermé l'appli.
+    - Refaire avec des données vierges, choisir **M'auto-évaluer** : les Répétitions suivantes proposent directement « Bien dit / Presque / Raté ».
+    - Refuser la permission du micro dans Chrome : un message clair, puis l'auto-évaluation (jamais d'écran bloqué).
+
+15. **Répétition en ligne**
+    - La phrase est lue, mais pas affichée. **Parler**, puis redire la phrase : « J'écoute… », puis le retour.
+    - Bien dite : « Juste ». En sautant un ou deux mots : « Presque », les mots manqués soulignés, et « J'ai entendu : … ».
+    - Dire un nombre de la phrase en chiffres (« tres » → le téléphone écrit « 3 ») : accepté.
+    - Ne rien dire : Android coupe l'écoute au bout de quelques secondes → « Je n'ai rien entendu », avec **Réessayer** et **M'auto-évaluer**.
+
+16. **Répétition en mode avion**
+    - Activer le mode avion, puis Répétition : la phrase s'affiche, pas de bouton **Parler**, les trois boutons d'auto-évaluation sont là.
+    - Couper le réseau *après* avoir appuyé sur **Parler** : message « La reconnaissance demande une connexion », puis l'auto-évaluation.
+
+17. **Dictée sans voix**
+    - Désactiver la voix espagnole (Paramètres → Synthèse vocale → désinstaller les données espagnoles), relancer l'appli.
+    - Onglet Dictée : la question s'affiche comme **Écrire** (le français, pas de bouton d'écoute). Un synonyme y est accepté.
+    - Avec la voix : le mot est lu dès l'affichage, **Réécouter** le relit ; le chronomètre ne part qu'à la fin de la lecture.
+
+18. **Accents en Conjugaison**
+    - Onglet Conjugaison : infinitif, traduction, personne et nom du temps en français.
+    - Taper la forme sans accent (« hablo » pour « habló ») : « Presque : erreur d'accent ».
+    - Sur un verbe pronominal (« levantarse »), oublier le pronom (« levanto ») : « Faux » ; avec (« me levanto ») : « Juste ».
+
+19. **Test de niveau**
+    - Données vierges : l'accueil propose **Je débute** et **Passer le test de niveau**.
+    - Le test pose des QCM ; l'étiquette « Niveau A1 », « Niveau A2 »… avance tous les deux bons mots. Une erreur l'arrête.
+    - Le résultat donne le niveau et le premier mot du point de départ ; **Commencer ici** : la séance du soir propose des mots à partir de ce mot (aucun mot plus courant).
+    - **Refaire le test de niveau** depuis l'accueil, avec un résultat plus bas : les cartes déjà commencées restent dans les révisions.
+
+20. **Comètes**
+    - Le bouton « ☄ Travailler mes comètes » n'apparaît qu'à partir de 3 cartes ratées au moins 6 fois. Pour le tester tôt, avec `chrome://inspect`, mettre `lapses: 7` et `stability: 2` sur 3 cartes de la table `cards`, puis recharger.
+    - La séance ne contient que ces cartes, même si elles ne sont pas dues.
 
 ## Déboguer avec `chrome://inspect`
 
