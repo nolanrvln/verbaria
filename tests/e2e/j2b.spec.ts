@@ -22,7 +22,7 @@ test('onglets, puis retour jusqu’à la Nuit et sortie de l’appli', async ({ 
 
 test('retour pendant une séance : confirmation après une réponse', async ({ page }) => {
   await page.goto('./')
-  await page.getByLabel('Espagnol').check()
+  await page.getByLabel('Espagnol').click()
   await page.getByRole('button', { name: 'Je débute' }).click()
   await page.getByRole('button', { name: 'Abrir el astrolabio' }).click()
   await page.getByRole('button', { name: 'Continuer', exact: true }).click()
@@ -46,7 +46,7 @@ test('Nuit : conseil du test de niveau après « Je débute », écarté jusqu�
   page
 }) => {
   await page.goto('./')
-  await page.getByLabel('Espagnol').check()
+  await page.getByLabel('Espagnol').click()
   await page.getByRole('button', { name: 'Je débute' }).click()
   const tip = page.getByTestId('tip-placement')
   await expect(tip).toBeVisible()
@@ -59,4 +59,48 @@ test('Nuit : conseil du test de niveau après « Je débute », écarté jusqu�
   await page.getByRole('button', { name: 'Italien' }).click()
   await expect(page.getByTestId('lang-pill')).toHaveText(/Italien/)
   await expect(page.getByRole('button', { name: 'Je débute' })).toBeVisible()
+})
+
+test('Réglages : mots nouveaux par jour, animations réduites, retour à la Nuit', async ({
+  page
+}) => {
+  await page.goto('./')
+  await page.getByLabel('Espagnol').click()
+  await page.getByRole('button', { name: 'Je débute' }).click()
+  await expect(page.getByTestId('tonight')).toContainText('6 mots nouveaux')
+
+  await page.getByTestId('open-settings').click()
+  await expect(page.getByRole('heading', { name: 'Réglages' })).toBeFocused()
+  await page.getByTestId('new-per-day').fill('3')
+  await page.getByTestId('new-per-day').blur()
+  await page.locator('summary', { hasText: 'Voix et animations' }).click()
+  await page.getByTestId('low-motion').check()
+  await expect(page.locator('html')).toHaveClass(/low-motion/)
+
+  await page.goBack()
+  await current(page, 'night')
+  await expect(page.getByTestId('tonight')).toContainText('3 mots nouveaux')
+})
+
+test('le Registre garde sa position de défilement', async ({ page }) => {
+  await page.goto('./')
+  await page.getByLabel('Espagnol').click()
+  await page.getByRole('button', { name: 'Je débute' }).click()
+  await page.getByTestId('tab-register').click()
+  await page.getByText('Voir le tableau').click()
+  await expect(page.getByTestId('register-table')).toBeVisible()
+  await page.evaluate(() => window.scrollTo(0, 400))
+  const before = await page.evaluate(() => window.scrollY)
+  expect(before).toBeGreaterThan(100)
+  // Écran poussé puis retour
+  await page.getByTestId('open-settings').click()
+  await page.goBack()
+  await current(page, 'register')
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(before)
+  // Autre onglet puis retour à l'onglet
+  await page.getByTestId('tab-night').click()
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+  await page.getByTestId('tab-register').click()
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(before)
+  await expect(page.getByTestId('register-table')).toBeVisible()
 })

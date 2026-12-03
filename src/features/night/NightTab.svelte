@@ -22,11 +22,14 @@
   let {
     lang,
     texts,
+    active,
     onstart,
     onplacement
   }: {
     lang: Lang | null
     texts: Texts
+    /** Onglet affiché : la Nuit se recharge à chaque retour (après une séance). */
+    active: boolean
     onstart: (lang: Lang, mode?: SessionMode) => void
     onplacement: (lang: Lang) => void
   } = $props()
@@ -36,10 +39,13 @@
     lang ? ($profiles ?? []).find((p) => p.lang === lang) : undefined
   )
   let data = $state<NightData | null>(null)
+  let shownLang: Lang | null = null
 
   $effect(() => {
     const p = profile
-    data = null
+    if (!active) return
+    if (p?.lang !== shownLang) data = null
+    shownLang = p?.lang ?? null
     if (!p) return
     let alive = true
     useLang(p.lang, p.prefs)

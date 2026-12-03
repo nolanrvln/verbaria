@@ -40,6 +40,10 @@
 
 <style>
   .tab-header {
+    position: sticky;
+    top: 0;
+    z-index: 8;
+    background: #0e1a33;
     display: flex;
     align-items: center;
     gap: 0.75rem;

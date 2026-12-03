@@ -12,8 +12,9 @@ const meaning = new Map(words.map((w) => [w.target[0], w.native.join(' / ')]))
 
 async function openDemo(page: Page) {
   await page.goto('./')
-  await page.getByLabel('Espagnol').check()
+  await page.getByLabel('Espagnol').click()
   await page.getByTestId('open-settings').click()
+  await page.locator('summary', { hasText: 'Données' }).click()
   await page.getByTestId('open-demo').click()
   await expect(page.getByRole('heading', { name: 'Essayer les exercices' })).toBeVisible()
   // Contenu chargé (première question affichée)
@@ -136,7 +137,7 @@ test.describe('écran de démonstration', () => {
 test('test de niveau jusqu’à un point de départ en A2', async ({ page }) => {
   await fakeSpeech(page)
   await page.goto('./')
-  await page.getByLabel('Espagnol').check()
+  await page.getByLabel('Espagnol').click()
   await page.getByRole('button', { name: 'Passer le test de niveau' }).click()
   for (let guard = 0; guard < 20; guard++) {
     const level = page.getByTestId('placement-level')
@@ -168,7 +169,7 @@ test('test de niveau jusqu’à un point de départ en A2', async ({ page }) => 
 test('séance de comètes', async ({ page }) => {
   await fakeSpeech(page)
   await page.goto('./')
-  await page.getByLabel('Espagnol').check()
+  await page.getByLabel('Espagnol').click()
   await page.getByRole('button', { name: 'Je débute' }).click()
   await expect(page.getByTestId('tonight')).toBeVisible()
   await expect(page.getByTestId('comets')).toHaveCount(0)

@@ -8,7 +8,8 @@
   import UpdateBanner from './UpdateBanner.svelte'
   import TabBar from './TabBar.svelte'
   import { nav, startNav } from './nav/router.svelte'
-  import DataScreen from './screens/DataScreen.svelte'
+  import { TABS, type Tab } from './nav/stack'
+  import SettingsScreen from '../features/settings/SettingsScreen.svelte'
   import TabHeader from './header/TabHeader.svelte'
   import SessionScreen from '../features/session/SessionScreen.svelte'
   import { EDITION, type SessionMode } from '../features/session/store'
@@ -29,6 +30,25 @@
   const lang = $derived($settings?.activeLang ?? null)
   const texts = $derived(textsFor(lang ? EDITION[lang] : 'uranographia'))
   const screen = $derived(nav.top)
+  /** Onglet affiché (aucun écran poussé par-dessus). */
+  const isActive = (tab: Tab) => screen === null && nav.state.tab === tab
+
+  // Animations réduites (invariant 7) : réglage de l'appli ou réglage du système.
+  const reduceQuery =
+    typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null
+  let systemLowMotion = $state(reduceQuery?.matches ?? false)
+  $effect(() => {
+    if (!reduceQuery) return
+    const update = () => (systemLowMotion = reduceQuery.matches)
+    reduceQuery.addEventListener('change', update)
+    return () => reduceQuery.removeEventListener('change', update)
+  })
+  $effect(() => {
+    document.documentElement.classList.toggle(
+      'low-motion',
+      Boolean($settings?.lowMotion) || systemLowMotion
+    )
+  })
 
   const startSession = (l: Lang, mode: SessionMode = 'daily') =>
     nav.push({ screen: 'session', lang: l, mode })
@@ -67,24 +87,52 @@
 {:else if screen?.screen === 'demo'}
   <DemoScreen onback={nav.back} />
 {:else if screen?.screen === 'settings'}
-  <DataScreen onback={nav.back} ondemo={() => nav.push({ screen: 'demo' })} />
-{:else}
-  <div class="with-tabs">
+  <SettingsScreen
+    {lang}
+    {texts}
+    {systemLowMotion}
+    onback={nav.back}
+    onplacement={openPlacement}
+    ondemo={() => nav.push({ screen: 'demo' })}
+  />
+{/if}
+
+<!-- Les onglets restent montés (masqués) sous les écrans poussés et entre eux : chacun
+     garde son contenu, ses sections ouvertes et sa position de défilement. -->
+{#if status === 'ready'}
+  <div class="with-tabs" hidden={screen !== null}>
     <TabHeader {lang} {texts} onsettings={() => nav.push({ screen: 'settings' })} />
-    {#if nav.state.tab === 'sky'}
-      <SkyTab {texts} />
-    {:else if nav.state.tab === 'familiar'}
-      <FamiliarTab {texts} />
-    {:else if nav.state.tab === 'register'}
-      <RegisterTab {lang} {texts} />
-    {:else}
-      <NightTab {lang} {texts} onstart={startSession} onplacement={openPlacement} />
-    {/if}
+    {#each TABS as tab (tab)}
+      <div hidden={tab !== nav.state.tab}>
+        {#if tab === 'sky'}
+          <SkyTab {texts} />
+        {:else if tab === 'familiar'}
+          <FamiliarTab {texts} />
+        {:else if tab === 'register'}
+          <RegisterTab {lang} {texts} active={isActive(tab)} />
+        {:else}
+          <NightTab
+            {lang}
+            {texts}
+            active={isActive(tab)}
+            onstart={startSession}
+            onplacement={openPlacement}
+          />
+        {/if}
+      </div>
+    {/each}
   </div>
-  <TabBar {texts} current={nav.state.tab} onselect={nav.selectTab} />
+  {#if !screen}<TabBar {texts} current={nav.state.tab} onselect={nav.selectTab} />{/if}
 {/if}
 
 <style>
+  :global(.low-motion *),
+  :global(.low-motion *::before),
+  :global(.low-motion *::after) {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
   .with-tabs {
     padding-bottom: calc(72px + env(safe-area-inset-bottom));
   }

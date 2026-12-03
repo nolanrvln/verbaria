@@ -5,7 +5,7 @@
 import { LANG_INFO } from '../../content/lang-info'
 import type { Lang } from '../../content/types'
 import { chunks, words } from './text'
-import { pickVoice } from './voice'
+import { isNatural, pickVoice, rankVoices } from './voice'
 
 export type VoiceStatus = 'pending' | 'ready' | 'none'
 
@@ -168,6 +168,15 @@ export function setVoice(name: string | null) {
 /** Change la vitesse de la langue en cours (l'enregistrement revient aux réglages). */
 export function setSpeed(value: number) {
   speed = value
+}
+
+/** Voix disponibles pour une langue (réglages), la mieux notée d'abord. */
+export function voicesFor(l: Lang): { name: string; natural: boolean }[] {
+  if (!supported()) return []
+  return rankVoices(speechSynthesis.getVoices(), LANG_INFO[l].bcp47).map((v) => ({
+    name: v.name,
+    natural: isNatural(v)
+  }))
 }
 
 /** Vrai la première fois seulement qu'on signale l'absence de voix pour une langue. */

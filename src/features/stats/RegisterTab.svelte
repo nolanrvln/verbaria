@@ -7,13 +7,18 @@
   import FunnelList from './FunnelList.svelte'
   import { loadRegister, type RegisterData } from './load'
 
-  let { lang, texts }: { lang: Lang | null; texts: Texts } = $props()
+  let { lang, texts, active }: { lang: Lang | null; texts: Texts; active: boolean } = $props()
 
   let data = $state<RegisterData | null>(null)
+  let shownLang: Lang | null = null
 
+  // Rechargé à chaque affichage ; l'ancien contenu reste en place pendant le calcul,
+  // pour garder la position de défilement.
   $effect(() => {
     const l = lang
-    data = null
+    if (!active) return
+    if (l !== shownLang) data = null
+    shownLang = l
     if (!l) return
     let alive = true
     void loadRegister(db, l, Date.now()).then((d) => {

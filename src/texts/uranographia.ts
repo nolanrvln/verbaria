@@ -6,6 +6,7 @@ import { data } from './fr/data'
 import { nav } from './fr/nav'
 import { night } from './fr/night'
 import { register } from './fr/register'
+import { settings } from './fr/settings'
 import { session } from './fr/session'
 
 export const uranographia = {
@@ -14,7 +15,8 @@ export const uranographia = {
   ...data,
   ...nav,
   ...night,
-  ...register
+  ...register,
+  ...settings
 } satisfies Record<string, unknown>
 
 export type Texts = typeof uranographia

@@ -45,6 +45,7 @@ async function exportFile(page: Page): Promise<{ name: string; data: Backup }> {
 test('aller-retour export/import par l’interface', async ({ page }) => {
   await page.goto('./')
   await page.getByTestId('open-settings').click()
+  await page.locator('summary', { hasText: 'Données' }).click()
 
   await importFile(page, 'fixture.json', fixture())
   const first = await exportFile(page)
@@ -66,6 +67,7 @@ test('aller-retour export/import par l’interface', async ({ page }) => {
 test('refuse clairement une sauvegarde plus récente', async ({ page }) => {
   await page.goto('./')
   await page.getByTestId('open-settings').click()
+  await page.locator('summary', { hasText: 'Données' }).click()
   await page.getByTestId('import-input').setInputFiles({
     name: 'futur.json',
     mimeType: 'application/json',

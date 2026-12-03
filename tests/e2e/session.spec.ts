@@ -56,7 +56,7 @@ test('première séance, révisions du lendemain, export', async ({ page }) => {
   await page.clock.install({ time: DAY1 })
   await page.goto('./')
 
-  await page.getByLabel('Espagnol').check()
+  await page.getByLabel('Espagnol').click()
   await page.getByRole('button', { name: 'Je débute' }).click()
   const tonight = page.getByTestId('tonight')
   await expect(tonight).toContainText('0 révision')
@@ -93,6 +93,7 @@ test('première séance, révisions du lendemain, export', async ({ page }) => {
 
   // Export : cartes et réponses
   await page.getByTestId('open-settings').click()
+  await page.locator('summary', { hasText: 'Données' }).click()
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Exporter' }).click()
   const file = await download

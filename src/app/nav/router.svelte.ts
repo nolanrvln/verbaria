@@ -32,7 +32,9 @@ function remember() {
 async function settle() {
   await tick()
   window.scrollTo(0, top(state) ? 0 : (scrolls[state.tab] ?? 0))
-  const title = document.querySelector<HTMLElement>('main h1')
+  const title = [...document.querySelectorAll<HTMLElement>('main h1')].find(
+    (h) => h.offsetParent !== null || h.classList.contains('visually-hidden')
+  )
   if (title) {
     title.tabIndex = -1
     title.focus({ preventScroll: true })
@@ -78,6 +80,8 @@ function onPopState(event: PopStateEvent) {
 /** À appeler une fois au démarrage : l'appli repart toujours de la Nuit. */
 export function startNav() {
   state = initialNav()
+  // La position de défilement est rendue par onglet ici, pas par le navigateur.
+  history.scrollRestoration = 'manual'
   history.replaceState(entry(0), '')
   window.addEventListener('popstate', onPopState)
 }

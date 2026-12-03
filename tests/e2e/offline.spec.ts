@@ -15,6 +15,7 @@ test('se charge, passe hors ligne, se recharge et marche encore', async ({ page,
   await page.reload()
   await expect(page.getByTestId('tab-night')).toBeVisible()
   await page.getByTestId('open-settings').click()
+  await page.locator('summary', { hasText: 'Données' }).click()
   await expect(page.getByTestId('last-export')).toBeVisible()
   await context.setOffline(false)
 })

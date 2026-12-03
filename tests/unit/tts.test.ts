@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { chunks, cleanText, words } from '../../src/features/tts/text'
-import { pickVoice, score, type VoiceLike } from '../../src/features/tts/voice'
+import {
+  isNatural,
+  pickVoice,
+  rankVoices,
+  score,
+  type VoiceLike
+} from '../../src/features/tts/voice'
 
 describe('voix : nettoyage du texte', () => {
   it.each([
@@ -53,5 +59,24 @@ describe('voix : choix', () => {
     expect(pickVoice(list, 'es-ES', 'Microsoft Pablo')?.name).toBe('Microsoft Pablo')
     expect(score(v('es_ES', 'es_ES'), 'es-ES')).toBeGreaterThanOrEqual(100)
     expect(pickVoice(list.slice(0, 2), 'it-IT')).toBeNull()
+  })
+})
+
+describe('voix proposées dans les réglages', () => {
+  it('classe les voix de la langue, naturelles en tête', () => {
+    const voices = [
+      { name: 'eSpeak Spanish', lang: 'es-ES', localService: true },
+      { name: 'Google español', lang: 'es-ES', localService: false },
+      { name: 'Microsoft Elvira Online (Natural)', lang: 'es-ES', localService: false },
+      { name: 'Alice', lang: 'it-IT', localService: true }
+    ]
+    expect(rankVoices(voices, 'es-ES').map((v) => v.name)).toEqual([
+      'Microsoft Elvira Online (Natural)',
+      'Google español',
+      'eSpeak Spanish'
+    ])
+    expect(voices.filter(isNatural).map((v) => v.name)).toEqual([
+      'Microsoft Elvira Online (Natural)'
+    ])
   })
 })
