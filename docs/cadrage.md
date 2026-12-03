@@ -87,6 +87,8 @@ Chaque chantier produit le document `chantiers/<n>-<nom>.md` dans le projet.
 | D8 | **Italien : modèle direct `Helsinki-NLP/opus-tatoeba-fr-it`**, converti en ONNX quantifié, dans le même pipeline que l'espagnol. Le rapport disait à tort qu'il n'existait pas de modèle direct. Modèles écartés : ceux de Firefox (plus légers, mais ils passent par l'anglais, donc ils perdent le genre et le tu/vous) et l'API de traduction de Chrome (ordinateur seulement). | Le modèle est entraîné sur des phrases courtes, comme celles du journal. |
 | D9 | **Interface en français uniquement.** Le catalogue de textes est organisé par édition (Uranographia, Toledo, Sidereus). | Plusieurs langues d'interface ne servent à personne aujourd'hui. |
 | D10 | **Figures : une table thème → figure dans le contenu.** `check-content` vérifie qu'une figure n'apparaît jamais deux fois dans un même hémisphère, et signale les thèmes de moins de 5 mots, à fusionner. Si un hémisphère dépasse 25 thèmes, on dessine des figures en plus. | En moyenne, il y a environ 17 thèmes par niveau pour 25 figures. |
+| D11 | **Mots sautés par le test de niveau : « présumés connus ».** Le point de départ est un rang dans l'ordre d'apprentissage (premier mot de la tranche ratée). Un mot placé avant lui et sans carte n'est jamais proposé comme nouveau et ne crée aucune carte (`isPresumedKnown`). Refaire le test ne supprime aucune carte. | On ne réapprend pas ce qu'on sait, et le familier et le ciel peuvent compter ces mots à part. |
+| D12 | **Dictée sans voix et comètes.** Sans voix pour la langue, la Dictée est posée comme « Écrire », et la réponse garde l'exercice réellement présenté. Une carte est une **comète** quand elle a été ratée au moins 6 fois et que sa stabilité reste sous 21 jours ; elle est **capturée** dès qu'elle atteint 21 jours. La séance de comètes ne travaille que ces cartes, dues ou non. | Une comète doit pouvoir être rattrapée, sinon le marquage ne sert à rien. |
 
 **Dessin final des familiers hors de la V1** : confirmé.
 
@@ -110,6 +112,7 @@ Chaque chantier produit le document `chantiers/<n>-<nom>.md` dans le projet.
 | 2026-12-01 | Le dessin final des familiers passe en V2, derrière une interface stable. | Cadrage |
 | 2026-12-01 | D1 à D10 et R1 à R5 adoptés. | Revue externe |
 | 2026-12-01 | R6 adopté ; prompt de J0 rédigé (`prompts/J0-socle.md`). | Préparation de J0 |
+| 2026-12-03 | D11 et D12 adoptés (présumés connus, Dictée sans voix, comètes). | Prompt J2a |
 
 ## 9. Règles de travail
 

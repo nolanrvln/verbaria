@@ -37,6 +37,21 @@ function upgradeProfile(p: Row) {
   p.prefs = { newPerDay: 6, maxReviews: 150, ...prefs }
 }
 
+// v2 → v3
+function upgradeReviewV3(r: Row) {
+  r.presented ??= null
+  r.selfRated ??= false
+}
+function upgradeProfileV3(p: Row) {
+  if (p.placement && typeof p.placement === 'object') {
+    const placement = p.placement as Row
+    p.placement = { ...placement, startRank: placement.startRank ?? null }
+  }
+}
+function upgradeSettingsV3(s: Row) {
+  s.micNotice ??= null
+}
+
 export const SCHEMA_STEPS: readonly SchemaStep[] = [
   {
     version: 1,
@@ -67,6 +82,24 @@ export const SCHEMA_STEPS: readonly SchemaStep[] = [
       reviews: (tables.reviews ?? []).map((r) => copyWith(r, upgradeReview)),
       cards: (tables.cards ?? []).map((c) => copyWith(c, upgradeCard)),
       profiles: (tables.profiles ?? []).map((p) => copyWith(p, upgradeProfile))
+    })
+  },
+  {
+    // J2a : exercice réellement présenté et auto-évaluation dans les réponses ; rang du
+    // point de départ dans le placement (null = premier mot du niveau) ; choix sur l'avis
+    // du micro dans les réglages.
+    version: 3,
+    stores: {},
+    upgrade: async (tx) => {
+      await tx.table('reviews').toCollection().modify(upgradeReviewV3)
+      await tx.table('profiles').toCollection().modify(upgradeProfileV3)
+      await tx.table('settings').toCollection().modify(upgradeSettingsV3)
+    },
+    migrateExport: (tables) => ({
+      ...tables,
+      reviews: (tables.reviews ?? []).map((r) => copyWith(r, upgradeReviewV3)),
+      profiles: (tables.profiles ?? []).map((p) => copyWith(p, upgradeProfileV3)),
+      settings: (tables.settings ?? []).map((s) => copyWith(s, upgradeSettingsV3))
     })
   }
 ]

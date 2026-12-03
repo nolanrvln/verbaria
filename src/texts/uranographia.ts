@@ -42,6 +42,7 @@ export const uranographia = {
     ok: 'Juste',
     accent: 'Presque : erreur d’accent',
     article: 'Presque : article manquant ou faux',
+    close: 'Presque',
     wrong: 'Faux'
   },
   withHint: 'Juste, avec un indice : compte comme « presque ».',

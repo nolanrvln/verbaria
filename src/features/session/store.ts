@@ -21,7 +21,7 @@ export async function startAsBeginner(db: VerbariaDb, lang: Lang, now: number) {
   const profile: ProfileRow = {
     lang,
     edition: EDITION[lang],
-    placement: { level: 'A1', testedAt: now },
+    placement: { level: 'A1', testedAt: now, startRank: 0 },
     prefs: { ...DEFAULT_PREFS }
   }
   await db.profiles.put(profile)
@@ -85,6 +85,9 @@ export interface AnswerRecord {
   hint: Hint
   rating: Rating
   durationMs: number
+  /** Exercice réellement posé quand il diffère de la carte. */
+  presented?: Exercise | null
+  selfRated?: boolean
 }
 
 export interface Saved {
@@ -115,7 +118,9 @@ export async function recordAnswer(
       hint: answer.hint,
       rating: answer.rating,
       durationMs: Math.round(answer.durationMs),
-      expected: answer.correction.expected
+      expected: answer.correction.expected,
+      presented: answer.presented ?? null,
+      selfRated: answer.selfRated ?? false
     })
     const all = await db.cards.where('wordId').equals(card.wordId).toArray()
     for (const ex of exercisesToUnlock(all, wordExercises(item.word, content))) {

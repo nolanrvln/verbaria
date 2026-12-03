@@ -21,11 +21,18 @@ export interface SettingsRow {
   key: 'global'
   activeLang: Lang | null
   lowMotion: boolean
+  /** Avis sur l'audio envoyé à Google avant le premier usage du micro ; null tant qu'il n'a pas été montré. */
+  micNotice: 'accepted' | 'declined' | null
 }
 
 export interface Placement {
   level: Level
   testedAt: number
+  /**
+   * Rang (ordre d'apprentissage) du point de départ. Les mots de rang inférieur sans carte
+   * sont « présumés connus » (D11). null : premier mot du niveau (profils d'avant v3).
+   */
+  startRank: number | null
 }
 
 /** Un profil par langue étudiée. */
@@ -65,8 +72,11 @@ export interface CardRow {
   createdAt: number
 }
 
-/** Verdict de la correction : juste, accent oublié, article manquant ou faux, faux. */
-export type Verdict = 'ok' | 'accent' | 'article' | 'wrong'
+/**
+ * Verdict de la correction : juste, accent oublié, article manquant ou faux, presque
+ * (Répétition : de 60 à 85 % des mots), faux.
+ */
+export type Verdict = 'ok' | 'accent' | 'article' | 'close' | 'wrong'
 /** Indice demandé : 0 aucun, 1 initiales, 2 moitié des lettres. */
 export type Hint = 0 | 1 | 2
 /** Note FSRS : 1 à revoir, 2 difficile, 3 correct, 4 facile. */
@@ -85,6 +95,10 @@ export interface ReviewRow {
   durationMs: number
   /** Forme attendue quand la réponse est un synonyme accepté (« on attendait… »), sinon null. */
   expected: string | null
+  /** Exercice réellement posé quand il diffère de la carte (Dictée posée comme Écrire), sinon null. */
+  presented: Exercise | null
+  /** La note vient d'une auto-évaluation (Répétition sans reconnaissance vocale). */
+  selfRated: boolean
 }
 
 /** Un familier par langue (les autres champs viendront par migration). */

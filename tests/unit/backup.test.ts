@@ -54,7 +54,7 @@ describe('aller-retour', () => {
     // La meta importée garde l'état de stockage de l'appareil (aucune ligne avant : null).
     const after = await dump(db)
     expect({ ...after, meta: before.meta }).toEqual(before)
-    expect(summarize(parsed.file)).toMatchObject({ cards: 3, reviews: 4 })
+    expect(summarize(parsed.file)).toMatchObject({ cards: 4, reviews: 6 })
   })
 
   it('un import qui échoue ne touche à rien', async () => {
@@ -103,7 +103,7 @@ describe('export de secours', () => {
     await fill(db, fixture().tables)
     db.close()
     const raw = await readRawDatabase(db.name)
-    expect(raw.cards).toHaveLength(3)
+    expect(raw.cards).toHaveLength(4)
     expect(Object.keys(raw).sort()).toEqual(Object.keys(fixture().tables).sort())
   })
 })

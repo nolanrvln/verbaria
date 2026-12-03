@@ -3,7 +3,12 @@ import { touchMeta, updateMeta } from '../db/meta'
 import type { SettingsRow } from '../db/types'
 import { readPersistence, requestPersistence } from '../features/backup/persist'
 
-const DEFAULT_SETTINGS: SettingsRow = { key: 'global', activeLang: null, lowMotion: false }
+const DEFAULT_SETTINGS: SettingsRow = {
+  key: 'global',
+  activeLang: null,
+  lowMotion: false,
+  micNotice: null
+}
 
 /**
  * Ouvre et migre la base avant tout affichage, puis prépare l'état minimal.

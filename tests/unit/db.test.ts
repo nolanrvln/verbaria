@@ -26,6 +26,18 @@ describe('schéma et migrations', () => {
     })
   }
 
+  it('v2 → v3 : exercice présenté, auto-évaluation, rang de départ, avis micro', () => {
+    const source = loadFixture(2).tables
+    const out = migrateExportTables(source, 2)
+    for (const r of out.reviews ?? [])
+      expect(r).toMatchObject({ presented: null, selfRated: false })
+    expect(out.profiles?.[0]).toMatchObject({ placement: { level: 'A2', startRank: null } })
+    expect(out.profiles?.[1]).toMatchObject({ placement: null })
+    expect(out.settings?.[0]).toMatchObject({ micNotice: null })
+    // La fixture source n'est pas modifiée (copie profonde du placement)
+    expect(source.profiles?.[0]).not.toHaveProperty('placement.startRank')
+  })
+
   it('la fixture de la version courante couvre toutes les tables', () => {
     const fixture = loadFixture(SCHEMA_VERSION)
     const db = freshDb()

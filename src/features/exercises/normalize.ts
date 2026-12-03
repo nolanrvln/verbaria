@@ -18,7 +18,7 @@ export function normalize(s: string): string {
 export const ARTICLE =
   /^((el|la|los|las|un|una|unos|unas|il|lo|i|gli|le|uno|dei|degli|delle) |(l|un)['’])/
 
-const RANK: Record<Verdict, number> = { ok: 3, accent: 2, article: 1, wrong: 0 }
+const RANK: Record<Verdict, number> = { ok: 3, accent: 2, article: 1, close: 1, wrong: 0 }
 
 /** Le meilleur des deux verdicts. */
 export const better = (a: Verdict, b: Verdict): Verdict => (RANK[b] > RANK[a] ? b : a)
