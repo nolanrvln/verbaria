@@ -1,0 +1,140 @@
+import { describe, expect, it } from 'vitest'
+import { indexContent } from '../../src/content/load'
+import type { Word, WordId } from '../../src/content/types'
+import type { CardRow, Exercise } from '../../src/db/types'
+import { pickTip, type TipContext } from '../../src/features/night/tips'
+import { moonPhase, observedNights, streak } from '../../src/features/stats/nights'
+import { cardsByWord, isConstellationComplete, skyOverview } from '../../src/features/stats/sky'
+import { startAsBeginner } from '../../src/features/session/store'
+import { freshDb } from './helpers'
+
+const at = (iso: string) => new Date(iso).getTime()
+
+const word = (target: string, rank: number, theme = 'casa'): Word => ({
+  id: `es:${target}`,
+  lang: 'es',
+  level: 'A1',
+  theme,
+  type: 'n',
+  rank,
+  target: [target],
+  native: [target],
+  ex: '',
+  exFr: ''
+})
+
+const card = (wordId: WordId, exercise: Exercise, patch: Partial<CardRow> = {}): CardRow => ({
+  wordId,
+  exercise,
+  lang: 'es',
+  due: 0,
+  stability: 1,
+  difficulty: 5,
+  scheduledDays: 1,
+  learningSteps: 0,
+  reps: 1,
+  lapses: 0,
+  state: 2,
+  lastReview: 0,
+  createdAt: 0,
+  ...patch
+})
+
+describe('nuits d’observation et série', () => {
+  const reviews = [
+    { lang: 'es' as const, at: at('2026-03-08T21:00:00') },
+    { lang: 'es' as const, at: at('2026-03-10T03:30:00') }, // avant 4 h : nuit du 9
+    { lang: 'es' as const, at: at('2026-03-10T20:00:00') },
+    { lang: 'es' as const, at: at('2026-03-10T22:00:00') },
+    { lang: 'it' as const, at: at('2026-03-07T20:00:00') }
+  ]
+
+  it('une nuit par journée de 4 h à 4 h, dans la langue seulement', () => {
+    expect(observedNights(reviews, 'es')).toEqual(['2026-03-08', '2026-03-09', '2026-03-10'])
+    expect(observedNights(reviews, 'it')).toEqual(['2026-03-07'])
+  })
+
+  it('série jusqu’à aujourd’hui, ou jusqu’à hier tant que la nuit n’est pas finie', () => {
+    const nights = observedNights(reviews, 'es')
+    expect(streak(nights, at('2026-03-10T23:00:00'))).toBe(3)
+    expect(streak(nights, at('2026-03-11T03:59:00'))).toBe(3)
+    expect(streak(nights, at('2026-03-11T20:00:00'))).toBe(3)
+    expect(streak(nights, at('2026-03-12T20:00:00'))).toBe(0)
+  })
+
+  it('traverse le changement d’heure', () => {
+    const nights = ['2026-03-28', '2026-03-29', '2026-03-30']
+    expect(streak(nights, at('2026-03-30T22:00:00'))).toBe(3)
+  })
+
+  it('la lune est pleine au 7ᵉ jour', () => {
+    expect(moonPhase(0)).toBe(0)
+    expect(moonPhase(7)).toBe(1)
+    expect(moonPhase(12)).toBe(1)
+  })
+})
+
+describe('constellations', () => {
+  const words = [word('uno', 0), word('dos', 1), word('tres', 2)]
+
+  it('achevée : tous les mots écrits sans aide ou présumés connus', () => {
+    const written = (id: WordId) => [card(id, 1), card(id, 2, { stability: 4 })]
+    const all = cardsByWord(words.flatMap((w) => written(w.id)))
+    expect(isConstellationComplete(words, all, 0)).toBe(true)
+
+    // « uno » présumé connu (avant le point de départ, sans carte)
+    const some = cardsByWord([...written('es:dos'), ...written('es:tres')])
+    expect(isConstellationComplete(words, some, 1)).toBe(true)
+    expect(isConstellationComplete(words, some, 0)).toBe(false)
+
+    // Reconnaître retenu ne suffit pas
+    const recognized = cardsByWord(words.map((w) => card(w.id, 1, { stability: 30 })))
+    expect(isConstellationComplete(words, recognized, 0)).toBe(false)
+    expect(isConstellationComplete([], all, 0)).toBe(false)
+  })
+
+  it('aperçu du ciel : étoiles, constellations, comètes', () => {
+    const content = indexContent('es', [...words, word('rojo', 3, 'colores')])
+    const cards = [
+      card('es:rojo', 1),
+      card('es:rojo', 2, { stability: 5 }),
+      card('es:uno', 1, { lapses: 7, stability: 2 }),
+      card('es:fantasma', 1)
+    ]
+    expect(skyOverview(content, cards, 0)).toEqual({
+      discovered: 2,
+      complete: 1,
+      constellations: 2,
+      comets: 1
+    })
+  })
+})
+
+describe('conseils de la Nuit', () => {
+  const base: TipContext = { placement: 'test', started: 50, comets: 0, noVoice: false }
+  const now = at('2026-03-10T20:00:00')
+
+  it('un seul conseil, dans l’ordre des règles', () => {
+    expect(pickTip(base, {}, now)).toBeNull()
+    expect(pickTip({ ...base, noVoice: true, comets: 3 }, {}, now)).toBe('comets')
+    expect(pickTip({ ...base, placement: 'beginner', started: 5, comets: 9 }, {}, now)).toBe(
+      'placement'
+    )
+    expect(pickTip({ ...base, placement: 'beginner', started: 20 }, {}, now)).toBeNull()
+    expect(pickTip({ ...base, placement: null, started: 0 }, {}, now)).toBe('placement')
+    expect(pickTip({ ...base, comets: 2, noVoice: true }, {}, now)).toBe('no-voice')
+  })
+
+  it('un conseil écarté laisse place au suivant, puis revient le lendemain à 4 h', () => {
+    const ctx = { ...base, comets: 4, noVoice: true }
+    const dismissed = { comets: '2026-03-10' }
+    expect(pickTip(ctx, dismissed, now)).toBe('no-voice')
+    expect(pickTip(ctx, dismissed, at('2026-03-11T03:00:00'))).toBe('no-voice')
+    expect(pickTip(ctx, dismissed, at('2026-03-11T04:00:00'))).toBe('comets')
+  })
+
+  it('« Je débute » enregistre un placement d’origine « beginner »', async () => {
+    const profile = await startAsBeginner(freshDb(), 'es', now)
+    expect(profile.placement).toMatchObject({ level: 'A1', startRank: 0, source: 'beginner' })
+  })
+})
