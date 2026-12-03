@@ -126,7 +126,7 @@ describe('magnitude, comètes, mots écrits sans aide', () => {
   })
   it('comète à 6 échecs ; écrit sans aide quand Écrire est retenu', () => {
     expect(isComet(card('es:a', 1, { lapses: 5 }))).toBe(false)
-    expect(isComet(card('es:a', 1, { lapses: 6 }))).toBe(true)
+    expect(isComet(card('es:a', 1, { lapses: 6, stability: 3 }))).toBe(true)
     expect(isWrittenUnaided([card('es:a', 1, { stability: 30 })])).toBe(false)
     expect(isWrittenUnaided([card('es:a', 2, { stability: 4 })])).toBe(true)
   })

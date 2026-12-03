@@ -26,7 +26,13 @@ export function magnitude(
   return Math.max(2, 7 - passed)
 }
 
-export const isComet = (card: CardRow): boolean => card.lapses >= COMET_LAPSES
+/** Comète (D12) : ratée au moins 6 fois et stabilité encore sous 21 jours. */
+export const isComet = (card: CardRow): boolean =>
+  card.lapses >= COMET_LAPSES && card.stability < MASTERED_DAYS
+
+/** Comète capturée : ratée au moins 6 fois, mais sa stabilité a atteint 21 jours. */
+export const isCapturedComet = (card: CardRow): boolean =>
+  card.lapses >= COMET_LAPSES && card.stability >= MASTERED_DAYS
 
 /** Le mot s'écrit sans aide quand sa carte Écrire est retenue. */
 export const isWrittenUnaided = (cards: readonly CardRow[]): boolean =>

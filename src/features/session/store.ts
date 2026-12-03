@@ -1,12 +1,23 @@
 // Lien entre le domaine (fonctions pures) et la base : profil, préparation de la séance,
 // enregistrement d'une réponse avec déblocage.
 import type { VerbariaDb } from '../../db/db'
-import type { CardRow, Edition, Exercise, Hint, ProfileRow, Rating } from '../../db/types'
+import type {
+  CardRow,
+  Edition,
+  Exercise,
+  Hint,
+  Placement,
+  ProfileRow,
+  Rating
+} from '../../db/types'
 import type { LangContent } from '../../content/load'
 import type { Lang, Word } from '../../content/types'
 import { wordExercises } from '../exercises/catalog'
 import type { Correction } from '../exercises/types'
+import { startRankOf } from '../placement/rules'
 import { EX } from '../srs/exercises'
+import { planComets } from '../srs/focus'
+import { isComet } from '../srs/mastery'
 import { AGAIN_WITHIN_MS, DEFAULT_PREFS, estimateMinutes, planSession } from '../srs/queue'
 import { newCard, review } from '../srs/scheduler'
 import { exercisesToUnlock, UNLOCK_DELAY_MS } from '../srs/unlock'
@@ -32,12 +43,17 @@ export async function setActiveLang(db: VerbariaDb, lang: Lang) {
   await db.settings.update('global', { activeLang: lang })
 }
 
-/** Mots dans l'ordre d'apprentissage, à partir du niveau de départ. */
+/**
+ * Mots dans l'ordre d'apprentissage, à partir du point de départ. Les mots placés avant
+ * sont présumés connus (D11) : jamais proposés comme nouveaux.
+ */
 export function learningOrder(content: LangContent, profile: ProfileRow): Word[] {
-  const level = profile.placement?.level ?? 'A1'
-  const start = content.words.findIndex((w) => w.level === level)
-  return content.words.slice(Math.max(0, start))
+  const start = startRankOf(profile.placement, content.words)
+  return content.words.filter((w) => w.rank >= start)
 }
+
+/** Séance du jour, ou séance qui ne travaille que les comètes. */
+export type SessionMode = 'daily' | 'comets'
 
 export interface SessionItem {
   word: Word
@@ -57,12 +73,16 @@ export async function prepareSession(
   db: VerbariaDb,
   content: LangContent,
   profile: ProfileRow,
-  now: number
+  now: number,
+  mode: SessionMode = 'daily'
 ): Promise<Prepared> {
   const cards = await db.cards.where('lang').equals(content.lang).toArray()
   const known = cards.filter((c) => content.byId.has(c.wordId))
   const order = learningOrder(content, profile).map((w) => w.id)
-  const plan = planSession({ cards: known, order, prefs: profile.prefs, now })
+  const plan =
+    mode === 'comets'
+      ? planComets(known, profile.prefs)
+      : planSession({ cards: known, order, prefs: profile.prefs, now })
   const items: SessionItem[] = []
   for (const card of plan.reviews) {
     const word = content.byId.get(card.wordId)
@@ -78,6 +98,26 @@ export async function prepareSession(
     fresh: plan.fresh.length,
     minutes: estimateMinutes(plan.reviews.length, plan.fresh.length)
   }
+}
+
+/** Nombre de comètes de la langue (mots connus du contenu). */
+export async function countComets(db: VerbariaDb, content: LangContent): Promise<number> {
+  const cards = await db.cards.where('lang').equals(content.lang).toArray()
+  return cards.filter((c) => content.byId.has(c.wordId) && isComet(c)).length
+}
+
+/** Test de niveau (refait ou non) : remplace le placement, ne supprime aucune carte. */
+export async function savePlacement(
+  db: VerbariaDb,
+  lang: Lang,
+  placement: Placement
+): Promise<ProfileRow> {
+  const current = await getProfile(db, lang)
+  const profile: ProfileRow = current
+    ? { ...current, placement }
+    : { lang, edition: EDITION[lang], placement, prefs: { ...DEFAULT_PREFS } }
+  await db.profiles.put(profile)
+  return profile
 }
 
 export interface AnswerRecord {
