@@ -31,11 +31,11 @@
   const canListen = $derived(voice.status !== 'none')
 
   onMount(async () => {
-    useLang(lang)
     try {
       const content = await loadContent(lang)
       const profile = await getProfile(db, lang)
       if (!profile) throw new Error('Profil introuvable')
+      useLang(lang, profile.prefs)
       const { items, learnerLevel } = await prepareSession(db, content, profile, Date.now(), mode)
       run = new SessionRun(items, {
         content,

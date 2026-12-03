@@ -35,7 +35,8 @@
 
   $effect(() => {
     if (!lang) return
-    useLang(lang)
+    const current = lang
+    void db.profiles.get(current).then((p) => useLang(current, p?.prefs))
     error = ''
     loadContent(lang)
       .then((c) => {

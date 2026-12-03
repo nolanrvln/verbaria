@@ -1,5 +1,6 @@
 // Lecture vocale via le navigateur (Web Speech API), portée de tts.js :
-// meilleure voix choisie d'office (réglable par langue), longs textes découpés,
+// meilleure voix choisie d'office (réglable par langue, dans les réglages du profil),
+// longs textes découpés,
 // lecture relancée après une mise en veille. `voice.status` dit si l'écoute est possible.
 import { LANG_INFO } from '../../content/lang-info'
 import type { Lang } from '../../content/types'
@@ -24,6 +25,8 @@ export const voice = {
 
 let lang: Lang = 'es'
 let current: SpeechSynthesisVoice | null = null
+/** Voix choisie dans les réglages (null = choix automatique) et vitesse (profil, v4). */
+let chosen: string | null = null
 let speed = 1
 let token = 0
 let keepAlive: ReturnType<typeof setInterval> | undefined
@@ -44,14 +47,23 @@ function storage(key: string, value?: string): string | null {
 function refresh() {
   if (!supported()) return
   const target = LANG_INFO[lang].bcp47
-  current = pickVoice(speechSynthesis.getVoices(), target, storage(`verbaria:voice:${lang}`))
+  current = pickVoice(speechSynthesis.getVoices(), target, chosen)
   if (current) state.status = 'ready'
 }
 
-/** Prépare la voix d'une langue. Sans voix après ~4 s, le statut passe à « none ». */
-export function useLang(next: Lang) {
+export interface VoicePrefs {
+  voice: string | null
+  speed: number
+}
+
+/**
+ * Prépare la voix d'une langue, avec les réglages de son profil. Sans voix après ~4 s,
+ * le statut passe à « none ».
+ */
+export function useLang(next: Lang, prefs: VoicePrefs = { voice: null, speed: 1 }) {
   lang = next
-  speed = Number(storage(`verbaria:speed:${lang}`) ?? 1) || 1
+  chosen = prefs.voice
+  speed = prefs.speed || 1
   current = null
   state.status = 'pending'
   if (!supported()) {
@@ -147,14 +159,15 @@ export function speak(text: string, rate = 0.9, options: SpeakOptions = {}): Pro
 export const speakSlow = (text: string, key = `slow:${text}`) =>
   speak(text, 0.7, { key, pieces: words(text), gap: 350 })
 
-export function setVoice(name: string) {
-  storage(`verbaria:voice:${lang}`, name)
+/** Change la voix de la langue en cours (l'enregistrement revient aux réglages). */
+export function setVoice(name: string | null) {
+  chosen = name
   refresh()
 }
 
+/** Change la vitesse de la langue en cours (l'enregistrement revient aux réglages). */
 export function setSpeed(value: number) {
   speed = value
-  storage(`verbaria:speed:${lang}`, String(value))
 }
 
 /** Vrai la première fois seulement qu'on signale l'absence de voix pour une langue. */
