@@ -12,3 +12,5 @@ scripts/check-content.mjs
 scripts/make-icons.mjs
 # Copie du cadrage (document de pilotage, tenu hors du dépôt)
 docs/cadrage.md
+# Rapport de référence, copié tel quel du prototype
+docs/rapport-de-reference.md
