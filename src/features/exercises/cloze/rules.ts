@@ -45,8 +45,16 @@ function candidates(word: Word, conj: ConjugationEngine | null): string[] {
   return [...out].filter((c) => c.length >= 2).sort((a, b) => b.length - a.length)
 }
 
+// Résultat gardé par mot (la recherche conjugue le verbe à tous les temps)
+const found = new WeakMap<Word, Cloze | null>()
+
 /** Trou de la phrase d'exemple, ou null si le mot n'y est pas retrouvé. */
 export function findCloze(word: Word, conj: ConjugationEngine | null): Cloze | null {
+  if (!found.has(word)) found.set(word, search(word, conj))
+  return found.get(word) ?? null
+}
+
+function search(word: Word, conj: ConjugationEngine | null): Cloze | null {
   if (!word.ex) return null
   for (const c of candidates(word, conj)) {
     const re = new RegExp(`(?<!\\p{L})${escape(c)}(?!\\p{L})`, 'iu')

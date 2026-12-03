@@ -28,4 +28,19 @@ for (const v of verbs) {
   if (f) { conj++; if (process.argv.includes('-v') && (!only || v.level === only)) console.log(v.target[0].padEnd(12), f.join(', ')) }
 }
 console.log(`Verbes : ${verbs.length}, conjugables : ${conj}`)
+
+// R4 : paires de synonymes (même traduction française), en avertissement seulement.
+// Même normalisation que src/features/exercises/normalize.ts.
+const norm = s => s.toLowerCase().replace(/[¿?¡!.,;:«»"()]/g, " ").replace(/\s+/g, " ").trim()
+const byNative = new Map()
+for (const w of words) for (const k of new Set(w.native.map(norm))) byNative.set(k, [...(byNative.get(k) ?? []), w])
+let pairs = 0
+for (const [fr, list] of byNative) {
+  for (let i = 0; i < list.length; i++)
+    for (let j = i + 1; j < list.length; j++) {
+      pairs++
+      console.log(`AVERTISSEMENT synonymes « ${fr} » : ${list[i].target[0]} (${list[i].level}) / ${list[j].target[0]} (${list[j].level})`)
+    }
+}
+console.log(`Paires de synonymes (R4) : ${pairs}`)
 process.exit(errors ? 1 : 0)

@@ -6,7 +6,7 @@
   import ImportPanel from '../../features/backup/ImportPanel.svelte'
   import { t } from '../../texts'
 
-  let { onback }: { onback: () => void } = $props()
+  let { onback, ondemo }: { onback: () => void; ondemo: () => void } = $props()
 
   const meta = liveQuery(() => db.meta.get('app'))
 
@@ -36,4 +36,8 @@
     <ExportButton />
     <ImportPanel />
   </div>
+
+  <button type="button" class="secondary" data-testid="open-demo" onclick={ondemo}>
+    {t.demoOpen}
+  </button>
 </main>
