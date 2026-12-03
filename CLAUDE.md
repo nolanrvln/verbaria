@@ -8,6 +8,7 @@
 - Modifier les fichiers par petites éditions, jamais en réécrivant un fichier entier par script. Fins de ligne LF.
 - Chaque fonctionnalité arrive avec ses tests. `npm run verify` (lint, types, tests, contenu, build) doit passer avant chaque commit.
 - Le prototype `../verbaria` est en lecture seule.
+- Pas de pull request : une fois `npm run verify` vert sur la branche, fusion de `main` en avance rapide, puis push ; la CI et Pages partent de `main`.
 
 ## Repères
 
