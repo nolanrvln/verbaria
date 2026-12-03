@@ -19,8 +19,15 @@
   let {
     lang,
     mode = 'daily',
-    onexit
-  }: { lang: Lang; mode?: SessionMode; onexit: () => void } = $props()
+    onexit,
+    guardBack
+  }: {
+    lang: Lang
+    mode?: SessionMode
+    onexit: () => void
+    /** Installe une garde sur le bouton retour d'Android ; renvoie de quoi la retirer. */
+    guardBack?: (canLeave: () => boolean) => () => void
+  } = $props()
 
   const texts = $derived(textsFor(EDITION[lang]))
   let run = $state<SessionRun | null>(null)
@@ -61,10 +68,20 @@
     if (canListen && run.question) void speak(run.question.speakText)
   }
 
-  function askQuit() {
-    if (run && run.tally.answers > 0 && run.phase !== 'done') quitting = true
-    else onexit()
+  /** Vrai si l'on peut sortir tout de suite ; sinon, ouvre la confirmation. */
+  function canLeave(): boolean {
+    if (run && run.tally.answers > 0 && run.phase !== 'done') {
+      quitting = true
+      return false
+    }
+    return true
   }
+
+  function askQuit() {
+    if (canLeave()) onexit()
+  }
+
+  $effect(() => guardBack?.(canLeave))
 
   const View = $derived(run?.item ? viewFor(run.item.card.exercise) : undefined)
 </script>

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 
 // Fixture de la version courante : l'export la restitue à l'identique.
-const FIXTURE = new URL('../fixtures/db-v3.json', import.meta.url)
+const FIXTURE = new URL('../fixtures/db-v4.json', import.meta.url)
 
 type Tables = Record<string, unknown[]>
 interface Backup {
