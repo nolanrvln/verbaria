@@ -37,6 +37,7 @@ export const uranographia = {
   clozeGap: 'mot manquant',
   dictationAsk: (lang: string) => `Écrivez le mot ${lang.toLowerCase()} que vous entendez`,
   listenAgain: 'Réécouter',
+  conjugationAsk: 'Conjuguez (avec le pronom réfléchi s’il y en a un)',
   echoAsk: 'Écoutez, puis répétez la phrase',
   echoRead: 'Lisez la phrase à voix haute',
   speakNow: '🎙 Parler',

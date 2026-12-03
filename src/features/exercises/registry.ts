@@ -6,6 +6,7 @@ import type { Lang } from '../../content/types'
 import type { Texts } from '../../texts'
 import { EX } from '../srs/exercises'
 import ClozeView from './cloze/ClozeView.svelte'
+import ConjugationView from './conjugation/ConjugationView.svelte'
 import DictationView from './dictation/DictationView.svelte'
 import EchoView from './echo/EchoView.svelte'
 import RecognizeView from './recognize/RecognizeView.svelte'
@@ -31,7 +32,8 @@ const VIEWS: Partial<Record<Exercise, Component<QuestionProps>>> = {
   [EX.write]: WriteView as unknown as Component<QuestionProps>,
   [EX.cloze]: ClozeView as unknown as Component<QuestionProps>,
   [EX.dictation]: DictationView as unknown as Component<QuestionProps>,
-  [EX.echo]: EchoView as unknown as Component<QuestionProps>
+  [EX.echo]: EchoView as unknown as Component<QuestionProps>,
+  [EX.conjugation]: ConjugationView as unknown as Component<QuestionProps>
 }
 
 export const viewFor = (exercise: Exercise): Component<QuestionProps> | undefined => VIEWS[exercise]
