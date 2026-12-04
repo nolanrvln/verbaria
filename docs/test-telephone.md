@@ -111,6 +111,45 @@ Tout se teste sans attendre : **Données → Essayer les exercices** présente c
     - Le bouton « ☄ Travailler mes comètes » n'apparaît qu'à partir de 3 cartes ratées au moins 6 fois. Pour le tester tôt, avec `chrome://inspect`, mettre `lapses: 7` et `stability: 2` sur 3 cartes de la table `cards`, puis recharger.
     - La séance ne contient que ces cartes, même si elles ne sont pas dues.
 
+## Vérifications J2b : navigation, Nuit, Registre, Réglages
+
+Depuis J2b, l'écran « Données » est dans **⚙ Réglages → Données** (avec « Essayer les exercices »). Le bouton Comètes apparaît dès la première comète.
+
+21. **Retour Android**
+    - Nuit → Registre → Ciel → Familier, puis le bouton retour du téléphone : on revient à la Nuit en un seul retour ; un second retour quitte l'appli.
+    - ⚙ Réglages → Données → Essayer les exercices, puis retour, retour, retour : démonstration → Réglages → onglet de départ → Nuit.
+    - Test de niveau ouvert depuis Réglages : le retour ramène aux Réglages.
+    - Séance : retour avant toute réponse → la Nuit directement ; après une réponse → « Quitter la séance ? ». **Continuer la séance** garde la question en cours ; un nouveau retour redemande ; **Quitter** ramène à la Nuit, et le retour suivant quitte l'appli.
+    - Fermer l'appli pendant une séance, la rouvrir : elle repart de la Nuit.
+
+22. **En-tête**
+    - La pastille de langue : un toucher ouvre le choix, un second change de langue ; la Nuit, le Registre et l'édition (bouton Commencer) suivent.
+    - La lune grossit d'une nuit d'observation à l'autre (pleine au 7ᵉ jour d'affilée) ; elle tient encore le lendemain tant qu'on n'a pas manqué une nuit entière. TalkBack lit « N nuits d'observation d'affilée ».
+    - L'en-tête reste visible en faisant défiler un onglet ; pas de place vide pour les jetons.
+
+23. **Nuit**
+    - Données vierges, **Je débute** : le conseil « test de niveau » s'affiche ; **Plus tard** l'écarte jusqu'au lendemain 4 h. Il disparaît pour de bon à 20 mots commencés, ou après un test.
+    - Sans voix pour la langue : conseil « aucune voix ». Avec 3 comètes ou plus : conseil « comètes » (prioritaire sur la voix).
+    - Séance du soir, aperçu du ciel (étoiles, constellations achevées, comètes), dernier mot observé avec **Écouter**.
+    - Le bouton Commencer reste au-dessus de la barre d'onglets en faisant défiler ; après une séance, la Nuit est à jour.
+
+24. **Registre**
+    - Résumé : réponses du jour, taux sur 30 jours, total, révisions sur 7 jours dont demain (une réponse à 3 h compte pour la veille).
+    - Graphique des 30 jours lisible sur petit écran ; **Voir le tableau** donne les mêmes chiffres.
+    - Entonnoir des 6 exercices ; après un test de niveau, une ligne à part pour les mots présumés connus.
+    - Faire défiler le Registre, ouvrir ⚙ puis revenir, ou passer par la Nuit puis revenir : même position, tableau toujours ouvert.
+
+25. **Réglages**
+    - Sections repliables, au pouce. **Mots nouveaux par jour** à 3 : la Nuit annonce 3 mots nouveaux.
+    - **Voix** : liste des voix de la langue, ★ pour les naturelles ; **Essayer** lit une phrase ; la vitesse change la lecture en séance. Langue suivante : ses propres réglages.
+    - Exporter, effacer les données de l'appli, importer : la voix et la vitesse choisies sont revenues.
+    - **Animations réduites** : coché, plus aucune animation ; le réglage Android « Supprimer les animations » donne le même résultat, et l'appli le signale.
+    - **Micro** : l'état de l'avis Google ; **Revoir l'avis** le fait réapparaître avant la prochaine Répétition au micro.
+
+26. **Homographes**
+    - Écrire avec « neuf (9) » : _nuevo_ est faux ; avec « nouveau / neuf (pas vieux) » : _nueve_ est faux. En italien, « le vol (larcin) » n'accepte pas _volo_.
+    - Un vrai synonyme reste accepté avec « on attendait… » (_lograr_ pour « réussir à »).
+
 ## Déboguer avec `chrome://inspect`
 
 1. Téléphone : Paramètres → À propos → appuyer 7 fois sur « Numéro de build » pour activer les options pour les développeurs, puis activer **Débogage USB**.
