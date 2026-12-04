@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { CONTENT, CONJ } from '../src/content/languages.js'
 
 // Langue vérifiée : --lang=it (espagnol par défaut)
@@ -29,9 +30,12 @@ for (const v of verbs) {
 }
 console.log(`Verbes : ${verbs.length}, conjugables : ${conj}`)
 
-// R4 : paires de synonymes (même traduction française), en avertissement seulement.
+// R4 : paires de synonymes (même traduction française). Seules les paires de
+// scripts/synonymes-admis.json sont permises : toute autre est un homographe à préciser.
 // Même normalisation que src/features/exercises/normalize.ts.
 const norm = s => s.toLowerCase().replace(/[¿?¡!.,;:«»"()]/g, " ").replace(/\s+/g, " ").trim()
+const admittedFile = JSON.parse(readFileSync(new URL('./synonymes-admis.json', import.meta.url), 'utf8'))
+const admitted = new Set((admittedFile[lang] ?? []).map(p => [...p].sort().join(' / ')))
 const byNative = new Map()
 for (const w of words) for (const k of new Set(w.native.map(norm))) byNative.set(k, [...(byNative.get(k) ?? []), w])
 let pairs = 0
@@ -39,7 +43,10 @@ for (const [fr, list] of byNative) {
   for (let i = 0; i < list.length; i++)
     for (let j = i + 1; j < list.length; j++) {
       pairs++
-      console.log(`AVERTISSEMENT synonymes « ${fr} » : ${list[i].target[0]} (${list[i].level}) / ${list[j].target[0]} (${list[j].level})`)
+      const pair = [list[i].target[0], list[j].target[0]].sort().join(' / ')
+      const ok = admitted.has(pair)
+      if (!ok) errors++
+      if (!ok || process.argv.includes('-s')) console.log(`${ok ? 'Synonymes admis' : 'ERREUR synonymes non admis'} « ${fr} » : ${list[i].target[0]} (${list[i].level}) / ${list[j].target[0]} (${list[j].level})`)
     }
 }
 console.log(`Paires de synonymes (R4) : ${pairs}`)

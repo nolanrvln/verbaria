@@ -32,11 +32,11 @@ imprescindible|indispensable|adj|El pasaporte es imprescindible.|Le passeport es
 exigente|exigeant|adj|Mi jefa es muy exigente.|Ma chef est très exigeante.
 eficaz|efficace|adj|Es un método muy eficaz.|C'est une méthode très efficace.
 capaz|capable|adj|Es capaz de cualquier cosa.|Il est capable de n'importe quoi.
-dispuesto|disposé / prêt|adj|Estoy dispuesto a ayudarte.|Je suis prêt à t'aider.
+dispuesto|disposé / prêt (à faire)|adj|Estoy dispuesto a ayudarte.|Je suis prêt à t'aider.
 agotador|épuisant|adj|Fue un día agotador.|Ce fut une journée épuisante.
 llamativo|voyant / frappant|adj|Lleva un vestido muy llamativo.|Elle porte une robe très voyante.
 grave|grave|adj|No es nada grave.|Ce n'est rien de grave.
-escaso|rare / insuffisant|adj|Los recursos son escasos.|Les ressources sont rares.
+escaso|rare (peu abondant) / insuffisant|adj|Los recursos son escasos.|Les ressources sont rares.
 amplio|vaste / large|adj|Tiene una amplia experiencia.|Il a une vaste expérience.
 actual|actuel|adj|La situación actual es complicada.|La situation actuelle est compliquée.
 complejo|complexe|adj|Es un tema muy complejo.|C'est un sujet très complexe.
@@ -60,7 +60,7 @@ dedicarse a|se consacrer à / faire (métier)|expr|¿A qué te dedicas?|Qu'est-c
 enterarse de|apprendre (une nouvelle)|expr|Me enteré de la noticia por la radio.|J'ai appris la nouvelle à la radio.
 fijarse en|remarquer / faire attention à|expr|Fíjate en los detalles.|Fais attention aux détails.
 insistir en|insister sur|expr|Insistió en pagar la cena.|Il a insisté pour payer le dîner.
-arrepentirse de|regretter|expr|No me arrepiento de nada.|Je ne regrette rien.
+arrepentirse de|regretter (se repentir)|expr|No me arrepiento de nada.|Je ne regrette rien.
 despedirse de|dire au revoir à|expr|Se despidió de todos.|Il a dit au revoir à tout le monde.
 burlarse de|se moquer de|expr|No te burles de él.|Ne te moque pas de lui.
 `

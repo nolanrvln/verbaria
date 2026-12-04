@@ -61,9 +61,9 @@ neanche|non plus|adv|Neanch'io lo so.|Moi non plus, je ne sais pas.
 con|avec|prep|Vivo con i miei genitori.|Je vis avec mes parents.
 senza|sans|prep|Un caffè senza zucchero.|Un café sans sucre.
 in|dans / en|prep|Sono in ufficio.|Je suis au bureau.
-di|de|prep|Sono di Lione.|Je suis de Lyon.
+di|de (origine, appartenance)|prep|Sono di Lione.|Je suis de Lyon.
 a|à|prep|Vado a Firenze.|Je vais à Florence.
-da|de / chez / depuis|prep|Vado dal medico.|Je vais chez le médecin.
+da|de (provenance) / chez / depuis|prep|Vado dal medico.|Je vais chez le médecin.
 per|pour|prep|Questo regalo è per te.|Ce cadeau est pour toi.
 su|sur|prep|Il libro è sul tavolo.|Le livre est sur la table.
 tra|entre / dans (temps)|prep|Arrivo tra dieci minuti.|J'arrive dans dix minutes.
@@ -108,7 +108,7 @@ cinque|cinq|num|Sono le cinque.|Il est cinq heures.
 sei|six|num|La lezione dura sei ore.|Le cours dure six heures.
 sette|sept|num|La settimana ha sette giorni.|La semaine a sept jours.
 otto|huit|num|Lavoro otto ore al giorno.|Je travaille huit heures par jour.
-nove|neuf|num|Apriamo alle nove.|Nous ouvrons à neuf heures.
+nove|neuf (9)|num|Apriamo alle nove.|Nous ouvrons à neuf heures.
 dieci|dix|num|Costa dieci euro.|Ça coûte dix euros.
 undici|onze|num|Abito al numero undici.|J'habite au numéro onze.
 dodici|douze|num|Mangiamo alle dodici.|Nous mangeons à midi.

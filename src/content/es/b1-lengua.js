@@ -17,7 +17,7 @@ de todas formas|de toute façon|expr|De todas formas, gracias por intentarlo.|De
 es decir|c'est-à-dire|expr|Llega pasado mañana, es decir, el jueves.|Il arrive après-demain, c'est-à-dire jeudi.
 o sea|autrement dit / bref|expr|No tengo dinero, o sea, que no voy.|Je n'ai pas d'argent, bref, je n'y vais pas.
 en primer lugar|en premier lieu|expr|En primer lugar, quiero daros las gracias.|En premier lieu, je veux vous remercier.
-por último|enfin / pour finir|expr|Por último, revisa la ortografía.|Pour finir, relis l'orthographe.
+por último|pour finir / enfin (dans une liste)|expr|Por último, revisa la ortografía.|Pour finir, relis l'orthographe.
 en resumen|en résumé|expr|En resumen, fue un viaje estupendo.|En résumé, ce fut un voyage formidable.
 como|comme (cause)|conj|Como no tenía hambre, no cenó.|Comme il n'avait pas faim, il n'a pas dîné.
 aun así|malgré tout|expr|Estaba cansado; aun así, terminó el trabajo.|Il était fatigué ; malgré tout, il a fini le travail.

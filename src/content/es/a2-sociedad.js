@@ -61,7 +61,7 @@ aprobar|réussir (un examen)|v|¡He aprobado el examen!|J'ai réussi l'examen !
 suspender|échouer / recaler|v|Suspendí matemáticas.|J'ai raté les maths.
 la nota|la note|n|Saqué buena nota en inglés.|J'ai eu une bonne note en anglais.
 los deberes|les devoirs|n|Todavía no he hecho los deberes.|Je n'ai pas encore fait les devoirs.
-el curso|le cours / l'année scolaire|n|Hago un curso de cocina.|Je suis un cours de cuisine.
+el curso|le cours (formation) / l'année scolaire|n|Hago un curso de cocina.|Je suis un cours de cuisine.
 la beca|la bourse (d'études)|n|Tiene una beca para estudiar en Salamanca.|Il a une bourse pour étudier à Salamanque.
 el alumno|l'élève|n|Hay veinte alumnos en la clase.|Il y a vingt élèves dans la classe.
 repetir|répéter / redoubler|v|¿Puede repetir, por favor?|Vous pouvez répéter, s'il vous plaît ?
@@ -97,7 +97,7 @@ ruidoso|bruyant|adj|Es una calle muy ruidosa.|C'est une rue très bruyante.
 peligroso|dangereux|adj|Es peligroso cruzar aquí.|C'est dangereux de traverser ici.
 cómodo|confortable|adj|Estos zapatos son muy cómodos.|Ces chaussures sont très confortables.
 útil|utile|adj|Esta aplicación es muy útil.|Cette application est très utile.
-raro|bizarre / rare|adj|¡Qué raro! No contesta.|Bizarre ! Il ne répond pas.
+raro|bizarre / rare (étrange)|adj|¡Qué raro! No contesta.|Bizarre ! Il ne répond pas.
 precioso|magnifique|adj|¡Qué pueblo tan precioso!|Quel village magnifique !
 lento|lent|adj|Internet va muy lento.|Internet est très lent.
 rápido|rapide|adj|El AVE es un tren muy rápido.|L'AVE est un train très rapide.

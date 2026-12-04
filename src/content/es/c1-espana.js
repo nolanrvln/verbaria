@@ -24,11 +24,11 @@ flipar|halluciner / adorer|v|Flipé con el concierto.|J'ai halluciné au concert
 la pasta|le fric|n|Ese piso cuesta una pasta.|Cet appartement coûte un fric fou.
 guay|cool|adj|¡Qué guay tu bici nueva!|Trop cool ton nouveau vélo !
 chungo|craignos / mal parti|adj|La cosa está chunga.|Ça sent mauvais.
-mogollón|un paquet / plein|adv|Había mogollón de gente.|Il y avait un monde fou.
+mogollón|un paquet / plein (de) (fam.)|adv|Había mogollón de gente.|Il y avait un monde fou.
 el guiri|le touriste étranger (familier)|n|La playa está llena de guiris.|La plage est pleine de touristes étrangers.
 pijo|bourge / snob|adj|Es un barrio muy pijo.|C'est un quartier très bourge.
 cutre|minable / miteux|adj|El hotel era bastante cutre.|L'hôtel était assez miteux.
-la movida|le plan / l'histoire / la fête|n|¡Menuda movida hubo ayer!|Quelle histoire hier !
+la movida|l'histoire / le plan (fam.) / la fête (fam.)|n|¡Menuda movida hubo ayer!|Quelle histoire hier !
 estar de bajón|avoir le moral à zéro|expr|Hoy estoy de bajón.|Aujourd'hui j'ai le moral à zéro.
 tener morro|être culotté|expr|¡Qué morro tienes!|T'es gonflé !
 ir a su bola|faire à sa tête|expr|Mi hermano siempre va a su bola.|Mon frère fait toujours à sa tête.
@@ -44,7 +44,7 @@ el finde|le week-end (familier)|n|¿Qué haces este finde?|Qu'est-ce que tu fais
 # falsos amigos
 embarazada|enceinte (pas « embarrassée »)|adj|Mi hermana está embarazada de cinco meses.|Ma sœur est enceinte de cinq mois.
 constipado|enrhumé (pas « constipé »)|adj|Estoy constipado y no paro de estornudar.|Je suis enrhumé et je n'arrête pas d'éternuer.
-la carpeta|la chemise / le classeur (pas « tapis »)|n|Guarda los papeles en la carpeta azul.|Range les papiers dans la chemise bleue.
+la carpeta|la chemise (dossier) / le classeur (pas « tapis »)|n|Guarda los papeles en la carpeta azul.|Range les papiers dans la chemise bleue.
 el rato|le moment (pas « rat »)|n|Te veo dentro de un rato.|Je te vois dans un moment.
 exprimir|presser (un fruit) (pas « exprimer »)|v|Exprime dos naranjas.|Presse deux oranges.
 la firma|la signature (aussi « entreprise »)|n|Falta tu firma en el contrato.|Il manque ta signature sur le contrat.

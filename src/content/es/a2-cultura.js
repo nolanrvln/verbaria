@@ -11,7 +11,7 @@ alguna vez|déjà (une fois)|expr|¿Has estado alguna vez en Galicia?|Tu es déj
 todavía no|pas encore|expr|Todavía no he terminado.|Je n'ai pas encore fini.
 de niño|enfant (quand j'étais)|expr|De niño vivía en el campo.|Enfant, je vivais à la campagne.
 antes de|avant de|prep|Lávate las manos antes de comer.|Lave-toi les mains avant de manger.
-después de|après|prep|Después de clase vamos al bar.|Après le cours nous allons au bar.
+después de|après (+ nom)|prep|Después de clase vamos al bar.|Après le cours nous allons au bar.
 al final|à la fin / finalement|expr|Al final no fuimos a la playa.|Finalement nous ne sommes pas allés à la plage.
 de repente|soudain|adv|De repente empezó a llover.|Soudain il a commencé à pleuvoir.
 mientras|pendant que|conj|Leo mientras espero el tren.|Je lis pendant que j'attends le train.
@@ -63,7 +63,7 @@ la Nochevieja|la Saint-Sylvestre|n|En Nochevieja comemos doce uvas.|À la Saint-
 las uvas|les raisins|n|Una uva por cada campanada.|Un raisin à chaque coup de cloche.
 los Reyes Magos|les Rois mages|n|Los Reyes Magos traen los regalos el seis de enero.|Les Rois mages apportent les cadeaux le six janvier.
 el roscón|la galette des Rois espagnole|n|Comemos roscón el día de Reyes.|Nous mangeons le roscón le jour des Rois.
-la feria|la foire / la fête|n|La Feria de Abril es muy famosa.|La Feria de Abril est très célèbre.
+la feria|la foire / la fête (foraine)|n|La Feria de Abril es muy famosa.|La Feria de Abril est très célèbre.
 el disfraz|le déguisement|n|En carnaval llevo un disfraz de pirata.|Au carnaval je porte un déguisement de pirate.
 el santo|la fête (du prénom)|n|Hoy es mi santo.|Aujourd'hui c'est ma fête.
 celebrar|fêter|v|Celebramos el cumpleaños de Ana.|Nous fêtons l'anniversaire d'Ana.
@@ -79,13 +79,13 @@ elegir|choisir|v|Elige un postre.|Choisis un dessert.
 explicar|expliquer|v|¿Me explicas el ejercicio?|Tu m'expliques l'exercice ?
 enseñar|enseigner / montrer|v|Te enseño mi casa.|Je te montre ma maison.
 traer|apporter|v|¿Qué traigo a la cena?|Qu'est-ce que j'apporte au dîner ?
-quedar|se donner rendez-vous / rester|v|¿Quedamos a las ocho?|On se retrouve à huit heures ?
-quedarse|rester|v|Me quedo en casa esta noche.|Je reste à la maison ce soir.
+quedar|se donner rendez-vous / rester (il reste…)|v|¿Quedamos a las ocho?|On se retrouve à huit heures ?
+quedarse|rester (quelque part)|v|Me quedo en casa esta noche.|Je reste à la maison ce soir.
 intentar|essayer de|v|Intento hablar solo en español.|J'essaie de parler seulement espagnol.
 conseguir|obtenir / réussir à|v|Por fin conseguí el trabajo.|J'ai enfin obtenu le travail.
 cambiar de idea|changer d'avis|expr|He cambiado de idea.|J'ai changé d'avis.
 preferir|préférer|v|Prefiero el té al café.|Je préfère le thé au café.
-sentir|sentir / regretter|v|Siento llegar tarde.|Désolé d'arriver en retard.
+sentir|sentir / regretter (être désolé)|v|Siento llegar tarde.|Désolé d'arriver en retard.
 seguir|suivre / continuer|v|Sigue todo recto.|Continue tout droit.
 subir las escaleras|monter l'escalier|expr|Subo las escaleras andando.|Je monte l'escalier à pied.
 bajar|descendre|v|Bajo en la próxima parada.|Je descends au prochain arrêt.

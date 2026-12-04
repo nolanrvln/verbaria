@@ -67,7 +67,7 @@ il passaporto|le passeport|n|Non dimenticare il passaporto.|N'oublie pas ton pas
 prenotare|réserver|v|Ho prenotato una camera doppia.|J'ai réservé une chambre double.
 la prenotazione|la réservation|n|Ho una prenotazione a nome Rossi.|J'ai une réservation au nom de Rossi.
 la pensione|la pension (de famille)|n|Abbiamo dormito in una pensione a Rimini.|Nous avons dormi dans une pension à Rimini.
-il volo|le vol|n|Il volo è in ritardo di un'ora.|Le vol a une heure de retard.
+il volo|le vol (en avion)|n|Il volo è in ritardo di un'ora.|Le vol a une heure de retard.
 il binario|le quai (de gare)|n|Il treno per Firenze parte dal binario tre.|Le train pour Florence part du quai trois.
 il ritardo|le retard|n|Scusa il ritardo!|Excuse mon retard !
 in anticipo|en avance|expr|Siamo arrivati in anticipo.|Nous sommes arrivés en avance.

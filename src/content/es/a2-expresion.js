@@ -43,7 +43,7 @@ pensar hacer algo|compter faire quelque chose|expr|Pienso viajar a Perú el año
 el año que viene|l'année prochaine|expr|El año que viene empiezo la universidad.|L'année prochaine je commence l'université.
 la semana que viene|la semaine prochaine|expr|La semana que viene tengo vacaciones.|La semaine prochaine j'ai des vacances.
 dentro de|dans (+ durée)|prep|El tren sale dentro de diez minutos.|Le train part dans dix minutes.
-el plan|le projet / le plan|n|¿Qué planes tienes para el verano?|Quels sont tes projets pour l'été ?
+el plan|le projet / le plan (à faire)|n|¿Qué planes tienes para el verano?|Quels sont tes projets pour l'été ?
 hay que|il faut|expr|Hay que reservar con tiempo.|Il faut réserver à l'avance.
 deber|devoir|v|Debes descansar más.|Tu dois te reposer davantage.
 tener que ir|devoir y aller|expr|Mañana tengo que ir al banco.|Demain je dois aller à la banque.
@@ -92,7 +92,7 @@ abajo|en bas|adv|Te espero abajo.|Je t'attends en bas.
 en el centro de|au milieu de / au centre de|prep|Hay una fuente en el centro de la plaza.|Il y a une fontaine au milieu de la place.
 la fuente|la fontaine / la source|n|La fuente de la plaza es del siglo XVI.|La fontaine de la place date du XVIᵉ siècle.
 el puente|le pont|n|Cruzamos el puente romano.|Nous traversons le pont romain.
-la zona|la zone / le quartier|n|Es una zona muy tranquila.|C'est un quartier très calme.
+la zona|la zone / le secteur|n|Es una zona muy tranquila.|C'est un quartier très calme.
 las afueras|la périphérie / les environs|n|Vivo en las afueras de Sevilla.|J'habite dans les environs de Séville.
 
 # vestir

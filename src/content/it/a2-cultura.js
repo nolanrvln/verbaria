@@ -18,7 +18,7 @@ appena|à peine / tout juste|adv|Sono appena arrivato.|Je viens juste d'arriver.
 una volta|autrefois / une fois|expr|Una volta qui c'era un cinema.|Autrefois il y avait un cinéma ici.
 ricordarsi|se souvenir|v|Ti ricordi di me?|Tu te souviens de moi ?
 dimenticare|oublier|v|Ho dimenticato le chiavi a casa.|J'ai oublié les clés à la maison.
-succedere|arriver / se passer|v|Che cosa è successo?|Qu'est-ce qui s'est passé ?
+succedere|se passer / arriver (un événement)|v|Che cosa è successo?|Qu'est-ce qui s'est passé ?
 nascere|naître|v|Sono nato a Genova nel 1995.|Je suis né à Gênes en 1995.
 morire|mourir|v|Il nonno è morto l'anno scorso.|Grand-père est mort l'année dernière.
 diventare|devenir|v|È diventato medico.|Il est devenu médecin.
@@ -29,7 +29,7 @@ traslocare|déménager|v|Abbiamo traslocato a Bologna.|Nous avons déménagé à
 quindi|donc|conj|Piove, quindi prendo l'ombrello.|Il pleut, donc je prends le parapluie.
 allora|alors|adv|Allora, che facciamo stasera?|Alors, qu'est-ce qu'on fait ce soir ?
 però|mais / pourtant|conj|È caro, però è bello.|C'est cher, mais c'est beau.
-invece|par contre / au lieu de|adv|Io prendo il caffè, tu invece?|Moi je prends un café, et toi ?
+invece|par contre / en revanche|adv|Io prendo il caffè, tu invece?|Moi je prends un café, et toi ?
 anche se|même si|conj|Esco anche se piove.|Je sors même s'il pleut.
 perciò|c'est pourquoi|conj|Ero stanco, perciò sono andato a letto.|J'étais fatigué, c'est pourquoi je suis allé me coucher.
 infatti|en effet|conj|Era malato, infatti non è venuto.|Il était malade, en effet il n'est pas venu.
@@ -60,9 +60,9 @@ interessante|intéressant|adj|Il libro è molto interessante.|Le livre est très
 strano|bizarre|adj|Che strano, non risponde.|C'est bizarre, il ne répond pas.
 importante|important|adj|È importante dormire bene.|Il est important de bien dormir.
 meglio|mieux|adv|Oggi sto meglio.|Aujourd'hui je vais mieux.
-peggio|pire / plus mal|adv|Ieri stavo peggio.|Hier j'allais plus mal.
+peggio|plus mal / pire (adverbe)|adv|Ieri stavo peggio.|Hier j'allais plus mal.
 migliore|meilleur|adj|È il miglior ristorante della città.|C'est le meilleur restaurant de la ville.
-peggiore|pire|adj|È stato il giorno peggiore della mia vita.|Ça a été le pire jour de ma vie.
+peggiore|pire (adjectif)|adj|È stato il giorno peggiore della mia vita.|Ça a été le pire jour de ma vie.
 più ... di|plus ... que|expr|Roma è più grande di Firenze.|Rome est plus grande que Florence.
 meno ... di|moins ... que|expr|Il treno è meno caro dell'aereo.|Le train est moins cher que l'avion.
 tanto ... quanto|aussi ... que|expr|Luca è alto tanto quanto suo padre.|Luca est aussi grand que son père.

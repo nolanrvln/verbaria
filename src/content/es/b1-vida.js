@@ -31,7 +31,7 @@ ilusionado|enthousiaste|adj|Está muy ilusionada con el nuevo piso.|Elle est tr�
 decepcionado|déçu|adj|Me siento decepcionado con el resultado.|Je suis déçu du résultat.
 agradecido|reconnaissant|adj|Te estoy muy agradecido.|Je te suis très reconnaissant.
 alegrarse de|se réjouir de|expr|Me alegro de que hayas venido.|Je suis content que tu sois venu.
-ojalá|pourvu que / j'espère que|expr|Ojalá haga sol mañana.|Pourvu qu'il fasse beau demain.
+ojalá|pourvu que (souhait) / j'espère que|expr|Ojalá haga sol mañana.|Pourvu qu'il fasse beau demain.
 esperar que|espérer que|expr|Espero que te guste el regalo.|J'espère que le cadeau te plaira.
 tener miedo de que|avoir peur que|expr|Tengo miedo de que llueva.|J'ai peur qu'il pleuve.
 ponerse nervioso|devenir nerveux|expr|Me pongo nervioso en los exámenes.|Je deviens nerveux aux examens.
@@ -39,7 +39,7 @@ echar la culpa|rejeter la faute|expr|Siempre me echa la culpa a mí.|Il rejette 
 
 # cultura
 la película de terror|le film d'horreur|n|No me gustan las películas de terror.|Je n'aime pas les films d'horreur.
-el estreno|la première / la sortie|n|El estreno es el viernes.|La sortie est vendredi.
+el estreno|la première / la sortie (d'un film)|n|El estreno es el viernes.|La sortie est vendredi.
 el director de cine|le réalisateur|n|Almodóvar es un director de cine famoso.|Almodóvar est un réalisateur célèbre.
 el actor|l'acteur|n|El actor principal es gallego.|L'acteur principal est galicien.
 la entrada|le billet d'entrée / l'entrée|n|Ya he comprado las entradas.|J'ai déjà acheté les billets.
@@ -60,7 +60,7 @@ divertirse|s'amuser|v|Nos divertimos mucho en la fiesta.|Nous nous sommes beauco
 
 # viajes
 el alojamiento|l'hébergement|n|El alojamiento está incluido.|L'hébergement est compris.
-la queja|la réclamation / la plainte|n|Quiero poner una queja.|Je veux faire une réclamation.
+la queja|la réclamation / la plainte (protestation)|n|Quiero poner una queja.|Je veux faire une réclamation.
 quejarse|se plaindre|v|Se quejó del ruido de la habitación.|Il s'est plaint du bruit de la chambre.
 cancelar|annuler|v|Han cancelado el vuelo por la niebla.|Ils ont annulé le vol à cause du brouillard.
 perder el tren|rater le train|expr|Perdí el tren por cinco minutos.|J'ai raté le train à cinq minutes près.

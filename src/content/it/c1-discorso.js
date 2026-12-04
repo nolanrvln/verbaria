@@ -82,7 +82,7 @@ l'attendibilità|la fiabilité|n|Dubito dell'attendibilità della fonte.|Je dout
 la lungimiranza|la clairvoyance|n|Serve lungimiranza politica.|Il faut de la clairvoyance politique.
 il presupposto|la condition préalable / le présupposé|n|La fiducia è il presupposto di ogni accordo.|La confiance est la condition de tout accord.
 l'ambito|le domaine|n|Lavora nell'ambito della ricerca.|Il travaille dans le domaine de la recherche.
-il fulcro|le pivot / le cœur|n|Il fulcro del problema è la mancanza di fondi.|Le cœur du problème est le manque de fonds.
+il fulcro|le pivot / le cœur (d'un problème)|n|Il fulcro del problema è la mancanza di fondi.|Le cœur du problème est le manque de fonds.
 la svolta|le tournant|n|Il 1989 fu una svolta storica.|1989 fut un tournant historique.
 l'esito|l'issue / le résultat|n|L'esito del voto è incerto.|L'issue du vote est incertaine.
 il disagio|le malaise / la gêne|n|C'è un forte disagio sociale.|Il y a un fort malaise social.

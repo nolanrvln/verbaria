@@ -18,7 +18,7 @@ el horario|l'horaire|n|¿Tienes el horario de los trenes?|Tu as l'horaire des tr
 ida y vuelta|aller-retour|expr|Un billete de ida y vuelta a Granada.|Un billet aller-retour pour Grenade.
 el turista|le touriste|n|En verano hay muchos turistas.|En été il y a beaucoup de touristes.
 la oficina de turismo|l'office de tourisme|n|Pregunta en la oficina de turismo.|Demande à l'office de tourisme.
-el mapa|la carte / le plan|n|¿Tienes un mapa de la ciudad?|Tu as un plan de la ville ?
+el mapa|la carte / le plan (de ville)|n|¿Tienes un mapa de la ciudad?|Tu as un plan de la ville ?
 la excursión|l'excursion|n|Mañana hacemos una excursión a Toledo.|Demain nous faisons une excursion à Tolède.
 el monumento|le monument|n|La Alhambra es un monumento precioso.|L'Alhambra est un monument magnifique.
 la catedral|la cathédrale|n|La catedral de Burgos es gótica.|La cathédrale de Burgos est gothique.
@@ -82,7 +82,7 @@ probarse|essayer (un vêtement)|v|¿Me puedo probar estos pantalones?|Je peux es
 quedar bien|aller bien (vêtement)|expr|Esa camisa te queda muy bien.|Cette chemise te va très bien.
 las rebajas|les soldes|n|En enero hay rebajas.|En janvier il y a les soldes.
 el descuento|la réduction|n|Tiene un descuento del veinte por ciento.|Il y a une réduction de vingt pour cent.
-la oferta|l'offre / la promotion|n|Las naranjas están de oferta.|Les oranges sont en promotion.
+la oferta|l'offre / la promotion (prix)|n|Las naranjas están de oferta.|Les oranges sont en promotion.
 el recibo|le ticket de caisse|n|Guarda el recibo.|Garde le ticket.
 devolver|rendre / rembourser|v|Quiero devolver estos zapatos.|Je veux rendre ces chaussures.
 cambiar|changer / échanger|v|¿Puedo cambiar la talla?|Je peux changer la taille ?

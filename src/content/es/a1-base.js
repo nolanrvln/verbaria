@@ -64,9 +64,9 @@ también|aussi|adv|Yo también hablo francés.|Moi aussi je parle français.
 tampoco|non plus|adv|Yo tampoco lo sé.|Moi non plus, je ne sais pas.
 con|avec|prep|Vivo con mis padres.|Je vis avec mes parents.
 sin|sans|prep|Un café sin azúcar.|Un café sans sucre.
-en|dans / en / à|prep|Estoy en casa.|Je suis à la maison.
+en|dans / en / à (lieu où l'on est)|prep|Estoy en casa.|Je suis à la maison.
 de|de|prep|Soy de Lyon.|Je suis de Lyon.
-a|à|prep|Voy a Barcelona.|Je vais à Barcelone.
+a|à (direction)|prep|Voy a Barcelona.|Je vais à Barcelone.
 para|pour|prep|Este regalo es para ti.|Ce cadeau est pour toi.
 desde|depuis|prep|Trabajo aquí desde enero.|Je travaille ici depuis janvier.
 hasta|jusqu'à|prep|Abierto hasta las nueve.|Ouvert jusqu'à neuf heures.
@@ -96,7 +96,7 @@ ahora|maintenant|adv|Ahora no puedo.|Maintenant je ne peux pas.
 hoy|aujourd'hui|adv|Hoy hace sol.|Aujourd'hui il fait beau.
 mañana|demain|adv|Mañana tengo un examen.|Demain j'ai un examen.
 ayer|hier|adv|Ayer fui al cine.|Hier je suis allé au cinéma.
-después|après|adv|Después de comer, duermo la siesta.|Après manger, je fais la sieste.
+después|après (ensuite)|adv|Comemos y después vamos al cine.|On mange et après on va au cinéma.
 antes|avant|adv|Antes vivía en París.|Avant, je vivais à Paris.
 ya|déjà|adv|Ya he terminado.|J'ai déjà fini.
 todavía|encore|adv|Todavía no ha llegado.|Il n'est pas encore arrivé.
@@ -115,7 +115,7 @@ cinco|cinq|num|Son las cinco.|Il est cinq heures.
 seis|six|num|La clase dura seis horas.|Le cours dure six heures.
 siete|sept|num|La semana tiene siete días.|La semaine a sept jours.
 ocho|huit|num|Trabajo ocho horas al día.|Je travaille huit heures par jour.
-nueve|neuf|num|Abrimos a las nueve.|Nous ouvrons à neuf heures.
+nueve|neuf (9)|num|Abrimos a las nueve.|Nous ouvrons à neuf heures.
 diez|dix|num|Cuesta diez euros.|Ça coûte dix euros.
 once|onze|num|Vivo en el número once.|J'habite au numéro onze.
 doce|douze|num|Comemos a las doce.|Nous mangeons à midi.

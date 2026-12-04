@@ -39,7 +39,7 @@ il proprietario|le propriétaire|n|Il proprietario vuole aumentare l'affitto.|Le
 l'inquilino|le locataire|n|L'inquilino del piano di sopra è rumoroso.|Le locataire du dessus est bruyant.
 la sicurezza|la sécurité|n|La sicurezza stradale è importante.|La sécurité routière est importante.
 la criminalità|la criminalité|n|La criminalità è diminuita.|La criminalité a diminué.
-il furto|le vol|n|Ho denunciato il furto della bici.|J'ai porté plainte pour le vol du vélo.
+il furto|le vol (larcin)|n|Ho denunciato il furto della bici.|J'ai porté plainte pour le vol du vélo.
 rubare|voler (dérober)|v|Mi hanno rubato il portafoglio.|On m'a volé mon portefeuille.
 denunciare|porter plainte / dénoncer|v|Devi denunciarlo ai carabinieri.|Tu dois porter plainte auprès des carabiniers.
 la polizia|la police|n|Ha chiamato la polizia.|Il a appelé la police.

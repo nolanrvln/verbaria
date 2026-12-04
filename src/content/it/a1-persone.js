@@ -15,7 +15,7 @@ lo zio|l'oncle|n|Mio zio lavora a Genova.|Mon oncle travaille à Gênes.
 la zia|la tante|n|Mia zia ha un cane.|Ma tante a un chien.
 il cugino|le cousin|n|Mio cugino è molto simpatico.|Mon cousin est très sympathique.
 il marito|le mari|n|Suo marito è spagnolo.|Son mari est espagnol.
-la moglie|la femme / l'épouse|n|Mia moglie è insegnante.|Ma femme est enseignante.
+la moglie|l'épouse|n|Mia moglie è insegnante.|Ma femme est enseignante.
 il ragazzo|le garçon / le petit ami|n|Il suo ragazzo si chiama Paolo.|Son copain s'appelle Paolo.
 la ragazza|la fille / la petite amie|n|Hai la ragazza?|Tu as une copine ?
 l'amico|l'ami|n|È il mio migliore amico.|C'est mon meilleur ami.
@@ -98,9 +98,9 @@ grande|grand|adj|Abito in una città grande.|J'habite dans une grande ville.
 piccolo|petit|adj|Ho un cane piccolo.|J'ai un petit chien.
 giovane|jeune|adj|La mia insegnante è giovane.|Mon enseignante est jeune.
 vecchio|vieux|adj|Questa macchina è molto vecchia.|Cette voiture est très vieille.
-nuovo|neuf / nouveau|adj|Ho un telefono nuovo.|J'ai un nouveau téléphone.
+nuovo|nouveau / neuf (pas vieux)|adj|Ho un telefono nuovo.|J'ai un nouveau téléphone.
 bello|beau|adj|Che bella giornata!|Quelle belle journée !
-brutto|laid / mauvais|adj|Fa brutto tempo.|Il fait mauvais.
+brutto|laid / mauvais (temps)|adj|Fa brutto tempo.|Il fait mauvais.
 magro|mince|adj|È alta e magra.|Elle est grande et mince.
 grasso|gros|adj|Il mio gatto è grasso.|Mon chat est gros.
 biondo|blond|adj|Ha i capelli biondi.|Il a les cheveux blonds.
@@ -118,7 +118,7 @@ triste|triste|adj|Perché sei triste?|Pourquoi es-tu triste ?
 stanco|fatigué|adj|Sono stanco dopo il lavoro.|Je suis fatigué après le travail.
 tranquillo|calme|adj|Il mio quartiere è tranquillo.|Mon quartier est calme.
 buono|bon|adj|È un buon ristorante.|C'est un bon restaurant.
-cattivo|mauvais / méchant|adj|Il cane non è cattivo.|Le chien n'est pas méchant.
+cattivo|méchant / mauvais (élève, goût)|adj|Il cane non è cattivo.|Le chien n'est pas méchant.
 facile|facile|adj|L'italiano è facile.|L'italien est facile.
 difficile|difficile|adj|L'esame è difficile.|L'examen est difficile.
 caro|cher|adj|Questo albergo è molto caro.|Cet hôtel est très cher.

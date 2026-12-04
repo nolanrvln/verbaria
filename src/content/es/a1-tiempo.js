@@ -33,8 +33,8 @@ la hora|l'heure|n|¿Qué hora es?|Quelle heure est-il ?
 el minuto|la minute|n|Espera un minuto.|Attends une minute.
 la mañana|le matin|n|Trabajo por la mañana.|Je travaille le matin.
 el mediodía|midi|n|Comemos al mediodía.|Nous mangeons à midi.
-la tarde|l'après-midi / le soir|n|Por la tarde estudio.|L'après-midi j'étudie.
-la noche|la nuit / le soir|n|Por la noche leo.|Le soir je lis.
+la tarde|l'après-midi / le soir (avant le dîner)|n|Por la tarde estudio.|L'après-midi j'étudie.
+la noche|la nuit / le soir (après le dîner)|n|Por la noche leo.|Le soir je lis.
 y media|et demie|expr|Son las tres y media.|Il est trois heures et demie.
 y cuarto|et quart|expr|Son las dos y cuarto.|Il est deux heures et quart.
 menos cuarto|moins le quart|expr|Son las diez menos cuarto.|Il est dix heures moins le quart.

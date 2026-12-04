@@ -22,7 +22,7 @@ la sentencia|le jugement / la sentence|n|La sentencia fue recurrida.|Le jugement
 el acusado|l'accusé|n|El acusado se declaró inocente.|L'accusé a plaidé non coupable.
 culpable|coupable|adj|Fue declarado culpable.|Il a été déclaré coupable.
 inocente|innocent|adj|Siempre dijo que era inocente.|Il a toujours dit qu'il était innocent.
-la denuncia|la plainte|n|Presentó una denuncia en comisaría.|Il a porté plainte au commissariat.
+la denuncia|la plainte (en justice)|n|Presentó una denuncia en comisaría.|Il a porté plainte au commissariat.
 denunciar|porter plainte / dénoncer|v|Denunciaron el robo a la policía.|Ils ont signalé le vol à la police.
 el delito|le délit|n|Conducir borracho es un delito.|Conduire ivre est un délit.
 la multa|l'amende|n|Me pusieron una multa por aparcar mal.|J'ai eu une amende pour stationnement gênant.

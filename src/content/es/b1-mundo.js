@@ -17,7 +17,7 @@ la pérdida|la perte|n|Este año hubo pérdidas.|Cette année il y a eu des pert
 el autónomo|le travailleur indépendant|n|Trabajo como autónomo desde hace tres años.|Je travaille en indépendant depuis trois ans.
 el sindicato|le syndicat|n|El sindicato convocó una huelga.|Le syndicat a appelé à la grève.
 la huelga|la grève|n|Hay huelga de metro mañana.|Il y a une grève du métro demain.
-el ascenso|la promotion|n|Le han dado un ascenso.|On lui a donné une promotion.
+el ascenso|la promotion (avancement)|n|Le han dado un ascenso.|On lui a donné une promotion.
 la experiencia laboral|l'expérience professionnelle|n|No tengo mucha experiencia laboral.|Je n'ai pas beaucoup d'expérience professionnelle.
 las prácticas|le stage|n|Hago prácticas en una editorial.|Je fais un stage dans une maison d'édition.
 el puesto de trabajo|le poste|n|Han creado cien puestos de trabajo.|Ils ont créé cent postes.

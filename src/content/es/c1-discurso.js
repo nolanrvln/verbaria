@@ -21,7 +21,7 @@ asimismo|de même / également|adv|Asimismo, se aprobó una segunda medida.|De m
 si bien|bien que|expr|Si bien es cierto que hubo errores, el balance es positivo.|Bien qu'il y ait eu des erreurs, le bilan est positif.
 pese a|malgré|prep|Pese a las críticas, mantuvo su postura.|Malgré les critiques, il a maintenu sa position.
 a sabiendas de|en sachant pertinemment|expr|Lo hizo a sabiendas de que estaba mal.|Il l'a fait en sachant pertinemment que c'était mal.
-de no ser por|si ce n'était pas pour / sans|expr|De no ser por ti, me habría perdido.|Sans toi, je me serais perdu.
+de no ser por|si ce n'était pas pour / sans (toi, lui…)|expr|De no ser por ti, me habría perdido.|Sans toi, je me serais perdu.
 siempre y cuando|pourvu que / à condition que|expr|Iré siempre y cuando me invites.|J'irai à condition que tu m'invites.
 
 # verbos cultos
@@ -60,7 +60,7 @@ el auge|l'essor|n|El turismo rural está en auge.|Le tourisme rural est en plein
 el declive|le déclin|n|El pueblo vive un declive demográfico.|Le village connaît un déclin démographique.
 la brecha|le fossé / la fracture|n|La brecha digital afecta a los mayores.|La fracture numérique touche les personnes âgées.
 el sesgo|le biais|n|El estudio tiene un sesgo evidente.|L'étude a un biais évident.
-la índole|la nature / le caractère|n|Son problemas de índole personal.|Ce sont des problèmes d'ordre personnel.
+la índole|la nature (d'une affaire) / l'ordre|n|Son problemas de índole personal.|Ce sont des problèmes d'ordre personnel.
 el ámbito|le domaine / le cadre|n|Trabaja en el ámbito sanitario.|Il travaille dans le domaine de la santé.
 el planteamiento|l'approche / la conception|n|El planteamiento del proyecto es original.|La conception du projet est originale.
 la pauta|la règle / le schéma|n|Sigue siempre la misma pauta.|Il suit toujours le même schéma.

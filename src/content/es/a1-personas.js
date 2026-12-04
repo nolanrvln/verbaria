@@ -58,7 +58,7 @@ doler|faire mal|v|Me duelen los pies.|J'ai mal aux pieds.
 
 # ropa
 la ropa|les vêtements|n|Compro ropa en el centro.|J'achète des vêtements au centre-ville.
-la camisa|la chemise|n|Llevo una camisa blanca.|Je porte une chemise blanche.
+la camisa|la chemise (vêtement)|n|Llevo una camisa blanca.|Je porte une chemise blanche.
 la camiseta|le t-shirt|n|Esta camiseta es nueva.|Ce t-shirt est neuf.
 los pantalones|le pantalon|n|Necesito unos pantalones negros.|J'ai besoin d'un pantalon noir.
 los vaqueros|le jean|n|Siempre llevo vaqueros.|Je porte toujours un jean.
@@ -105,7 +105,7 @@ pequeño|petit|adj|Tengo un perro pequeño.|J'ai un petit chien.
 joven|jeune|adj|Mi profesora es joven.|Ma professeure est jeune.
 mayor|âgé / plus âgé|adj|Mi abuelo es mayor.|Mon grand-père est âgé.
 viejo|vieux|adj|Este coche es muy viejo.|Cette voiture est très vieille.
-nuevo|neuf / nouveau|adj|Tengo un móvil nuevo.|J'ai un nouveau portable.
+nuevo|nouveau / neuf (pas vieux)|adj|Tengo un móvil nuevo.|J'ai un nouveau portable.
 guapo|beau|adj|Tu hermano es muy guapo.|Ton frère est très beau.
 feo|laid|adj|Este cuadro es un poco feo.|Ce tableau est un peu laid.
 bonito|joli|adj|¡Qué piso tan bonito!|Quel joli appartement !
