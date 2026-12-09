@@ -1,0 +1,2 @@
+#!/bin/sh
+npm run verify --silent || { echo 'verify en echec : commit bloque' >&2; exit 1; }
