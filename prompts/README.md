@@ -9,10 +9,10 @@ Un prompt par étape, à coller dans Claude Code, dans le dossier `verbaria-fina
 | J0    | Socle : dépôt, CI, Pages, base versionnée, sauvegarde, PWA hors ligne                                      | `J0-socle.md`                 | Livré             |
 | J1    | Première séance : FSRS, Reconnaître, Écrire, introduction des mots, voix                                   | `J1-premiere-seance.md`       | Livré             |
 | J2a   | Phrase à trous, Dictée, Répétition, Conjugaison, test de niveau, comètes, écran de démonstration           | `J2a-exercices-et-test.md`    | Livré (`7bfd89a`) |
-| J2b   | Navigation (4 onglets, en-tête, retour Android), Nuit, Registre, Réglages, homographes, voix dans l'export | `J2b-navigation-et-ecrans.md` | Prêt              |
-| J2c   | Familier provisoire (lumière, évolution, sommeil), derrière une interface stable                           | —                             | À écrire          |
+| J2b   | Navigation (4 onglets, en-tête, retour Android), Nuit, Registre, Réglages, homographes, voix dans l'export | `J2b-navigation-et-ecrans.md` | Livré (`d674102`) |
+| J2c   | Familier provisoire (lumière, évolution, sommeil, chroma), derrière une interface stable                   | `J2c-familier.md`             | Prêt              |
 | J2d   | Carte du ciel en Canvas (version allégée)                                                                  | —                             | À écrire          |
 
 La fin de J2 marque la fin de la V1 et le début des 30 jours d'usage réel.
 
-**À reprendre dans J2c** : le sommeil du familier repose sur `observedNights`, et l'évolution compte les mots présumés connus (D11).
+**Pour lancer une étape** : demander à Claude Code d'exécuter le fichier, par exemple « Exécute `prompts/J2c-familier.md` ».
