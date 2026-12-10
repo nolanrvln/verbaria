@@ -1,6 +1,15 @@
 import Dexie, { type Table } from 'dexie'
 import { SCHEMA_STEPS, SCHEMA_VERSION } from './migrations'
-import type { CardRow, FamiliarRow, MetaRow, ProfileRow, ReviewRow, SettingsRow } from './types'
+import type {
+  CardRow,
+  FamiliarRow,
+  GrantRow,
+  MetaRow,
+  ProfileRow,
+  ReviewRow,
+  SessionRow,
+  SettingsRow
+} from './types'
 
 export const DB_NAME = 'verbaria'
 
@@ -11,6 +20,8 @@ export class VerbariaDb extends Dexie {
   cards!: Table<CardRow, [string, number]>
   reviews!: Table<ReviewRow, number>
   familiars!: Table<FamiliarRow, string>
+  sessions!: Table<SessionRow, number>
+  grants!: Table<GrantRow, string>
 
   constructor(name = DB_NAME, upTo = SCHEMA_VERSION) {
     super(name)

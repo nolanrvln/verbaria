@@ -115,9 +115,44 @@ export interface ReviewRow {
   selfRated: boolean
 }
 
-/** Un familier par langue (les autres champs viendront par migration). */
+/** Chroma du familier : 0 normal, 1 rare, 2 très rare. */
+export type Chroma = 0 | 1 | 2
+/** Stade du familier, de 0 à 4. */
+export type Stage = 0 | 1 | 2 | 3 | 4
+
+/**
+ * Un familier par langue (v6). L'espèce se déduit de la langue ; la lumière n'est pas
+ * stockée (D13) : elle se calcule à partir des réponses et des séances terminées.
+ */
 export interface FamiliarRow {
   lang: Lang
   name: string
-  createdAt: number
+  /** Date d'éveil. */
+  awakenedAt: number
+  chroma: Chroma
+  /** Stade atteint : il ne recule jamais (D13). */
+  stage: Stage
+  /** Date d'atteinte de chaque stade (0 : l'éveil), null tant qu'il n'est pas atteint. */
+  evolvedAt: (number | null)[]
+}
+
+/** Type de séance. */
+export type SessionKind = 'daily' | 'comets' | 'theme'
+
+/** Une séance terminée, c'est-à-dire menée jusqu'au bilan (v6). */
+export interface SessionRow {
+  id?: number
+  lang: Lang
+  kind: SessionKind
+  startedAt: number
+  endedAt: number
+  answers: number
+  /** Réponses justes sans indice. */
+  ok: number
+}
+
+/** Récompense à usage unique (D14), par exemple `es:chroma:serie-30`. */
+export interface GrantRow {
+  key: string
+  at: number
 }

@@ -5,6 +5,23 @@
 - J2b2 : déjà fusionné dans `main` et poussé avant ce mode autonome (`d8f67be`), CI verte.
 - Jalon en cours : **J2c — familier provisoire**, branche `j2c-familier`.
 
-## Étapes J2c
+## Plan J2c (écrit ici au lieu d'attendre l'accord)
 
-- [ ] 0. Prompt AUTO commité sur `main`, journal créé
+1. Données : migration v6 (`familiars` complété, tables `sessions` et `grants`), fixture `db-v6.json`, export.
+2. Règles pures (`src/features/familiar/`) : lumière, évolution, chroma, sommeil ; conseil 5 « évolution proche ».
+3. Magasin : éveil, renommage, fin de séance (séance gardée, une évolution au plus, chromas via `grants`) ; lumière par réponse dans `SessionRun`.
+4. Dessin : `view/FamiliarFigure.svelte` (interface stable) et `view/provisional/` (dessin du prototype découpé).
+5. Écrans : première ouverture (atlas, éveil, choix), Nuit (astrolabe), séance (réaction, +N, bilan, scène d'évolution), onglet Familier.
+6. Playwright, `docs/test-telephone.md`, simulation 365 jours ; puis verify + e2e, fusion, push.
+
+## Étapes faites
+
+- 0. Prompt AUTO commité sur `main` (`612e89c`), journal créé.
+- 1. Données v6 : `familiars` complété, `sessions`, `grants`, fixture `db-v6.json`. Suivante : étape 2.
+
+## Décisions
+
+- Familier d'avant v6 (aucun n'était créé par l'appli) : éveillé à `createdAt`, normal, stade 0 — pas de hasard dans une migration.
+- `src/db/migrations.ts` dépasse 200 lignes (≈ 205) : signalé, à découper plus tard (une version par fichier).
+
+## Blocages et points téléphone

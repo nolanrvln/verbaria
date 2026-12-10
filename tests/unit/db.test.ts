@@ -89,6 +89,20 @@ describe('schéma et migrations', () => {
     })
   })
 
+  it('v5 → v6 : familier éveillé à sa date, normal, stade 0 ; séances et récompenses vides', () => {
+    const out = migrateExportTables(loadFixture(5).tables, 5)
+    expect(out.familiars?.[0]).toEqual({
+      lang: 'es',
+      name: 'Lucero',
+      awakenedAt: 1762000300000,
+      chroma: 0,
+      stage: 0,
+      evolvedAt: [1762000300000, null, null, null, null]
+    })
+    expect(out.sessions).toEqual([])
+    expect(out.grants).toEqual([])
+  })
+
   // Migration v5 puis conversion au démarrage, depuis chaque version précédente
   for (const step of SCHEMA_STEPS.filter((s) => s.version < 5)) {
     it(`v${step.version} → v5 : placements convertis en liste figée`, async () => {

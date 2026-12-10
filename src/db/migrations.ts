@@ -89,6 +89,17 @@ function upgradeProfileV5(p: Row) {
   p.placement = { startWordId: null, presumedKnown: null, ...(p.placement as Row) }
 }
 
+// v5 → v6
+/** Familier d'avant J2c (nom et date seulement) : éveillé ce jour-là, normal, stade 0. */
+function upgradeFamiliarV6(f: Row) {
+  const awakenedAt = Number(f.awakenedAt ?? f.createdAt ?? 0)
+  delete f.createdAt
+  f.awakenedAt = awakenedAt
+  f.chroma ??= 0
+  f.stage ??= 0
+  f.evolvedAt ??= [awakenedAt, null, null, null, null]
+}
+
 export const SCHEMA_STEPS: readonly SchemaStep[] = [
   {
     version: 1,
@@ -163,6 +174,24 @@ export const SCHEMA_STEPS: readonly SchemaStep[] = [
     migrateExport: (tables) => ({
       ...tables,
       profiles: (tables.profiles ?? []).map((p) => copyWith(p, upgradeProfileV5))
+    })
+  },
+  {
+    // J2c : familier complet (éveil, chroma, stade et dates d'évolution), séances
+    // terminées (lumière calculée, D13) et récompenses à usage unique (D14).
+    version: 6,
+    stores: {
+      sessions: '++id, lang',
+      grants: 'key'
+    },
+    upgrade: async (tx) => {
+      await tx.table('familiars').toCollection().modify(upgradeFamiliarV6)
+    },
+    migrateExport: (tables) => ({
+      ...tables,
+      familiars: (tables.familiars ?? []).map((f) => copyWith(f, upgradeFamiliarV6)),
+      sessions: tables.sessions ?? [],
+      grants: tables.grants ?? []
     })
   }
 ]
