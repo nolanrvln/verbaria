@@ -23,6 +23,13 @@
 - 4. `view/FamiliarFigure.svelte` + `view/provisional/` (lynx et chevêche découpés, < 200 lignes chacun) (`d7697c3`).
 - 5. Écrans (première ouverture, astrolabe, réaction et « +N », bilan, scène d'évolution, onglet Familier) et Playwright `j2c.spec.ts` ; helper `first-opening.ts` dans les anciens specs. Suivante : étape 6 (téléphone, simulation, fin).
 
+- 6. `docs/test-telephone.md` (points 28 à 33), simulation avec lumière et stade.
+
+## Simulation 365 jours (es, 6 mots/jour, réussite 85 %)
+
+- Évolutions : stade 1 jour 56, stade 2 jour 143, stade 3 jour 204, stade 4 jour 243.
+- La maîtrise limite toujours ; la lumière franchit 8 000 vers le jour 12 et 120 000 vers le jour 50 (≈ 3 000 par jour à 200 réponses). Recommandation, sans rien changer : seuils de lumière trop faibles pour compter ; à revoir (× 5 à × 8) si la lumière doit peser.
+
 ## Dessin simplifié
 
 - Pas de caresse au toucher (le prototype faisait jaillir des étincelles) : un SVG cliquable sans clavier échoue à `svelte-check`.

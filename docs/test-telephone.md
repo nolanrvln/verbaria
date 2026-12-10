@@ -156,6 +156,25 @@ Depuis J2b, l'écran « Données » est dans **⚙ Réglages → Données** (ave
     - Avant la mise à jour : un test de niveau fait (départ en A2 par exemple) et quelques séances ; noter la Nuit (mots nouveaux, étoiles, comètes) et le Registre (total, présumés connus).
     - Après la mise à jour (rechargement, nouvelle version installée) : la progression et le point de départ sont intacts. Mêmes chiffres dans la Nuit et le Registre, et la séance propose les mêmes mots nouveaux (pas de mot d'A1 déjà présumé connu).
 
+## Vérifications J2c : le familier provisoire
+
+28. **Première ouverture**
+    - Une langue jamais ouverte : 3 écrans d'atlas propres à l'édition (Toledo pour l'espagnol, Sidereus pour l'italien), puis l'éveil (robe tirée au sort, nom proposé et modifiable au clavier du téléphone), puis « Je débute » ou le test de niveau.
+    - Une langue déjà essayée avant la mise à jour : seulement l'éveil, à la prochaine ouverture de la Nuit ; la progression est intacte.
+29. **Dessin**
+    - Lynx et chevêche nets sur l'écran du téléphone, dans l'astrolabe de la Nuit et en grand dans l'onglet Familier ; animations fluides (respiration, clignement), sans saccade au défilement.
+    - « Animations réduites » (réglage de l'appli ou du système) : le familier ne bouge plus.
+30. **Séance**
+    - À chaque réponse, le familier réagit (saut, hésitation, tristesse) et « +N » s'affiche sans décaler le bouton Suivant.
+    - Au bilan : la lumière de la séance. Après une évolution : la scène (3 s au plus, bouton Passer), ou un fondu avec les animations réduites ; jamais de rechargement pendant la scène.
+31. **Onglet Familier**
+    - Nom, robe et rareté, lumière, jauge en anneau et texte du stade suivant, cinq stades (atteints, suivant en silhouette, autres voilés) lisibles sur un petit écran.
+    - Renommer : le clavier ne masque pas le champ ; le nom tient après fermeture de l'appli.
+32. **Sommeil**
+    - Après 2 nuits sans séance, le familier dort sur la Nuit (yeux fermés, « z ») ; une réponse le réveille.
+33. **Sauvegarde**
+    - Export puis import sur le téléphone : le familier (nom, robe, stade), les séances terminées et les récompenses reviennent à l'identique.
+
 ## Déboguer avec `chrome://inspect`
 
 1. Téléphone : Paramètres → À propos → appuyer 7 fois sur « Numéro de build » pour activer les options pour les développeurs, puis activer **Débogage USB**.

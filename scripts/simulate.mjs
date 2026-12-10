@@ -19,7 +19,7 @@ try {
   if (json) console.log(JSON.stringify(rows))
   else {
     console.log(
-      'jour | réponses | révisions | nouveaux | vus | Reconnaître retenu | Écrire retenu | magnitude 1 | comètes | cartes (ex. 1-6)'
+      'jour | réponses | révisions | nouveaux | vus | Reconnaître retenu | Écrire retenu | magnitude 1 | comètes | cartes (ex. 1-6) | lumière | stade'
     )
     for (const r of rows) {
       if (r.day === 1 || r.day % 10 === 0) {
@@ -34,10 +34,17 @@ try {
             r.written,
             r.mag1,
             r.comets,
-            `${r.cards} (${r.byExercise.join('/')})`
+            `${r.cards} (${r.byExercise.join('/')})`,
+            r.light,
+            r.stage
           ].join(' | ')
         )
       }
+    }
+    // Jour de chaque évolution du familier (J2c)
+    for (const r of rows) {
+      const before = rows[r.day - 2]?.stage ?? 0
+      if (r.stage > before) console.log(`évolution vers le stade ${r.stage} : jour ${r.day}`)
     }
   }
 } finally {
