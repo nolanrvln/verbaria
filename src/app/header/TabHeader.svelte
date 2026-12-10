@@ -1,6 +1,7 @@
 <script lang="ts">
   // En-tête commun aux onglets : langue, série de nuits, (jetons en V2), réglages.
   import { liveQuery } from 'dexie'
+  import { loadContent, type LangContent } from '../../content/load'
   import type { Lang } from '../../content/types'
   import { db } from '../../db/db'
   import { setActiveLang } from '../../features/session/store'
@@ -12,13 +13,24 @@
   let { lang, texts, onsettings }: { lang: Lang | null; texts: Texts; onsettings: () => void } =
     $props()
 
-  // La langue est lue hors de la requête, pour que Svelte la suive.
-  const days = $derived.by(() => {
+  // Contenu de la langue (mots retirés exclus de la série), chargé hors de la requête Dexie.
+  let content = $state.raw<LangContent | null>(null)
+  $effect(() => {
     const l = lang
+    content = null
+    if (l)
+      void loadContent(l).then((c) => {
+        if (lang === l) content = c
+      })
+  })
+
+  // La langue et le contenu sont lus hors de la requête, pour que Svelte les suive.
+  const days = $derived.by(() => {
+    const c = content
     return liveQuery(async () => {
-      if (!l) return 0
-      const reviews = await db.reviews.where('lang').equals(l).toArray()
-      return streak(observedNights(reviews, l), Date.now())
+      if (!c) return 0
+      const reviews = await db.reviews.where('lang').equals(c.lang).toArray()
+      return streak(observedNights(reviews, c.lang, c.byId), Date.now())
     })
   })
 </script>

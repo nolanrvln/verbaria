@@ -42,20 +42,34 @@ const card = (wordId: WordId, exercise: Exercise, patch: Partial<CardRow> = {}):
 
 describe('nuits d’observation et série', () => {
   const reviews = [
-    { lang: 'es' as const, at: at('2026-03-08T21:00:00') },
-    { lang: 'es' as const, at: at('2026-03-10T03:30:00') }, // avant 4 h : nuit du 9
-    { lang: 'es' as const, at: at('2026-03-10T20:00:00') },
-    { lang: 'es' as const, at: at('2026-03-10T22:00:00') },
-    { lang: 'it' as const, at: at('2026-03-07T20:00:00') }
+    { lang: 'es' as const, wordId: 'es:uno' as const, at: at('2026-03-08T21:00:00') },
+    // avant 4 h : nuit du 9
+    { lang: 'es' as const, wordId: 'es:uno' as const, at: at('2026-03-10T03:30:00') },
+    { lang: 'es' as const, wordId: 'es:uno' as const, at: at('2026-03-10T20:00:00') },
+    { lang: 'es' as const, wordId: 'es:uno' as const, at: at('2026-03-10T22:00:00') },
+    { lang: 'it' as const, wordId: 'it:uno' as const, at: at('2026-03-07T20:00:00') }
   ]
+  const known: ReadonlySet<WordId> = new Set(['es:uno', 'it:uno'])
 
   it('une nuit par journée de 4 h à 4 h, dans la langue seulement', () => {
-    expect(observedNights(reviews, 'es')).toEqual(['2026-03-08', '2026-03-09', '2026-03-10'])
-    expect(observedNights(reviews, 'it')).toEqual(['2026-03-07'])
+    expect(observedNights(reviews, 'es', known)).toEqual(['2026-03-08', '2026-03-09', '2026-03-10'])
+    expect(observedNights(reviews, 'it', known)).toEqual(['2026-03-07'])
+  })
+
+  it('une nuit où seuls des mots retirés du contenu ont été révisés ne compte pas (D15)', () => {
+    const retired = {
+      lang: 'es' as const,
+      wordId: 'es:retirado' as const,
+      at: at('2026-03-07T21:00:00')
+    }
+    expect(observedNights([...reviews, retired], 'es', known)[0]).toBe('2026-03-08')
+    expect(
+      streak(observedNights([...reviews, retired], 'es', known), at('2026-03-10T23:00:00'))
+    ).toBe(3)
   })
 
   it('série jusqu’à aujourd’hui, ou jusqu’à hier tant que la nuit n’est pas finie', () => {
-    const nights = observedNights(reviews, 'es')
+    const nights = observedNights(reviews, 'es', known)
     expect(streak(nights, at('2026-03-10T23:00:00'))).toBe(3)
     expect(streak(nights, at('2026-03-11T03:59:00'))).toBe(3)
     expect(streak(nights, at('2026-03-11T20:00:00'))).toBe(3)

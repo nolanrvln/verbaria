@@ -1,17 +1,22 @@
 // Nuits d'observation : une journée (de 4 h à 4 h) avec au moins une réponse dans la
 // langue. Définition unique, reprise par la série (en-tête), le sommeil du familier (J2c),
 // l'éclipse et les jetons (V2).
-import type { Lang } from '../../content/types'
+import type { Lang, WordId } from '../../content/types'
 import type { ReviewRow } from '../../db/types'
 import { dayKey, dayStart } from '../srs/day'
 
-/** Clés AAAA-MM-JJ des nuits d'observation de la langue, sans doublon, dans l'ordre. */
+/**
+ * Clés AAAA-MM-JJ des nuits d'observation de la langue, sans doublon, dans l'ordre.
+ * Seules comptent les réponses sur des mots du contenu (`known`, ex. `content.byId`) :
+ * une nuit passée uniquement sur des mots retirés depuis ne compte pas (D15).
+ */
 export function observedNights(
-  reviews: readonly Pick<ReviewRow, 'lang' | 'at'>[],
-  lang: Lang
+  reviews: readonly Pick<ReviewRow, 'lang' | 'at' | 'wordId'>[],
+  lang: Lang,
+  known: { has(id: WordId): boolean }
 ): string[] {
   const keys = new Set<string>()
-  for (const r of reviews) if (r.lang === lang) keys.add(dayKey(r.at))
+  for (const r of reviews) if (r.lang === lang && known.has(r.wordId)) keys.add(dayKey(r.at))
   return [...keys].sort()
 }
 
