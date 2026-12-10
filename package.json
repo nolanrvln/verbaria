@@ -18,6 +18,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check:content": "node scripts/check-content.mjs && node scripts/check-content.mjs --lang=it",
+    "ids:lock": "node scripts/ids-lock.mjs",
     "icons": "node scripts/make-icons.mjs",
     "verify": "npm run lint && npm run check && npm run test && npm run check:content && npm run build"
   },

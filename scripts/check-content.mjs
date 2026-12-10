@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { checkLock, readLock } from './ids-lock.mjs'
 import { CONTENT, CONJ } from '../src/content/languages.js'
 
 // Langue vérifiée : --lang=it (espagnol par défaut)
@@ -50,4 +52,13 @@ for (const [fr, list] of byNative) {
     }
 }
 console.log(`Paires de synonymes (R4) : ${pairs}`)
+
+// D15 : identités figées. Le verrou précédent (dernier commit) sert à vérifier qu'il ne fait que grandir ;
+// sans historique git (CI en clone superficiel), cette comparaison est sautée.
+let previous = null
+try { previous = JSON.parse(execFileSync('git', ['show', 'HEAD:scripts/identifiants-verrou.json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })) } catch { /* pas de verrou précédent */ }
+const lockErrors = checkLock(readLock(), lang, words, previous)
+for (const e of lockErrors) console.log('ERREUR verrou', e)
+errors += lockErrors.length
+console.log(`Identités verrouillées : ${readLock().ids[lang]?.length ?? 0}`)
 process.exit(errors ? 1 : 0)
