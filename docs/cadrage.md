@@ -1,7 +1,7 @@
 # Verbaria — cadrage du projet final
 
 > Point d'entrée de chaque discussion. Référence détaillée : `rapport-de-reference.md` (prototype, commit `7992c8e`).
-> Mis à jour le 4 décembre 2026 : J0, J1, J2a et J2b sont livrés (dépôt `nolanrvln/verbaria`, `main` = `d674102`). D13 et D14 sont ajoutés, et le prompt J2c est prêt (`prompts/J2c-familier.md`).
+> Mis à jour le 10 décembre 2026 : J0 à J2b sont livrés (dépôt `nolanrvln/verbaria`, `main` = `68371ed`) ; les essais sur téléphone sont regroupés en une recette à la fin de J2 (D17). D15 corrige R6 (identités stables), D16 met R3 en attente de l'usage réel. Prochains prompts : J2b2 (identités stables), puis J2c (familier).
 
 ## 1. Objectif
 
@@ -22,7 +22,7 @@ Reconstruire Verbaria proprement, dans un **nouveau dépôt**, à partir du prot
 3. **Une langue = un parcours séparé** : progression, familier, jetons, boutique et édition propres.
 4. **La progression se voit dans le ciel**, pas dans des pourcentages.
 5. **Fond sobre, richesse au premier plan** (familier, cartes, ornements).
-6. **Mobile d'abord** : chaque étape est testée sur un vrai téléphone.
+6. **Mobile d'abord** : l'appli est pensée pour le téléphone. Jusqu'à la fin de J2, chaque jalon est testé par Playwright en émulation mobile ; les essais sur un vrai téléphone sont regroupés en une recette complète (D17).
 7. **Les animations réduites sont respectées** (réglage de l'appli et réglage du système).
 
 ## 3. Ce qu'on reprend, ce qu'on refait
@@ -62,7 +62,7 @@ Chaque chantier produit le document `chantiers/<n>-<nom>.md` dans le projet. Les
 | # | Chantier | Ce qu'il couvre | À lire | Décisions à appliquer |
 |---|---|---|---|---|
 | 1 | **Socle technique et données** | Pile technique, structure du code, schéma de base et migrations, format d'export, stockage persistant, textes, CI et déploiement, tests, protocole de test sur téléphone | Rapport §§ 7, 8, 10 ; `partager.md` | D1, D2, D9, R1, R2, R6 |
-| 2 | **Moteur pédagogique et contenu** | FSRS, cartes, déblocage, notation, magnitudes, test de niveau, séances, comètes, Répétition, conjugaison, reprise du contenu | §§ 2, 3 | D3, D4, D11, D12, R3, R4, R5 |
+| 2 | **Moteur pédagogique et contenu** | FSRS, cartes, déblocage, notation, magnitudes, test de niveau, séances, comètes, Répétition, conjugaison, reprise du contenu | §§ 2, 3 | D3, D4, D11, D12, D15, D16, R3, R4, R5 |
 | 3 | **Navigation et écrans** | 4 onglets, en-tête, écrans poussés, retour Android, Séance, Nuit, Registre, Réglages, première ouverture, accessibilité | § 4 (sauf 4.4 et 4.7) | — |
 | 4 | **Direction artistique et familiers** | Les éditions (polices, couleurs, cadres, vocabulaire), l'interface du composant familier, le brief d'illustration réduit | § 6 ; `compagnons.md` | D6 |
 | 5 | **Carte du ciel** | Rendu Canvas, performances sur téléphone, gestes, niveaux de détail, fiches, figures ; en V2 le ciel vivant et les styles | § 4.4 ; § 9 (V3) | D7, D10, D11 (affichage des présumés connus) |
@@ -87,10 +87,13 @@ Chaque chantier produit le document `chantiers/<n>-<nom>.md` dans le projet. Les
 | D8 | **Italien : modèle direct `Helsinki-NLP/opus-tatoeba-fr-it`**, converti en ONNX quantifié, dans le même pipeline que l'espagnol. Le rapport disait à tort qu'il n'existait pas de modèle direct. Modèles écartés : ceux de Firefox (plus légers, mais ils passent par l'anglais, donc ils perdent le genre et le tu/vous) et l'API de traduction de Chrome (ordinateur seulement). | Le modèle est entraîné sur des phrases courtes, comme celles du journal. |
 | D9 | **Interface en français uniquement.** Le catalogue de textes est organisé par édition (Uranographia, Toledo, Sidereus). | Plusieurs langues d'interface ne servent à personne aujourd'hui. |
 | D10 | **Figures : une table thème → figure dans le contenu.** `check-content` vérifie qu'une figure n'apparaît jamais deux fois dans un même hémisphère, et signale les thèmes de moins de 5 mots, à fusionner. Si un hémisphère dépasse 25 thèmes, on dessine des figures en plus. | En moyenne, il y a environ 17 thèmes par niveau pour 25 figures. |
-| D11 | **Mots sautés par le test de niveau : « présumés connus ».** Ce sont les mots placés avant le point de départ, qui est un rang et pas seulement un niveau. Ils ne sont jamais proposés comme nouveaux et ne créent aucune carte. Ils **comptent comme « écrits sans aide » pour l'évolution du familier**, mais ne rapportent pas de jetons de palier. Leur affichage dans le ciel sera décidé en J2d. Refaire le test ne supprime jamais de cartes. | Sinon, un élève placé en B1 resterait bloqué au stade 0 de son familier. |
+| D11 | **Mots sautés par le test de niveau : « présumés connus ».** Ce sont les mots placés avant le point de départ au moment du test, gardés dans une liste figée (D15). Ils ne sont jamais proposés comme nouveaux et ne créent aucune carte. Ils **comptent comme « écrits sans aide » pour l'évolution du familier**, mais ne rapportent pas de jetons de palier. Leur affichage dans le ciel sera décidé en J2d. Refaire le test ne supprime jamais de cartes. | Sinon, un élève placé en B1 resterait bloqué au stade 0 de son familier. |
 | D12 | **Repli et comètes.** Sans voix, la Dictée est posée comme « Écrire », et la réponse enregistre l'exercice réellement présenté. **Une comète** est une carte ratée au moins 6 fois dont la stabilité reste sous 21 jours ; elle est « capturée » dès qu'elle atteint 21 jours. | La lumière se calcule sur ce que l'élève a vraiment fait. Et sans capture, le nombre de comètes ne ferait que grandir, et le conseil « comètes à capturer » ne disparaîtrait jamais. |
 | D13 | **Lumière calculée, stade stocké.** La lumière n'est pas stockée : une fonction pure la calcule à partir des réponses et des séances terminées (nouvelle table `sessions`). Le stade du familier, lui, est stocké et **ne recule jamais**, même si des cartes perdent leur stabilité. **Une évolution au plus par fin de séance.** | Pas de compteur qui dérive : changer un multiplicateur recalcule tout de façon cohérente. Une évolution acquise reste acquise, et deux stades franchis d'un coup donnent deux moments distincts au lieu d'un seul. |
 | D14 | **Récompenses à usage unique : une table `grants` à clé unique** (par exemple `es:chroma:serie-30`). Le chroma offert à 30 nuits d'affilée l'utilise dès J2c, et les jetons de la V2 s'en serviront. | Une seule façon de garantir qu'une récompense n'est jamais touchée deux fois, y compris après un import. |
+| D15 | **Identités stables.** L'identité d'un mot reste `langue:mot`, mais elle est figée : pour corriger une orthographe, on ajoute `@forme-d'origine` à la ligne. Un fichier de verrou (`scripts/identifiants-verrou.json`) liste toutes les identités publiées, ne fait que grandir, et `check-content` bloque toute identité disparue sans `@` ni retrait déclaré. **Le placement garde la liste explicite des mots présumés connus**, au lieu d'un rang. | R6 promettait qu'on pouvait corriger ou réordonner le contenu sans risque, mais l'identité dépendait de l'orthographe et le placement d'une position : une faute corrigée effaçait la progression du mot. |
+| D16 | **R3 ne change pas avant les 30 jours d'usage réel.** La simulation donne une charge de 13 à 33 % plus haute que le prototype, surtout parce que les cartes sont maintenant dues le bon jour, et un peu parce que le temps donne moins de « Facile ». Si la charge pèse vraiment au quotidien, on baisse d'abord la rétention visée (0,90 → 0,87) ou les mots nouveaux (6 → 5), sans fausser la notation. | La hausse vient surtout d'une correction : le prototype décalait les révisions d'un jour. Seul l'usage réel dira si la charge est trop lourde. |
+| D17 | **Recette groupée sur téléphone.** Pas d'essai sur téléphone jalon par jalon : une seule recette complète après J2d, avec `docs/test-telephone.md` (chaque jalon y ajoute ses points), puis un jalon de corrections (J2e) avant les 30 jours d'usage réel. | Un retour complet vaut mieux que des retours partiels. En contrepartie, un défaut propre au téléphone (micro, voix, retour Android, stockage) sera découvert tard : le jalon de corrections est prévu d'avance pour l'absorber. |
 
 **Dessin final des familiers hors de la V1** : confirmé.
 
@@ -103,7 +106,7 @@ Chaque chantier produit le document `chantiers/<n>-<nom>.md` dans le projet. Les
 | R3 | **Temps de réponse.** Il peut faire passer une réponse de « Bien » à « Facile » (ou à « Difficile » si elle est lente), mais jamais une bonne réponse en échec. Son seuil est proportionnel à la longueur de la réponse et dépend du type d'exercice. Il ne compte pas pour la Répétition. | 2 |
 | R4 | **Synonymes.** En « Écrire », un autre mot du contenu qui a la même traduction est accepté comme juste, avec « on attendait… » (*comenzar* au lieu d'*empezar*). En « Reconnaître », deux propositions n'ont jamais la même traduction. Les traductions homographes sont précisées dans le contenu (« neuf (9) »), et `check-content` échoue sur toute paire absente de `scripts/synonymes-admis.json`. | 2 |
 | R5 | **Cartes créées au déblocage** de l'exercice, pas 6 × 1 587 cartes d'avance. | 2 |
-| R6 | **Le contenu n'entre pas dans IndexedDB.** Il est livré avec l'appli, et la base ne garde que l'état de l'élève, référencé par `langue:mot`. Corriger un mot ou réordonner les fichiers ne demande donc aucune migration. | 1 |
+| R6 | **Le contenu n'entre pas dans IndexedDB.** Il est livré avec l'appli, et la base ne garde que l'état de l'élève, référencé par l'identité figée du mot (D15). Corriger une orthographe (avec `@`) ou réordonner les fichiers ne demande donc aucune migration. | 1 |
 
 ## 8. Journal des décisions
 
@@ -119,6 +122,9 @@ Chaque chantier produit le document `chantiers/<n>-<nom>.md` dans le projet. Les
 | 2026-12-03 | J2a livré (`7bfd89a`). Fusion en avance rapide sans pull request ; prompts versionnés dans le dépôt (`prompts/`). | J2a |
 | 2026-12-03 | J2b : 4ᵉ onglet « Registre » ; édition affichée sans choix ; jetons absents de l'en-tête ; définitions uniques de la « nuit d'observation » et de la « constellation achevée » ; `Placement.source` ; voix et vitesse dans l'export (schéma v4) ; homographes précisés dans le contenu. | Relecture du prompt J2b |
 | 2026-12-04 | J2b livré (`d674102`). D13 (lumière calculée, stade stocké, une évolution par séance) et D14 (table `grants`) adoptés ; prompt J2c rédigé. | Préparation de J2c |
+| 2026-12-10 | `npm run verify` tourne avant chaque commit (hook Git) et en fin de tour de Claude Code (hook Stop) ; le `_contexte.md` du vault est chargé à l'ouverture de chaque session. | Optimisation de Claude Code |
+| 2026-12-10 | D15 (identités stables, corrige R6) et D16 (R3 en attente de l'usage réel) adoptés ; prompt J2b2 rédigé, à lancer avant J2c. | Reprise du projet |
+| 2026-12-10 | D17 : essais sur téléphone regroupés en une recette après J2d, suivie d'un jalon de corrections (J2e). | Choix de Nolan |
 
 ## 9. Règles de travail
 
@@ -130,7 +136,8 @@ Chaque chantier produit le document `chantiers/<n>-<nom>.md` dans le projet. Les
 - **Un sujet d'un autre chantier qui surgit** : le noter ici plutôt que de le traiter dans la mauvaise discussion.
 - **Code** : implémentation dans Claude Code, avec un prompt par jalon, versionné dans le dépôt (`prompts/`) et copié dans le projet. Avant chaque prompt, relire le dépôt pour s'appuyer sur le code réel. Le dépôt contient une copie de ce cadrage et du rapport dans `docs/`, et son `CLAUDE.md` reprend les règles de code.
 - **Branches** : une branche par jalon, fusionnée en avance rapide sur `main` (pas de pull request) ; la CI et Pages partent de `main`.
-- **Validation** : chaque jalon est validé sur un vrai téléphone Android.
+- **Validation** : chaque jalon est validé par Playwright en émulation mobile et ajoute ses points à `docs/test-telephone.md` ; la recette sur un vrai téléphone Android a lieu après J2d (D17). `npm run verify` tourne tout seul avant chaque commit et en fin de tour de Claude Code.
+- **Mémoire** : le `_contexte.md` du projet dans le vault Obsidian garde l'état et la suite en moins de 50 lignes, et renvoie à ce cadrage pour les décisions au lieu de les recopier.
 
 ## 10. Jalons
 
@@ -138,7 +145,8 @@ Chaque chantier produit le document `chantiers/<n>-<nom>.md` dans le projet. Les
 |---|---|---|
 | J0 | Socle | Une appli vide, installable depuis GitHub Pages et utilisable hors ligne. La CI est verte, l'aller-retour export/import est testé et le stockage persistant est demandé. **Livré.** |
 | J1 | Première séance | Une séance ES complète (Reconnaître, Écrire) sur téléphone, avec FSRS branché. **Livré.** |
-| J2 | V1 | Les 6 exercices, tous les écrans de la V1, le familier provisoire et la carte en Canvas. Début des 30 jours d'usage réel. Découpé en J2a à J2d : **J2a et J2b livrés**, J2c prêt, J2d à écrire. |
+| J2 | V1 | Les 6 exercices, tous les écrans de la V1, le familier provisoire et la carte en Canvas. Découpé en J2a à J2d : **J2a et J2b livrés**, J2b2 et J2c prêts, J2d à écrire. |
+| J2e | Recette et corrections | Recette complète sur un vrai téléphone Android avec `docs/test-telephone.md`, puis un jalon de corrections tiré de ce retour (D17). Ensuite seulement, début des 30 jours d'usage réel. |
 | J3 | V2 | L'économie, Traduire et dire, le Journal du soir, le ciel vivant et le dessin final. |
 
 **Pour lancer une discussion de chantier** :

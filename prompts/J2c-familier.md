@@ -5,8 +5,8 @@ Jalon **J2c : le familier provisoire**. À la fin, chaque langue a son familier 
 ## Avant de commencer
 
 1. Si `docs/cadrage.md` et `prompts/` ont des modifications non commitées, commite-les sur `main` (« Cadrage à jour et prompt J2c ») et pousse.
-2. Vérifie que J2b est bouclé : `npm run verify` vert, CI verte, Pages à jour. Crée la branche `j2c-familier` depuis `main`.
-3. Suis `CLAUDE.md`. Lis `docs/cadrage.md` (§ 6 : D4, D6, D11, D13, D14) et `docs/rapport-de-reference.md` (§§ 4.2, 4.5, 4.9, 5.1, 5.2 et 6).
+2. Vérifie que J2b2 (identités stables) est bouclé : `npm run verify` vert, CI verte, Pages à jour. Crée la branche `j2c-familier` depuis `main`.
+3. Suis `CLAUDE.md`. Lis `docs/cadrage.md` (§ 6 : D4, D6, D11, D13, D14, D15) et `docs/rapport-de-reference.md` (§§ 4.2, 4.5, 4.9, 5.1, 5.2 et 6).
 4. Lis dans le prototype (`../verbaria`, lecture seule) `src/lib/companions/` : `familiar.js`, `Lince.svelte`, `Civetta.svelte`. Reprends ses règles et son dessin, pas son code.
 5. Relis le code réel :
    - `src/features/night/` (`FamiliarSlot`, `tips.ts`) et `src/features/familiar/FamiliarTab.svelte` ;
@@ -61,7 +61,7 @@ Jalon **J2c : le familier provisoire**. À la fin, chaque langue a son familier 
 
 ## Données
 
-Il faut une migration v5, avec sa fixture `db-v5.json`, la migration des fichiers d'export plus anciens et le test d'aller-retour export/import.
+Il faut une migration v6 (la v5 est celle de J2b2), avec sa fixture `db-v6.json`, la migration des fichiers d'export plus anciens et le test d'aller-retour export/import.
 
 - **`familiars`** : nom, date d'éveil, chroma, stade et date d'évolution de chaque stade. L'espèce se déduit de la langue : elle n'est pas stockée.
 - **Nouvelles tables** `sessions` et `grants`, ajoutées automatiquement à l'export.
@@ -108,7 +108,7 @@ Il faut une migration v5, avec sa fixture `db-v5.json`, la migration des fichier
   - lumière : verdicts, multiplicateurs, exercice présenté, préféré, indice, séances terminées ;
   - évolution : les deux conditions, présumés connus, stade qui ne recule pas, une évolution par séance ;
   - chroma : tirage avec hasard fixé, série de 30 accordée une seule fois, séance parfaite ;
-  - sommeil, conseil « évolution proche », migration v5.
+  - sommeil, conseil « évolution proche », migration v6.
 - **Simulation** : ajoute la lumière et le stade, sur 365 jours, avec 6 mots nouveaux par jour, et donne-moi le jour de chaque évolution. Ne change aucun seuil sans mon accord : signale seulement une évolution qui te paraît trop rapide ou trop lente.
 - **Playwright** :
   - la première ouverture : atlas, éveil, Je débute ;
