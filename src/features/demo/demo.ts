@@ -50,5 +50,5 @@ export function demoOutcome(
     kind: question.kind,
     expectedLength: question.solution.length
   })
-  return { correction, hint: submission.hint, rating, unlocked: [] }
+  return { correction, hint: submission.hint, rating, unlocked: [], light: 0 }
 }

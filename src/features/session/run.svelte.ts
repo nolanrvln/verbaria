@@ -20,6 +20,13 @@ export interface RunDeps {
   hasVoice?: () => boolean
   /** Niveau de l'élève (Conjugaison) ; A1 par défaut. */
   learnerLevel?: Level
+  /** Lumière gagnée par une réponse (familier) ; 0 par défaut. */
+  lightOf?: (answer: {
+    verdict: Verdict
+    hint: Submission['hint']
+    exercise: Exercise
+    presented: Exercise | null
+  }) => number
 }
 
 export interface Outcome {
@@ -27,6 +34,8 @@ export interface Outcome {
   hint: Submission['hint']
   rating: Rating
   unlocked: Exercise[]
+  /** Lumière gagnée par cette réponse. */
+  light: number
 }
 
 export interface Tally {
@@ -36,6 +45,8 @@ export interface Tally {
   wrong: number
   newWords: number
   unlocked: number
+  /** Lumière gagnée par les réponses (sans le bonus de séance terminée). */
+  light: number
 }
 
 /** Résultat affiché par un point : juste, presque (accent, article, indice) ou faux. */
@@ -51,7 +62,15 @@ export class SessionRun {
   phase = $state<Phase>('intro')
   question = $state<BaseQuestion | null>(null)
   outcome = $state<Outcome | null>(null)
-  tally = $state<Tally>({ answers: 0, ok: 0, close: 0, wrong: 0, newWords: 0, unlocked: 0 })
+  tally = $state<Tally>({
+    answers: 0,
+    ok: 0,
+    close: 0,
+    wrong: 0,
+    newWords: 0,
+    unlocked: 0,
+    light: 0
+  })
   busy = $state(false)
   #askedAt = 0
   /** Mots dont la fiche a été vue (pas besoin de réactivité). */
@@ -147,8 +166,16 @@ export class SessionRun {
       this.dots[this.index] = dot
       this.tally.answers++
       this.tally[dot]++
+      const light =
+        this.deps.lightOf?.({
+          verdict: correction.verdict,
+          hint: submission.hint,
+          exercise: item.card.exercise,
+          presented: question.presented ?? null
+        }) ?? 0
       this.tally.unlocked += saved.unlocked.length
-      this.outcome = { correction, hint: submission.hint, rating, unlocked: saved.unlocked }
+      this.tally.light += light
+      this.outcome = { correction, hint: submission.hint, rating, unlocked: saved.unlocked, light }
       this.phase = 'feedback'
       if (saved.again) {
         const pos = requeuePosition(this.index, this.queue.length, this.deps.rng)

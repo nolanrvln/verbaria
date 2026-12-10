@@ -6,6 +6,7 @@ import type { Word } from '../../src/content/types'
 import { label, type RecognizeQuestion } from '../../src/features/exercises/recognize/rules'
 import type { WriteQuestion } from '../../src/features/exercises/write/rules'
 import { EX } from '../../src/features/srs/exercises'
+import { answerLight } from '../../src/features/familiar/light'
 import { SessionRun } from '../../src/features/session/run.svelte'
 import {
   prepareSession,
@@ -87,6 +88,30 @@ describe('séance (base réelle, contenu espagnol)', () => {
     expect(next.reviews).toBeGreaterThan(0)
     expect(next.fresh).toBe(6)
     expect(next.items.slice(0, next.reviews).every((i) => !i.isNew)).toBe(true)
+    db.close()
+  })
+
+  it('lumière par réponse : « +N » affiché et cumul de la séance', async () => {
+    const db = freshDb()
+    await db.open()
+    const content = await loadContent('es')
+    const clock = { t: at('2026-03-10T20:00:00') }
+    const profile = await startAsBeginner(db, 'es', clock.t)
+    const { items } = await prepareSession(db, content, profile, clock.t)
+    const run = new SessionRun(items.slice(0, 2), {
+      content,
+      rng,
+      clock: () => clock.t,
+      save: (item, answer, now) => recordAnswer(db, content, item, answer, now),
+      lightOf: (a) => answerLight(a, 'lynx')
+    })
+    run.understood()
+    clock.t += 3000
+    await run.submit({ input: (run.question as RecognizeQuestion).solution, hint: 0 })
+    expect(run.outcome?.light).toBe(15)
+    run.next()
+    await answerAll(run, clock)
+    expect(run.tally.light).toBe(15 * run.tally.answers)
     db.close()
   })
 

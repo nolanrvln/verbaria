@@ -18,7 +18,8 @@
 
 - 0. Prompt AUTO commité sur `main` (`612e89c`), journal créé.
 - 1. Données v6 : `familiars` complété, `sessions`, `grants`, fixture `db-v6.json` (`ab7ee10`).
-- 2. Règles pures `src/features/familiar/{species,light,evolution,chroma,sleep}.ts`, conseil 5. Suivante : étape 3.
+- 2. Règles pures `src/features/familiar/{species,light,evolution,chroma,sleep}.ts`, conseil 5 (`639dfec`).
+- 3. `familiar/store.ts` (éveil, renommage, `loadFamiliar`, `finishSession` en une transaction) ; `lightOf` dans `SessionRun`. Suivante : étape 4 (dessin).
 
 ## Décisions
 
@@ -26,6 +27,8 @@
 - Lumière arrondie par réponse (comme le prototype) : le « +13 » affiché et le total sortent de `answerLight`.
 - La lumière compte aussi les réponses sur des mots retirés depuis : l'effort fourni ne se reprend pas (comme le stade). Le sommeil, lui, suit `observedNights` (filtré, D15).
 - Évolution proche : les deux conditions à 90 % ou plus, y compris quand elles sont déjà remplies (l'évolution arrivera à la fin de la prochaine séance).
+- Série de 30 : la clé `grants` n'est écrite que si le chroma change (familier normal) ; un familier déjà rare n'en a pas besoin, et le chroma ne redescend jamais en V1.
+- Une séance sans aucune réponse n'est pas gardée (rien à « terminer »).
 - `src/db/migrations.ts` dépasse 200 lignes (≈ 205) : signalé, à découper plus tard (une version par fichier).
 
 ## Blocages et points téléphone
