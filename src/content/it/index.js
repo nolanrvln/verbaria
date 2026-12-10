@@ -1,4 +1,4 @@
-import { parseDeck } from '../parse.js'
+import { parseDecks } from '../parse.js'
 import base from './a1-base.js'
 import persone from './a1-persone.js'
 import vita from './a1-vita.js'
@@ -33,7 +33,5 @@ function hash(str) {
 export const CONTENT_VERSION = hash(decks.map(([t, l]) => l + t).join('|'))
 
 export function loadWords() {
-  const all = []
-  for (const [text, level] of decks) all.push(...parseDeck(text, { lang: 'it', level, startRank: all.length }))
-  return all
+  return parseDecks(decks, 'it')
 }
