@@ -82,7 +82,9 @@ test('sommeil après 3 jours sans réponse, réveil à la réponse suivante', as
   await page.getByRole('button', { name: 'Je débute' }).click()
   await page.getByRole('button', { name: 'Abrir el astrolabio' }).click()
   await page.getByRole('button', { name: 'Continuer', exact: true }).click()
-  await page.locator('.choice').first().click()
+  // Réponse fausse exprès : la carte reste due, la séance d'après commence par elle
+  const right = meaning.get((await page.locator('#q-prompt').textContent())?.trim() ?? '') ?? ''
+  await page.locator('.choice').filter({ hasNotText: right }).first().click()
   await expect(page.getByTestId('familiar-reaction')).toBeVisible()
   await page.getByRole('button', { name: 'Quitter' }).first().click()
   await page.getByRole('alertdialog').getByRole('button', { name: 'Quitter' }).click()
@@ -94,7 +96,7 @@ test('sommeil après 3 jours sans réponse, réveil à la réponse suivante', as
   await expect(figure).toHaveAttribute('data-mood', 'asleep')
   await expect(page.getByTestId('asleep')).toBeVisible()
 
-  // Une réponse le réveille (la séance commence par la révision du mot vu)
+  // Une réponse le réveille (la séance commence par la révision du mot raté)
   await page.getByRole('button', { name: 'Abrir el astrolabio' }).click()
   await page.locator('.choice').first().click()
   await expect(page.getByTestId('familiar-reaction')).toBeVisible()
