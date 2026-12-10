@@ -3,16 +3,8 @@
 ## État
 
 - J2b2 : déjà fusionné dans `main` et poussé avant ce mode autonome (`d8f67be`), CI verte.
-- Jalon en cours : **J2c — familier provisoire**, branche `j2c-familier`.
-
-## Plan J2c (écrit ici au lieu d'attendre l'accord)
-
-1. Données : migration v6 (`familiars` complété, tables `sessions` et `grants`), fixture `db-v6.json`, export.
-2. Règles pures (`src/features/familiar/`) : lumière, évolution, chroma, sommeil ; conseil 5 « évolution proche ».
-3. Magasin : éveil, renommage, fin de séance (séance gardée, une évolution au plus, chromas via `grants`) ; lumière par réponse dans `SessionRun`.
-4. Dessin : `view/FamiliarFigure.svelte` (interface stable) et `view/provisional/` (dessin du prototype découpé).
-5. Écrans : première ouverture (atlas, éveil, choix), Nuit (astrolabe), séance (réaction, +N, bilan, scène d'évolution), onglet Familier.
-6. Playwright, `docs/test-telephone.md`, simulation 365 jours ; puis verify + e2e, fusion, push.
+- J2c — familier provisoire : terminé sur `j2c-familier`, fusionné en avance rapide dans `main` et poussé.
+- Plan suivi (écrit ici au lieu d'attendre l'accord) : données, règles, magasin, dessin, écrans, vérifications.
 
 ## Étapes faites
 
@@ -21,9 +13,8 @@
 - 2. Règles pures `src/features/familiar/{species,light,evolution,chroma,sleep}.ts`, conseil 5 (`639dfec`).
 - 3. `familiar/store.ts` (éveil, renommage, `loadFamiliar`, `finishSession` en une transaction) ; `lightOf` dans `SessionRun` (`a7f2806`).
 - 4. `view/FamiliarFigure.svelte` + `view/provisional/` (lynx et chevêche découpés, < 200 lignes chacun) (`d7697c3`).
-- 5. Écrans (première ouverture, astrolabe, réaction et « +N », bilan, scène d'évolution, onglet Familier) et Playwright `j2c.spec.ts` ; helper `first-opening.ts` dans les anciens specs. Suivante : étape 6 (téléphone, simulation, fin).
-
-- 6. `docs/test-telephone.md` (points 28 à 33), simulation avec lumière et stade.
+- 5. Écrans (première ouverture, astrolabe, réaction et « +N », bilan, scène d'évolution, onglet Familier) et Playwright `j2c.spec.ts` ; helper `first-opening.ts` dans les anciens specs (`49c83e7`).
+- 6. `docs/test-telephone.md` (points 28 à 33), simulation avec lumière et stade (`02bdb64`) ; test de sommeil rendu déterministe, test « profil sans familier ».
 
 ## Simulation 365 jours (es, 6 mots/jour, réussite 85 %)
 
@@ -49,3 +40,18 @@
 - `src/db/migrations.ts` dépasse 200 lignes (≈ 205) : signalé, à découper plus tard (une version par fichier).
 
 ## Blocages et points téléphone
+
+- Aucun blocage. Points 28 à 33 de `docs/test-telephone.md`, dans la recette groupée après J2d (D17).
+
+## Passation
+
+1. État : J2b2 (`d8f67be`) et J2c sont dans `main` et poussés ; `npm run verify` et `npm run test:e2e` verts.
+2. J2c : schéma v6 (`familiars`, `sessions`, `grants`), règles dans `src/features/familiar/`, dessin derrière `view/FamiliarFigure.svelte`.
+3. Commits J2c : `ab7ee10`, `639dfec`, `a7f2806`, `d7697c3`, `49c83e7`, `02bdb64`, puis tests et ce journal.
+4. Simulation : évolutions aux jours 56, 143, 204, 243 ; la lumière n'est jamais limitante (seuils inchangés).
+5. Décisions ci-dessus, à reporter au § 8 du cadrage (D13/D14 appliqués, aucun seuil touché).
+6. Dessin : simplifications listées ci-dessus ; dessin final en V2 (seul `view/provisional/` à remplacer).
+7. À trancher par Nolan : seuils de lumière ; découpage de `src/db/migrations.ts` (> 200 lignes).
+8. Branches `j2b-navigation`, `j2b2-identites`, `j2c-familier` gardées (pas de suppression en mode autonome).
+9. Suite : rédiger le prompt J2d (carte Canvas, D7, D10) ; J2d n'est pas commencé.
+10. Vault non modifié : à mettre à jour par `/perso:fin-de-session verbaria`.

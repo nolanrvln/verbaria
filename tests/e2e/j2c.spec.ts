@@ -161,19 +161,33 @@ function preparedBase(lowMotion: boolean) {
   return data
 }
 
-async function evolve(page: Page, lowMotion: boolean) {
-  await page.clock.install({ time: DAY1 })
+async function importBase(page: Page, data: object) {
   await page.goto('./')
   await page.getByTestId('open-settings').click()
   await page.locator('summary', { hasText: 'Données' }).click()
   await page.getByTestId('import-input').setInputFiles({
-    name: 'juste-sous-le-seuil.json',
+    name: 'base.json',
     mimeType: 'application/json',
-    buffer: Buffer.from(JSON.stringify(preparedBase(lowMotion)))
+    buffer: Buffer.from(JSON.stringify(data))
   })
   await page.getByRole('button', { name: 'Remplacer' }).click()
   await expect(page.getByText('Données importées.')).toBeVisible()
   await page.goto('./')
+}
+
+test('profil d’avant J2c sans familier : seulement l’éveil', async ({ page }) => {
+  const data = preparedBase(false)
+  data.tables.familiars = []
+  await importBase(page, data)
+  await expect(page.getByTestId('awaken')).toBeVisible()
+  await expect(page.getByTestId('atlas')).toHaveCount(0)
+  await page.getByRole('button', { name: 'L’accueillir' }).click()
+  await expect(page.getByTestId('familiar-slot').getByTestId('familiar-figure')).toBeVisible()
+})
+
+async function evolve(page: Page, lowMotion: boolean) {
+  await page.clock.install({ time: DAY1 })
+  await importBase(page, preparedBase(lowMotion))
   await expect(page.getByTestId('tip-evolution')).toBeVisible()
 
   await page.getByRole('button', { name: 'Abrir el astrolabio' }).click()
