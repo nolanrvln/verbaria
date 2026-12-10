@@ -14,7 +14,7 @@ import type { LangContent } from '../../content/load'
 import { LEVELS, type Lang, type Level, type Word } from '../../content/types'
 import { wordExercises } from '../exercises/catalog'
 import type { Correction } from '../exercises/types'
-import { startRankOf } from '../placement/rules'
+import { presumedSet } from '../placement/rules'
 import { EX } from '../srs/exercises'
 import { planComets } from '../srs/focus'
 import { isComet } from '../srs/mastery'
@@ -32,7 +32,14 @@ export async function startAsBeginner(db: VerbariaDb, lang: Lang, now: number) {
   const profile: ProfileRow = {
     lang,
     edition: EDITION[lang],
-    placement: { level: 'A1', testedAt: now, startRank: 0, source: 'beginner' },
+    placement: {
+      level: 'A1',
+      testedAt: now,
+      startRank: null,
+      startWordId: null,
+      presumedKnown: [],
+      source: 'beginner'
+    },
     prefs: { ...DEFAULT_PREFS }
   }
   await db.profiles.put(profile)
@@ -44,12 +51,13 @@ export async function setActiveLang(db: VerbariaDb, lang: Lang) {
 }
 
 /**
- * Mots dans l'ordre d'apprentissage, à partir du point de départ. Les mots placés avant
- * sont présumés connus (D11) : jamais proposés comme nouveaux.
+ * Mots dans l'ordre du contenu, sans les présumés connus (D11) : jamais proposés comme
+ * nouveaux. Un mot ajouté plus tard avant l'ancien point de départ n'a jamais été testé :
+ * il est proposé.
  */
 export function learningOrder(content: LangContent, profile: ProfileRow): Word[] {
-  const start = startRankOf(profile.placement, content.words)
-  return content.words.filter((w) => w.rank >= start)
+  const presumed = presumedSet(profile.placement)
+  return content.words.filter((w) => !presumed.has(w.id))
 }
 
 /** Séance du jour, ou séance qui ne travaille que les comètes. */

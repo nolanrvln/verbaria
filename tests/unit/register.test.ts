@@ -97,7 +97,7 @@ describe('Registre', () => {
       card('es:tres', 2, { stability: 3 }),
       card('es:otro', 1, { stability: 50 })
     ]
-    const out = funnel(content, cards, 1)
+    const out = funnel(content, cards, new Set(['es:uno', 'es:dos']))
     expect(out.steps.map((s) => s.words)).toEqual([2, 1, 0, 0, 0, 0])
     expect(out.steps.map((s) => s.exercise)).toEqual([1, 2, 3, 4, 5, 6])
     expect(out.presumed).toBe(1)

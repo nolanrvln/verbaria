@@ -156,7 +156,7 @@ test('test de niveau jusqu’à un point de départ en A2', async ({ page }) => 
   const firstA2 = words.find((w) => w.level === 'A2') as Word
   const result = page.getByTestId('placement-result')
   await expect(result).toHaveAttribute('data-level', 'A2')
-  await expect(result).toHaveAttribute('data-start', String(firstA2.rank))
+  await expect(result).toHaveAttribute('data-start', firstA2.id)
   await page.getByRole('button', { name: 'Commencer ici' }).click()
 
   // Les mots d'A1 sont présumés connus : la première fiche est le premier mot d'A2

@@ -75,22 +75,23 @@ describe('nuits d’observation et série', () => {
 })
 
 describe('constellations', () => {
+  const none: ReadonlySet<WordId> = new Set()
   const words = [word('uno', 0), word('dos', 1), word('tres', 2)]
 
   it('achevée : tous les mots écrits sans aide ou présumés connus', () => {
     const written = (id: WordId) => [card(id, 1), card(id, 2, { stability: 4 })]
     const all = cardsByWord(words.flatMap((w) => written(w.id)))
-    expect(isConstellationComplete(words, all, 0)).toBe(true)
+    expect(isConstellationComplete(words, all, none)).toBe(true)
 
-    // « uno » présumé connu (avant le point de départ, sans carte)
+    // « uno » présumé connu (dans la liste figée, sans carte)
     const some = cardsByWord([...written('es:dos'), ...written('es:tres')])
-    expect(isConstellationComplete(words, some, 1)).toBe(true)
-    expect(isConstellationComplete(words, some, 0)).toBe(false)
+    expect(isConstellationComplete(words, some, new Set(['es:uno']))).toBe(true)
+    expect(isConstellationComplete(words, some, none)).toBe(false)
 
     // Reconnaître retenu ne suffit pas
     const recognized = cardsByWord(words.map((w) => card(w.id, 1, { stability: 30 })))
-    expect(isConstellationComplete(words, recognized, 0)).toBe(false)
-    expect(isConstellationComplete([], all, 0)).toBe(false)
+    expect(isConstellationComplete(words, recognized, none)).toBe(false)
+    expect(isConstellationComplete([], all, none)).toBe(false)
   })
 
   it('aperçu du ciel : étoiles, constellations, comètes', () => {
@@ -101,7 +102,7 @@ describe('constellations', () => {
       card('es:uno', 1, { lapses: 7, stability: 2 }),
       card('es:fantasma', 1)
     ]
-    expect(skyOverview(content, cards, 0)).toEqual({
+    expect(skyOverview(content, cards, none)).toEqual({
       discovered: 2,
       complete: 1,
       constellations: 2,
@@ -135,6 +136,6 @@ describe('conseils de la Nuit', () => {
 
   it('« Je débute » enregistre un placement d’origine « beginner »', async () => {
     const profile = await startAsBeginner(freshDb(), 'es', now)
-    expect(profile.placement).toMatchObject({ level: 'A1', startRank: 0, source: 'beginner' })
+    expect(profile.placement).toMatchObject({ level: 'A1', presumedKnown: [], source: 'beginner' })
   })
 })

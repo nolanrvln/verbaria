@@ -1,4 +1,5 @@
 import type { VerbariaDb } from '../../db/db'
+import { convertPlacements } from '../placement/convert'
 import type { ExportFile } from './types'
 
 /** Nombre de lignes par table, pour la confirmation. */
@@ -18,4 +19,6 @@ export async function applyImport(db: VerbariaDb, file: ExportFile) {
     }
     await db.meta.update('app', { persisted })
   })
+  // Un export d'avant v5 garde un rang de départ : même conversion qu'au démarrage
+  await convertPlacements(db)
 }

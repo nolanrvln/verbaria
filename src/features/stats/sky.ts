@@ -19,13 +19,13 @@ export const cardsByWord = (cards: readonly CardRow[]): Map<WordId, CardRow[]> =
 export function isConstellationComplete(
   words: readonly Word[],
   cards: ReadonlyMap<WordId, readonly CardRow[]>,
-  startRank: number
+  presumed: ReadonlySet<WordId>
 ): boolean {
   return (
     words.length > 0 &&
     words.every((w) => {
       const own = cards.get(w.id) ?? []
-      return isWrittenUnaided(own) || isPresumedKnown(w, startRank, own.length > 0)
+      return isWrittenUnaided(own) || isPresumedKnown(w, presumed, own.length > 0)
     })
   )
 }
@@ -42,13 +42,13 @@ export interface SkyOverview {
 export function skyOverview(
   content: LangContent,
   cards: readonly CardRow[],
-  startRank: number
+  presumed: ReadonlySet<WordId>
 ): SkyOverview {
   const known = cards.filter((c) => content.byId.has(c.wordId))
   const byWord = cardsByWord(known)
   let complete = 0
   for (const words of content.byTheme.values())
-    if (isConstellationComplete(words, byWord, startRank)) complete++
+    if (isConstellationComplete(words, byWord, presumed)) complete++
   return {
     discovered: byWord.size,
     complete,

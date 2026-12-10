@@ -29,10 +29,17 @@ export interface Placement {
   level: Level
   testedAt: number
   /**
-   * Rang (ordre d'apprentissage) du point de départ. Les mots de rang inférieur sans carte
-   * sont « présumés connus » (D11). null : premier mot du niveau (profils d'avant v3).
+   * Rang du point de départ, gardé seulement jusqu'à la conversion de v5 (null : premier mot
+   * du niveau pour les profils d'avant v3). Toujours null une fois `presumedKnown` calculé.
    */
   startRank: number | null
+  /** Mot de départ, pour l'affichage (v5) ; null : tout réussi ou « Je débute ». */
+  startWordId: WordId | null
+  /**
+   * Mots « présumés connus » (D11, D15), figés au moment du test : avant le point de départ
+   * et sans carte. null : profil d'avant v5, converti au démarrage (convertPlacements).
+   */
+  presumedKnown: WordId[] | null
   /** Origine : « Je débute » ou test de niveau (v4). */
   source: 'beginner' | 'test'
 }

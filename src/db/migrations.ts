@@ -82,6 +82,13 @@ function upgradeProfileFromLocal(p: Row) {
   upgradeProfileV4(p, voice, speed)
 }
 
+// v4 → v5
+/** Liste des présumés connus à calculer (null) : la conversion demande le contenu (convertPlacements). */
+function upgradeProfileV5(p: Row) {
+  if (!p.placement || typeof p.placement !== 'object') return
+  p.placement = { startWordId: null, presumedKnown: null, ...(p.placement as Row) }
+}
+
 export const SCHEMA_STEPS: readonly SchemaStep[] = [
   {
     version: 1,
@@ -143,6 +150,19 @@ export const SCHEMA_STEPS: readonly SchemaStep[] = [
     migrateExport: (tables) => ({
       ...tables,
       profiles: (tables.profiles ?? []).map((p) => copyWith(p, (r) => upgradeProfileV4(r)))
+    })
+  },
+  {
+    // J2b2 : identités stables (D15). Le placement garde la liste figée des présumés
+    // connus et le mot de départ ; le rang est converti au démarrage, avec le contenu.
+    version: 5,
+    stores: {},
+    upgrade: async (tx) => {
+      await tx.table('profiles').toCollection().modify(upgradeProfileV5)
+    },
+    migrateExport: (tables) => ({
+      ...tables,
+      profiles: (tables.profiles ?? []).map((p) => copyWith(p, upgradeProfileV5))
     })
   }
 ]

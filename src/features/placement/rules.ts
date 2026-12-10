@@ -3,7 +3,7 @@
 // réponses font passer une tranche ; la première erreur arrête le test. Le point de départ
 // est le premier mot de la tranche ratée.
 import type { Placement } from '../../db/types'
-import type { Level, Word } from '../../content/types'
+import type { Level, Word, WordId } from '../../content/types'
 import { LEVELS } from '../../content/types'
 
 /** Bonnes réponses qui valident une tranche. */
@@ -66,33 +66,63 @@ export function answerTest(
   return { band, correct: 0, asked, failed: band >= bands.length ? bands.length : null }
 }
 
+/** Mots placés avant le rang de départ et sans carte : la liste figée des présumés connus. */
+const presumedBefore = (
+  words: readonly Word[],
+  startRank: number,
+  carded: ReadonlySet<WordId>
+): WordId[] => words.filter((w) => w.rank < startRank && !carded.has(w.id)).map((w) => w.id)
+
 /** Placement issu du test : point de départ = premier mot de la tranche ratée. */
 export function placementOf(
   bands: readonly Band[],
   failed: number,
-  total: number,
+  words: readonly Word[],
+  carded: ReadonlySet<WordId>,
   now: number
 ): Placement {
   const band = bands[failed]
   const last = bands[bands.length - 1]
-  if (band) return { level: band.level, testedAt: now, startRank: band.start, source: 'test' }
   // Tout réussi : départ après le dernier mot
-  return { level: last?.level ?? 'A1', testedAt: now, startRank: total, source: 'test' }
-}
-
-/** Rang du point de départ ; null (profils d'avant v3) = premier mot du niveau. */
-export function startRankOf(placement: Placement | null, words: readonly Word[]): number {
-  if (!placement) return 0
-  if (placement.startRank !== null) return placement.startRank
-  return words.find((w) => w.level === placement.level)?.rank ?? 0
+  const start = band ? band.start : words.length
+  return {
+    level: band?.level ?? last?.level ?? 'A1',
+    testedAt: now,
+    startRank: null,
+    startWordId: band?.words[0]?.id ?? null,
+    presumedKnown: presumedBefore(words, start, carded),
+    source: 'test'
+  }
 }
 
 /**
- * Mot « présumé connu » (D11) : placé avant le point de départ et sans aucune carte.
+ * Conversion d'un placement d'avant v5 (rang) en liste figée, avec l'ordre actuel du
+ * contenu, qui n'a pas changé depuis le test. startRank null : premier mot du niveau.
+ */
+export function convertPlacement(
+  placement: Placement,
+  words: readonly Word[],
+  carded: ReadonlySet<WordId>
+): Placement {
+  const start = placement.startRank ?? words.find((w) => w.level === placement.level)?.rank ?? 0
+  return {
+    ...placement,
+    startRank: null,
+    startWordId: words.find((w) => w.rank === start)?.id ?? null,
+    presumedKnown: presumedBefore(words, start, carded)
+  }
+}
+
+/** Présumés connus du placement, prêts à interroger. */
+export const presumedSet = (placement: Placement | null): ReadonlySet<WordId> =>
+  new Set(placement?.presumedKnown ?? [])
+
+/**
+ * Mot « présumé connu » (D11) : dans la liste figée au moment du test et sans aucune carte.
  * Il n'est jamais proposé comme nouveau et ne crée aucune carte.
  */
 export const isPresumedKnown = (
-  word: Pick<Word, 'rank'>,
-  startRank: number,
+  word: Pick<Word, 'id'>,
+  presumed: ReadonlySet<WordId>,
   hasCards: boolean
-): boolean => word.rank < startRank && !hasCards
+): boolean => presumed.has(word.id) && !hasCards

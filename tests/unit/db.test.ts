@@ -2,6 +2,10 @@ import { describe, expect, it, vi } from 'vitest'
 import { SCHEMA_STEPS, SCHEMA_VERSION, migrateExportTables } from '../../src/db/migrations'
 import { dayKey, touchMeta, withUsageDay } from '../../src/db/meta'
 import { VerbariaDb } from '../../src/db/db'
+import { loadContent } from '../../src/content/load'
+import { applyImport } from '../../src/features/backup/import'
+import { parseExport } from '../../src/features/backup/validate'
+import { convertPlacements } from '../../src/features/placement/convert'
 import { dump, fill, freshDb, loadFixture } from './helpers'
 
 describe('schéma et migrations', () => {
@@ -76,6 +80,58 @@ describe('schéma et migrations', () => {
     } finally {
       vi.unstubAllGlobals()
     }
+  })
+
+  it('v4 → v5 : liste des présumés connus à calculer, rang gardé pour la conversion', () => {
+    const out = migrateExportTables(loadFixture(4).tables, 4)
+    expect(out.profiles?.[0]).toMatchObject({
+      placement: { startRank: 412, startWordId: null, presumedKnown: null }
+    })
+  })
+
+  // Migration v5 puis conversion au démarrage, depuis chaque version précédente
+  for (const step of SCHEMA_STEPS.filter((s) => s.version < 5)) {
+    it(`v${step.version} → v5 : placements convertis en liste figée`, async () => {
+      const content = await loadContent('es')
+      const old = freshDb(step.version)
+      await fill(old, loadFixture(step.version).tables)
+      old.close()
+      const current = new VerbariaDb(old.name)
+      await current.open()
+      await convertPlacements(current)
+      const es = (await current.profiles.get('es'))?.placement
+      // v1-v2 : pas de rang, premier mot d'A2 ; v3-v4 : rang 412
+      const start =
+        step.version < 3 ? (content.words.find((w) => w.level === 'A2')?.rank ?? -1) : 412
+      const carded = new Set((await current.cards.toArray()).map((c) => c.wordId))
+      expect(es).toMatchObject({ startRank: null, startWordId: content.words[start]?.id })
+      expect(es?.presumedKnown).toEqual(
+        content.words.filter((w) => w.rank < start && !carded.has(w.id)).map((w) => w.id)
+      )
+      for (const p of await current.profiles.toArray())
+        if (p.placement) expect(Array.isArray(p.placement.presumedKnown)).toBe(true)
+      current.close()
+    })
+  }
+
+  it('import d’un export v4 : même conversion qu’au démarrage', async () => {
+    const content = await loadContent('es')
+    const db = freshDb()
+    const parsed = parseExport(
+      JSON.stringify(loadFixture(4)),
+      db.tables.map((t) => t.name)
+    )
+    if (!parsed.ok) throw new Error(parsed.error)
+    await applyImport(db, parsed.file)
+    const es = (await db.profiles.get('es'))?.placement
+    expect(es?.presumedKnown).toEqual(
+      content.words.filter((w) => w.rank < 412 && w.id !== 'es:hola').map((w) => w.id)
+    )
+    expect((await db.profiles.get('it'))?.placement).toMatchObject({
+      presumedKnown: [],
+      source: 'beginner'
+    })
+    expect(await db.cards.count()).toBe(4)
   })
 
   it('la fixture de la version courante couvre toutes les tables', () => {

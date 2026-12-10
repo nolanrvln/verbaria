@@ -2,6 +2,7 @@ import type { VerbariaDb } from '../db/db'
 import { touchMeta, updateMeta } from '../db/meta'
 import type { SettingsRow } from '../db/types'
 import { readPersistence, requestPersistence } from '../features/backup/persist'
+import { convertPlacements } from '../features/placement/convert'
 
 const DEFAULT_SETTINGS: SettingsRow = {
   key: 'global',
@@ -16,6 +17,7 @@ const DEFAULT_SETTINGS: SettingsRow = {
  */
 export async function boot(db: VerbariaDb, now = Date.now()) {
   await db.open()
+  await convertPlacements(db)
   const meta = await touchMeta(db, now)
   if (meta.persisted === null) {
     await updateMeta(db, { persisted: await requestPersistence() })

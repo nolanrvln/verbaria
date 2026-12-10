@@ -2,7 +2,7 @@
 import { loadContent } from '../../content/load'
 import type { Lang } from '../../content/types'
 import type { VerbariaDb } from '../../db/db'
-import { startRankOf } from '../placement/rules'
+import { presumedSet } from '../placement/rules'
 import { daily, funnel, summary, type DayCount, type Funnel, type Summary } from './register'
 
 export interface RegisterData {
@@ -21,6 +21,6 @@ export async function loadRegister(db: VerbariaDb, lang: Lang, now: number): Pro
   return {
     summary: summary(reviews, cards, now),
     days: daily(reviews, now),
-    funnel: funnel(content, cards, startRankOf(profile?.placement ?? null, content.words))
+    funnel: funnel(content, cards, presumedSet(profile?.placement ?? null))
   }
 }

@@ -3,7 +3,7 @@
   // Le placement n'est enregistré qu'à la confirmation ; aucune carte n'est créée ni supprimée.
   import { onMount } from 'svelte'
   import { loadContent, type LangContent } from '../../content/load'
-  import type { Lang, Word } from '../../content/types'
+  import type { Lang, Word, WordId } from '../../content/types'
   import { db } from '../../db/db'
   import type { Placement } from '../../db/types'
   import { textsFor } from '../../texts'
@@ -17,6 +17,7 @@
   const texts = $derived(textsFor(EDITION[lang]))
   let content = $state<LangContent | null>(null)
   let bands = $state<Band[]>([])
+  let carded: ReadonlySet<WordId> = new Set()
   let progress = $state(startTest())
   let word = $state<Word | null>(null)
   let question = $state<RecognizeQuestion | null>(null)
@@ -26,6 +27,8 @@
 
   onMount(async () => {
     content = await loadContent(lang)
+    const cards = await db.cards.where('lang').equals(lang).toArray()
+    carded = new Set(cards.map((c) => c.wordId))
     bands = bandsOf(content.words)
     ask()
   })
@@ -43,7 +46,7 @@
       return
     }
     question = null
-    result = placementOf(bands, progress.failed ?? 0, content.words.length, Date.now())
+    result = placementOf(bands, progress.failed ?? 0, content.words, carded, Date.now())
   }
 
   function answer(input: string) {
@@ -65,7 +68,7 @@
   }
 
   const startWord = $derived(
-    result && content ? content.words.find((w) => w.rank === result?.startRank) : undefined
+    result?.startWordId && content ? content.byId.get(result.startWordId) : undefined
   )
 </script>
 
@@ -74,7 +77,7 @@
   {#if !content}
     <p class="muted">{texts.contentLoading}</p>
   {:else if result}
-    <p data-testid="placement-result" data-level={result.level} data-start={result.startRank}>
+    <p data-testid="placement-result" data-level={result.level} data-start={result.startWordId}>
       {startWord
         ? texts.placementResult(result.level, startWord.target[0] ?? '')
         : texts.placementAllKnown}

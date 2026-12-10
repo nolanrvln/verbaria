@@ -1,5 +1,6 @@
 // Registre : statistiques de la langue active, sur des journées qui commencent à 4 h.
 import type { LangContent } from '../../content/load'
+import type { WordId } from '../../content/types'
 import type { CardRow, Exercise, ReviewRow } from '../../db/types'
 import { isPresumedKnown } from '../placement/rules'
 import { dayKey, dayStart, nextDayStart } from '../srs/day'
@@ -80,7 +81,11 @@ export interface Funnel {
   presumed: number
 }
 
-export function funnel(content: LangContent, cards: readonly CardRow[], startRank: number): Funnel {
+export function funnel(
+  content: LangContent,
+  cards: readonly CardRow[],
+  presumedKnown: ReadonlySet<WordId>
+): Funnel {
   const byWord = cardsByWord(cards.filter((c) => content.byId.has(c.wordId)))
   const steps = [...PROGRESSION, EX.conjugation].map((exercise) => ({
     exercise,
@@ -89,7 +94,7 @@ export function funnel(content: LangContent, cards: readonly CardRow[], startRan
     ).length
   }))
   const presumed = content.words.filter((w) =>
-    isPresumedKnown(w, startRank, byWord.has(w.id))
+    isPresumedKnown(w, presumedKnown, byWord.has(w.id))
   ).length
   return { steps, presumed }
 }

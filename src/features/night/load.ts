@@ -3,7 +3,7 @@ import { loadContent } from '../../content/load'
 import type { Word } from '../../content/types'
 import type { VerbariaDb } from '../../db/db'
 import type { ProfileRow } from '../../db/types'
-import { startRankOf } from '../placement/rules'
+import { presumedSet } from '../placement/rules'
 import { prepareSession, type Prepared } from '../session/store'
 import { skyOverview, type SkyOverview } from '../stats/sky'
 
@@ -21,7 +21,7 @@ export async function loadNight(
   const content = await loadContent(profile.lang)
   const cards = await db.cards.where('lang').equals(profile.lang).toArray()
   const plan = await prepareSession(db, content, profile, now)
-  const sky = skyOverview(content, cards, startRankOf(profile.placement, content.words))
+  const sky = skyOverview(content, cards, presumedSet(profile.placement))
   const last = await db.reviews.where('lang').equals(profile.lang).last()
   return { plan, sky, lastWord: (last && content.byId.get(last.wordId)) ?? null }
 }
