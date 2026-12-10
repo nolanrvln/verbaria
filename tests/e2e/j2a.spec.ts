@@ -3,6 +3,7 @@ import { conjugate, PERSONS } from '../../src/content/es/conjugacion.js'
 import { loadWords } from '../../src/content/es/index.js'
 import type { Word } from '../../src/content/types'
 import { clearSpoken, fakeSpeech, lastSpoken, setHeard } from './fakes'
+import { openLang } from './first-opening'
 
 // J2a : une question de chaque exercice (écran de démonstration, voix et micro simulés),
 // Répétition hors ligne en auto-évaluation, test de niveau jusqu'à A2, séance de comètes.
@@ -156,7 +157,7 @@ test.describe('écran de démonstration', () => {
 test('test de niveau jusqu’à un point de départ en A2', async ({ page }) => {
   await fakeSpeech(page)
   await page.goto('./')
-  await page.getByLabel('Espagnol').click()
+  await openLang(page)
   await page.getByRole('button', { name: 'Passer le test de niveau' }).click()
   for (let guard = 0; guard < 20; guard++) {
     const level = page.getByTestId('placement-level')
@@ -196,7 +197,7 @@ test('test de niveau jusqu’à un point de départ en A2', async ({ page }) => 
 test('séance de comètes', async ({ page }) => {
   await fakeSpeech(page)
   await page.goto('./')
-  await page.getByLabel('Espagnol').click()
+  await openLang(page)
   await page.getByRole('button', { name: 'Je débute' }).click()
   await expect(page.getByTestId('tonight')).toBeVisible()
   await expect(page.getByTestId('comets')).toHaveCount(0)

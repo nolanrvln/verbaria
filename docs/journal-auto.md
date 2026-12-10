@@ -20,7 +20,8 @@
 - 1. Données v6 : `familiars` complété, `sessions`, `grants`, fixture `db-v6.json` (`ab7ee10`).
 - 2. Règles pures `src/features/familiar/{species,light,evolution,chroma,sleep}.ts`, conseil 5 (`639dfec`).
 - 3. `familiar/store.ts` (éveil, renommage, `loadFamiliar`, `finishSession` en une transaction) ; `lightOf` dans `SessionRun` (`a7f2806`).
-- 4. `view/FamiliarFigure.svelte` + `view/provisional/` (lynx et chevêche découpés, < 200 lignes chacun). Suivante : étape 5 (écrans).
+- 4. `view/FamiliarFigure.svelte` + `view/provisional/` (lynx et chevêche découpés, < 200 lignes chacun) (`d7697c3`).
+- 5. Écrans (première ouverture, astrolabe, réaction et « +N », bilan, scène d'évolution, onglet Familier) et Playwright `j2c.spec.ts` ; helper `first-opening.ts` dans les anciens specs. Suivante : étape 6 (téléphone, simulation, fin).
 
 ## Dessin simplifié
 
@@ -36,6 +37,8 @@
 - Évolution proche : les deux conditions à 90 % ou plus, y compris quand elles sont déjà remplies (l'évolution arrivera à la fin de la prochaine séance).
 - Série de 30 : la clé `grants` n'est écrite que si le chroma change (familier normal) ; un familier déjà rare n'en a pas besoin, et le chroma ne redescend jamais en V1.
 - Une séance sans aucune réponse n'est pas gardée (rien à « terminer »).
+- Bilan : la scène d'évolution passe d'abord, puis le bilan (lumière, évolution, chroma). `lowMotion` est calculé dans `App` et passé en prop (Nuit, séance, Familier).
+- Chroma affiché « robe » ; base Uranographia neutre, noms d'espèce, de stades et de chromas dans Toledo et Sidereus.
 - `src/db/migrations.ts` dépasse 200 lignes (≈ 205) : signalé, à découper plus tard (une version par fichier).
 
 ## Blocages et points téléphone

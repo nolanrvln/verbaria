@@ -3,6 +3,7 @@
 // Les textes sont rangés par domaine dans `fr/`.
 import { core } from './fr/core'
 import { data } from './fr/data'
+import { familiar } from './fr/familiar'
 import { nav } from './fr/nav'
 import { night } from './fr/night'
 import { register } from './fr/register'
@@ -13,6 +14,7 @@ export const uranographia = {
   ...core,
   ...session,
   ...data,
+  ...familiar,
   ...nav,
   ...night,
   ...register,

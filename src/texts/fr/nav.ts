@@ -11,6 +11,5 @@ export const nav = {
   } satisfies Record<Tab, string>,
   settingsOpen: 'Réglages',
   backArrow: '‹ Retour',
-  skySoon: 'La carte du ciel se grave encore. Elle arrive bientôt.',
-  familiarSoon: 'Votre familier dort encore. Il s’éveillera bientôt.'
+  skySoon: 'La carte du ciel se grave encore. Elle arrive bientôt.'
 } satisfies Record<string, unknown>

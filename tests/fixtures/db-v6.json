@@ -6,7 +6,7 @@
     "meta": [
       {
         "key": "app",
-        "schemaVersion": 5,
+        "schemaVersion": 6,
         "firstLaunchAt": 1762000000000,
         "lastExportAt": 1763000000000,
         "persisted": true,

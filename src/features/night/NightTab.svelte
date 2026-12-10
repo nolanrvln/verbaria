@@ -11,6 +11,7 @@
   import TonightSummary from '../session/TonightSummary.svelte'
   import { useLang, voice } from '../tts/speech.svelte'
   import { dismissedTips, dismissTip } from './dismissed.svelte'
+  import FirstOpening from '../familiar/FirstOpening.svelte'
   import FamiliarSlot from './FamiliarSlot.svelte'
   import LastWord from './LastWord.svelte'
   import { loadNight, type NightData } from './load'
@@ -23,6 +24,7 @@
     lang,
     texts,
     active,
+    lowMotion,
     onstart,
     onplacement
   }: {
@@ -30,6 +32,7 @@
     texts: Texts
     /** Onglet affiché : la Nuit se recharge à chaque retour (après une séance). */
     active: boolean
+    lowMotion: boolean
     onstart: (lang: Lang, mode?: SessionMode) => void
     onplacement: (lang: Lang) => void
   } = $props()
@@ -38,11 +41,14 @@
   const profile = $derived<ProfileRow | undefined>(
     lang ? ($profiles ?? []).find((p) => p.lang === lang) : undefined
   )
+  const familiars = liveQuery(() => db.familiars.toArray())
+  const familiar = $derived(lang ? ($familiars ?? []).find((f) => f.lang === lang) : undefined)
   let data = $state<NightData | null>(null)
   let shownLang: Lang | null = null
 
   $effect(() => {
     const p = profile
+    void familiar // recharge après l'éveil ou un renommage
     if (!active) return
     if (p?.lang !== shownLang) data = null
     shownLang = p?.lang ?? null
@@ -64,7 +70,7 @@
             placement: profile.placement?.source ?? null,
             started: data.sky.discovered,
             comets: data.sky.comets,
-            evolutionNear: false,
+            evolutionNear: data.familiar?.near ?? false,
             noVoice: voice.status === 'none'
           },
           dismissedTips(profile.lang),
@@ -94,6 +100,10 @@
         </label>
       {/each}
     </fieldset>
+  {:else if $profiles && $familiars && !familiar}
+    {#key lang}
+      <FirstOpening {lang} {texts} hasProfile={!!profile} {lowMotion} />
+    {/key}
   {:else if $profiles && !profile}
     <p class="muted">{texts.beginnerNote}</p>
     <div class="actions">
@@ -105,7 +115,13 @@
       </button>
     </div>
   {:else if profile}
-    <FamiliarSlot {texts} />
+    <FamiliarSlot
+      {texts}
+      familiar={data?.familiar ?? null}
+      complete={data?.sky.complete ?? 0}
+      total={data?.sky.constellations ?? 0}
+      {lowMotion}
+    />
     {#if tip}
       <TipCard
         {tip}

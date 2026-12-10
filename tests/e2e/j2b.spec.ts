@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { openLang } from './first-opening'
 
 // J2b : onglets, bouton retour d'Android (historique), séance gardée.
 
@@ -22,7 +23,7 @@ test('onglets, puis retour jusqu’à la Nuit et sortie de l’appli', async ({ 
 
 test('retour pendant une séance : confirmation après une réponse', async ({ page }) => {
   await page.goto('./')
-  await page.getByLabel('Espagnol').click()
+  await openLang(page)
   await page.getByRole('button', { name: 'Je débute' }).click()
   await page.getByRole('button', { name: 'Abrir el astrolabio' }).click()
   await page.getByRole('button', { name: 'Continuer', exact: true }).click()
@@ -46,7 +47,7 @@ test('Nuit : conseil du test de niveau après « Je débute », écarté jusqu�
   page
 }) => {
   await page.goto('./')
-  await page.getByLabel('Espagnol').click()
+  await openLang(page)
   await page.getByRole('button', { name: 'Je débute' }).click()
   const tip = page.getByTestId('tip-placement')
   await expect(tip).toBeVisible()
@@ -58,14 +59,14 @@ test('Nuit : conseil du test de niveau après « Je débute », écarté jusqu�
   await page.getByTestId('lang-pill').click()
   await page.getByRole('button', { name: 'Italien' }).click()
   await expect(page.getByTestId('lang-pill')).toHaveText(/Italien/)
-  await expect(page.getByRole('button', { name: 'Je débute' })).toBeVisible()
+  await expect(page.getByTestId('atlas')).toBeVisible()
 })
 
 test('Réglages : mots nouveaux par jour, animations réduites, retour à la Nuit', async ({
   page
 }) => {
   await page.goto('./')
-  await page.getByLabel('Espagnol').click()
+  await openLang(page)
   await page.getByRole('button', { name: 'Je débute' }).click()
   await expect(page.getByTestId('tonight')).toContainText('6 mots nouveaux')
 
@@ -84,7 +85,7 @@ test('Réglages : mots nouveaux par jour, animations réduites, retour à la Nui
 
 test('le Registre garde sa position de défilement', async ({ page }) => {
   await page.goto('./')
-  await page.getByLabel('Espagnol').click()
+  await openLang(page)
   await page.getByRole('button', { name: 'Je débute' }).click()
   await page.getByTestId('tab-register').click()
   await page.getByText('Voir le tableau').click()

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { loadWords } from '../../src/content/es/index.js'
 import type { Word } from '../../src/content/types'
+import { openLang } from './first-opening'
 
 // J1 : premier lancement → Je débute → séance de 6 mots → lendemain → révisions → export.
 // Horloge simulée, fuseau de Paris, 5 s par réponse (note « Bien » au QCM).
@@ -56,7 +57,7 @@ test('première séance, révisions du lendemain, export', async ({ page }) => {
   await page.clock.install({ time: DAY1 })
   await page.goto('./')
 
-  await page.getByLabel('Espagnol').click()
+  await openLang(page)
   await page.getByRole('button', { name: 'Je débute' }).click()
   const tonight = page.getByTestId('tonight')
   await expect(tonight).toContainText('0 révision')
@@ -67,6 +68,8 @@ test('première séance, révisions du lendemain, export', async ({ page }) => {
   await expect(page.getByText('Mot nouveau')).toBeVisible()
   await playSession(page, first)
   await expect(page.getByText('6 mots découverts')).toBeVisible()
+  // Séance terminée : la lumière gagnée par le familier (réponses + 20)
+  await expect(page.getByTestId('summary-light')).toContainText('de lumière pour votre familier')
   await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
 
   // Même soir : plus de mots nouveaux
@@ -99,9 +102,16 @@ test('première séance, révisions du lendemain, export', async ({ page }) => {
   const file = await download
   const data = JSON.parse(readFileSync(await file.path(), 'utf8')) as {
     schemaVersion: number
-    tables: { cards: { wordId: string }[]; reviews: Record<string, unknown>[] }
+    tables: {
+      cards: { wordId: string }[]
+      reviews: Record<string, unknown>[]
+      sessions: Record<string, unknown>[]
+    }
   }
-  expect(data.schemaVersion).toBe(5)
+  // Seule la première séance est menée jusqu'au bilan
+  expect(data.tables.sessions).toHaveLength(1)
+  expect(data.tables.sessions[0]).toMatchObject({ lang: 'es', kind: 'daily' })
+  expect(data.schemaVersion).toBe(6)
   expect(new Set(data.tables.cards.map((c) => c.wordId)).size).toBe(6)
   expect(data.tables.reviews.length).toBeGreaterThan(7)
   expect(data.tables.reviews[0]).toMatchObject({

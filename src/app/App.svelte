@@ -43,11 +43,9 @@
     reduceQuery.addEventListener('change', update)
     return () => reduceQuery.removeEventListener('change', update)
   })
+  const lowMotion = $derived(Boolean($settings?.lowMotion) || systemLowMotion)
   $effect(() => {
-    document.documentElement.classList.toggle(
-      'low-motion',
-      Boolean($settings?.lowMotion) || systemLowMotion
-    )
+    document.documentElement.classList.toggle('low-motion', lowMotion)
   })
 
   const startSession = (l: Lang, mode: SessionMode = 'daily') =>
@@ -80,7 +78,13 @@
   <Fallback {error} onretry={start} />
 {:else if screen?.screen === 'session'}
   {#key screen}
-    <SessionScreen lang={screen.lang} mode={screen.mode} onexit={nav.back} guardBack={nav.guard} />
+    <SessionScreen
+      lang={screen.lang}
+      mode={screen.mode}
+      {lowMotion}
+      onexit={nav.back}
+      guardBack={nav.guard}
+    />
   {/key}
 {:else if screen?.screen === 'placement'}
   <PlacementScreen lang={screen.lang} ondone={nav.back} />
@@ -107,7 +111,7 @@
         {#if tab === 'sky'}
           <SkyTab {texts} />
         {:else if tab === 'familiar'}
-          <FamiliarTab {texts} />
+          <FamiliarTab {lang} {texts} active={isActive(tab)} {lowMotion} />
         {:else if tab === 'register'}
           <RegisterTab {lang} {texts} active={isActive(tab)} />
         {:else}
@@ -115,6 +119,7 @@
             {lang}
             {texts}
             active={isActive(tab)}
+            {lowMotion}
             onstart={startSession}
             onplacement={openPlacement}
           />
