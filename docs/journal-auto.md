@@ -19,7 +19,14 @@
 - 0. Prompt AUTO commité sur `main` (`612e89c`), journal créé.
 - 1. Données v6 : `familiars` complété, `sessions`, `grants`, fixture `db-v6.json` (`ab7ee10`).
 - 2. Règles pures `src/features/familiar/{species,light,evolution,chroma,sleep}.ts`, conseil 5 (`639dfec`).
-- 3. `familiar/store.ts` (éveil, renommage, `loadFamiliar`, `finishSession` en une transaction) ; `lightOf` dans `SessionRun`. Suivante : étape 4 (dessin).
+- 3. `familiar/store.ts` (éveil, renommage, `loadFamiliar`, `finishSession` en une transaction) ; `lightOf` dans `SessionRun` (`a7f2806`).
+- 4. `view/FamiliarFigure.svelte` + `view/provisional/` (lynx et chevêche découpés, < 200 lignes chacun). Suivante : étape 5 (écrans).
+
+## Dessin simplifié
+
+- Pas de caresse au toucher (le prototype faisait jaillir des étincelles) : un SVG cliquable sans clavier échoue à `svelte-check`.
+- Accessoires retirés (prop `accessory` toujours `null`) ; reflet du nez et double cercle des lunettes du lynx omis.
+- Animations communes dans `provisional/motion.css` (préfixe `fam-`).
 
 ## Décisions
 
