@@ -13,11 +13,14 @@ export interface RegisterData {
 
 export async function loadRegister(db: VerbariaDb, lang: Lang, now: number): Promise<RegisterData> {
   const content = await loadContent(lang)
-  const [reviews, cards, profile] = await Promise.all([
+  const [allReviews, allCards, profile] = await Promise.all([
     db.reviews.where('lang').equals(lang).toArray(),
     db.cards.where('lang').equals(lang).toArray(),
     db.profiles.get(lang)
   ])
+  // Mots retirés du contenu (D15) : leurs cartes et réponses restent dans la base, ignorées ici
+  const reviews = allReviews.filter((r) => content.byId.has(r.wordId))
+  const cards = allCards.filter((c) => content.byId.has(c.wordId))
   return {
     summary: summary(reviews, cards, now),
     days: daily(reviews, now),
