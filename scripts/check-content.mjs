@@ -54,7 +54,7 @@ for (const [fr, list] of byNative) {
 console.log(`Paires de synonymes (R4) : ${pairs}`)
 
 // D15 : identités figées. Le verrou précédent (dernier commit) sert à vérifier qu'il ne fait que grandir ;
-// sans historique git (CI en clone superficiel), cette comparaison est sautée.
+// la vraie barrière est le verify d'avant commit (après commit, en CI, le verrou est comparé à lui-même).
 let previous = null
 try { previous = JSON.parse(execFileSync('git', ['show', 'HEAD:scripts/identifiants-verrou.json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })) } catch { /* pas de verrou précédent */ }
 const lockErrors = checkLock(readLock(), lang, words, previous)
