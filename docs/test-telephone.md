@@ -150,6 +150,12 @@ Depuis J2b, l'écran « Données » est dans **⚙ Réglages → Données** (ave
     - Écrire avec « neuf (9) » : _nuevo_ est faux ; avec « nouveau / neuf (pas vieux) » : _nueve_ est faux. En italien, « le vol (larcin) » n'accepte pas _volo_.
     - Un vrai synonyme reste accepté avec « on attendait… » (_lograr_ pour « réussir à »).
 
+## Vérifications J2b2 : identités stables
+
+27. **Mise à jour sans perte**
+    - Avant la mise à jour : un test de niveau fait (départ en A2 par exemple) et quelques séances ; noter la Nuit (mots nouveaux, étoiles, comètes) et le Registre (total, présumés connus).
+    - Après la mise à jour (rechargement, nouvelle version installée) : la progression et le point de départ sont intacts. Mêmes chiffres dans la Nuit et le Registre, et la séance propose les mêmes mots nouveaux (pas de mot d'A1 déjà présumé connu).
+
 ## Déboguer avec `chrome://inspect`
 
 1. Téléphone : Paramètres → À propos → appuyer 7 fois sur « Numéro de build » pour activer les options pour les développeurs, puis activer **Débogage USB**.

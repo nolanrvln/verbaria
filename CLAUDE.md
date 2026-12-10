@@ -5,6 +5,7 @@
 - Tout texte d'interface passe par `src/texts/` (base `uranographia`, surcharges `toledo` et `sidereus`).
 - Toute nouvelle table vient avec une migration (`src/db/migrations.ts`) et une fixture (`tests/fixtures/db-vN.json`), et entre automatiquement dans l'export (un test le garantit).
 - Le contenu (`src/content/`) n'entre jamais dans IndexedDB : la base ne garde que l'état de l'élève, référencé par `langue:mot`.
+- Ne jamais changer l'orthographe d'un mot sans `@forme-d'origine` ; ne jamais retirer d'identité du verrou. `check-content` bloque les deux.
 - Modifier les fichiers par petites éditions, jamais en réécrivant un fichier entier par script. Fins de ligne LF.
 - Chaque fonctionnalité arrive avec ses tests. `npm run verify` (lint, types, tests, contenu, build) doit passer avant chaque commit, et Claude le lance toujours avant d'annoncer qu'une tâche est finie.
 - Le prototype `../verbaria` est en lecture seule.

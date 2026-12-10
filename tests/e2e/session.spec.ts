@@ -101,7 +101,7 @@ test('première séance, révisions du lendemain, export', async ({ page }) => {
     schemaVersion: number
     tables: { cards: { wordId: string }[]; reviews: Record<string, unknown>[] }
   }
-  expect(data.schemaVersion).toBe(4)
+  expect(data.schemaVersion).toBe(5)
   expect(new Set(data.tables.cards.map((c) => c.wordId)).size).toBe(6)
   expect(data.tables.reviews.length).toBeGreaterThan(7)
   expect(data.tables.reviews[0]).toMatchObject({

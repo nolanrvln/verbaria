@@ -21,6 +21,25 @@ async function openDemo(page: Page) {
   await expect(page.locator('#q-prompt')).toBeVisible()
 }
 
+/** Placement de l'espagnol, lu directement dans IndexedDB. */
+const placementInDb = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<{ startWordId: string; startRank: null; presumedKnown: string[] }>(
+        (resolve, reject) => {
+          const open = indexedDB.open('verbaria')
+          open.onerror = () => reject(open.error)
+          open.onsuccess = () => {
+            const get = open.result.transaction('profiles').objectStore('profiles').get('es')
+            get.onsuccess = () => {
+              open.result.close()
+              resolve(get.result.placement)
+            }
+          }
+        }
+      )
+  )
+
 /** QCM : clique le sens du mot affiché (homonymes : celui qui est proposé). */
 async function pickMeaning(page: Page) {
   const shown = (await page.locator('#q-prompt').textContent())?.trim() ?? ''
@@ -158,6 +177,14 @@ test('test de niveau jusqu’à un point de départ en A2', async ({ page }) => 
   await expect(result).toHaveAttribute('data-level', 'A2')
   await expect(result).toHaveAttribute('data-start', firstA2.id)
   await page.getByRole('button', { name: 'Commencer ici' }).click()
+  await expect(page.getByTestId('tonight')).toContainText('6 mots nouveaux')
+  const before = await placementInDb(page)
+  expect(before).toMatchObject({ startWordId: firstA2.id, startRank: null })
+  expect(before.presumedKnown).toHaveLength(words.filter((w) => w.level === 'A1').length)
+
+  // Après rechargement (D15) : même placement figé, mêmes mots nouveaux
+  await page.reload()
+  expect(await placementInDb(page)).toEqual(before)
 
   // Les mots d'A1 sont présumés connus : la première fiche est le premier mot d'A2
   await expect(page.getByTestId('tonight')).toContainText('6 mots nouveaux')
