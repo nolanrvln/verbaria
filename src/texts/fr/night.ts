@@ -12,6 +12,7 @@ export const night = {
   tips: {
     placement: 'Vous connaissez déjà des mots ? Le test de niveau vous évite de les réapprendre.',
     comets: 'Des comètes traversent votre ciel : rattrapez-les avant qu’elles ne filent.',
+    evolution: 'Votre familier frémit : son évolution est proche.',
     'no-voice':
       'Aucune voix de synthèse pour cette langue sur l’appareil : l’écoute est désactivée. Installez-en une dans les réglages du téléphone.'
   } satisfies Record<TipId, string>,

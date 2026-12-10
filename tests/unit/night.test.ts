@@ -126,7 +126,13 @@ describe('constellations', () => {
 })
 
 describe('conseils de la Nuit', () => {
-  const base: TipContext = { placement: 'test', started: 50, comets: 0, noVoice: false }
+  const base: TipContext = {
+    placement: 'test',
+    started: 50,
+    comets: 0,
+    evolutionNear: false,
+    noVoice: false
+  }
   const now = at('2026-03-10T20:00:00')
 
   it('un seul conseil, dans l’ordre des règles', () => {
@@ -138,6 +144,12 @@ describe('conseils de la Nuit', () => {
     expect(pickTip({ ...base, placement: 'beginner', started: 20 }, {}, now)).toBeNull()
     expect(pickTip({ ...base, placement: null, started: 0 }, {}, now)).toBe('placement')
     expect(pickTip({ ...base, comets: 2, noVoice: true }, {}, now)).toBe('no-voice')
+  })
+
+  it('évolution proche : après les comètes, avant l’absence de voix', () => {
+    const near = { ...base, evolutionNear: true, noVoice: true }
+    expect(pickTip(near, {}, now)).toBe('evolution')
+    expect(pickTip({ ...near, comets: 3 }, {}, now)).toBe('comets')
   })
 
   it('un conseil écarté laisse place au suivant, puis revient le lendemain à 4 h', () => {

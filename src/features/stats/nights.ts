@@ -21,7 +21,7 @@ export function observedNights(
 }
 
 /** Clé de la nuit d'observation précédente (12 h avant le début de celle-ci). */
-const previousKey = (key: string): string => {
+export const previousKey = (key: string): string => {
   const [y, m, d] = key.split('-').map(Number)
   const start = dayStart(new Date(y ?? 0, (m ?? 1) - 1, d ?? 1, 12).getTime())
   return dayKey(start - 12 * 3600_000)

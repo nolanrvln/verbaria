@@ -64,6 +64,7 @@
             placement: profile.placement?.source ?? null,
             started: data.sky.discovered,
             comets: data.sky.comets,
+            evolutionNear: false,
             noVoice: voice.status === 'none'
           },
           dismissedTips(profile.lang),

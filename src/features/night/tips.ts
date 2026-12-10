@@ -9,11 +9,13 @@ export interface TipContext {
   /** Mots commencés (au moins une carte). */
   started: number
   comets: number
+  /** Les deux conditions du stade suivant du familier sont à 90 % ou plus. */
+  evolutionNear: boolean
   /** Aucune voix de synthèse pour la langue sur cet appareil. */
   noVoice: boolean
 }
 
-export type TipId = 'placement' | 'comets' | 'no-voice'
+export type TipId = 'placement' | 'comets' | 'evolution' | 'no-voice'
 
 interface TipRule {
   id: TipId
@@ -33,7 +35,7 @@ export const TIP_RULES: readonly TipRule[] = [
   },
   { id: 'comets', applies: (c) => c.comets >= COMETS_TIP_MIN },
   // 4. Il ne manque qu'une nuit pour l'éclipse de la semaine (V2).
-  // 5. L'évolution du familier est proche (J2c).
+  { id: 'evolution', applies: (c) => c.evolutionNear },
   { id: 'no-voice', applies: (c) => c.noVoice }
 ]
 
